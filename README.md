@@ -35,6 +35,7 @@ Both modes read the same files. Nothing about the portfolio is hardcoded in a co
 | File | Holds |
 |---|---|
 | `site.ts` | Name, headline, nav, about narrative, SEO defaults |
+| `home.ts` | Homepage project order, technology links and selected merged pull requests |
 | `projects.ts` | All projects + full case studies, tiered `featured` / `selected` / `experiment` |
 | `experience.ts` | Roles, bullets, per-role metrics |
 | `achievements.ts` | Achievement cards by category |
@@ -84,6 +85,10 @@ media-source/                  git-ignored: uncompressed originals, never deploy
 `<slug>` matches the project's `slug` in `data/projects.ts`, so `webcoin-labs` → `public/projects/webcoin-labs/`. Folders already exist for `arc-pass` and the rest, waiting on assets.
 
 ## Adding content
+
+Algebra and Railor share their homepage copy, links and media with the case studies in `data/projects.ts`. The `video` field supplies the homepage preview. For a collection like Railor's, add `films` with a title, duration, MP4, poster, description and optional WebVTT captions. The case study shows a single player for the collection.
+
+The merged PR list is curated independently of the live contribution chart. Add public PRs to `MERGED_PRS` in `data/home.ts` with the repository, number, UTC merge date and a short summary, newest first.
 
 **A walkthrough video** → compress it first, then drop it in and point the project at it:
 

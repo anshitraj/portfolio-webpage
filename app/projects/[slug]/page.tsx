@@ -9,8 +9,7 @@ import { SITE } from '@/data/site';
 import { Nav } from '@/components/shared/Nav';
 import { Footer } from '@/components/shared/Footer';
 import { StatusPill } from '@/components/shared/StatusPill';
-// The case study keeps a still hero — it has a full player with sound further
-// down, and autoplaying the same clip twice on one page is just noise.
+import { LaunchFilms } from '@/components/project/LaunchFilms';
 import { ProjectImage } from '@/components/shared/ProjectImage';
 import { Reveal } from '@/components/shared/Reveal';
 import { CountUp } from '@/components/shared/CountUp';
@@ -72,7 +71,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <article className="shell">
           <Reveal>
             <Link
-              href="/#work"
+              href="/#projects"
               className="link-underline inline-flex items-center gap-1.5 text-[13px] text-muted hover:text-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
@@ -134,11 +133,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </Reveal>
 
           {/* Hero media */}
-          <Reveal className="mt-12">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-card border border-rule bg-surface">
-              <ProjectImage project={toMedia(project)} sizes="(max-width: 1180px) 100vw, 1180px" priority />
-            </div>
-          </Reveal>
+          {project.films?.length ? (
+            <LaunchFilms films={project.films} />
+          ) : (
+            <Reveal className="mt-12">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-card border border-rule bg-surface">
+                <ProjectImage project={toMedia(project)} sizes="(max-width: 1180px) 100vw, 1180px" priority />
+              </div>
+            </Reveal>
+          )}
 
           {/* Traction */}
           {metrics.length > 0 ? (
@@ -170,12 +173,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           ) : null}
 
           {/* Demo video — rendered only when one exists in the data. */}
-          {project.video ? (
+          {project.video && !project.films?.length ? (
             <Reveal className="mt-12">
-              <p className="eyebrow">Demo</p>
+              <h2 id="demo" className="eyebrow">Demo</h2>
               <video
                 className="mt-4 w-full rounded-card border border-rule bg-surface"
                 controls
+                aria-label={`${project.title} walkthrough`}
                 preload="none"
                 poster={project.video.poster}
                 playsInline

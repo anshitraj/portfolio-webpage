@@ -27,6 +27,15 @@ export type ProjectTier = 'featured' | 'selected' | 'experiment';
 
 export type ProjectStatus = 'BUILDING' | 'LIVE' | 'BETA' | 'OPEN SOURCE' | 'ARCHIVED';
 
+export type LaunchFilm = {
+  title: string;
+  duration: string;
+  src: string;
+  poster: string;
+  caption: string;
+  subtitles?: string;
+};
+
 export type CredentialTier = {
   name: string;
   requirement: string;
@@ -68,6 +77,8 @@ export type Project = {
   screenshots?: string[];
   /** Demo video. Drop files into /public/videos and reference here. */
   video?: { src: string; poster?: string; caption?: string };
+  /** Full films for the case study. The card can preview one of them. */
+  films?: LaunchFilm[];
 
   links: {
     live?: string;

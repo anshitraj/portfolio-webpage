@@ -5,6 +5,8 @@ import {
   BarChart3,
   BriefcaseBusiness,
   FileText,
+  Film,
+  GitMerge,
   Github,
   Home,
   Mail,
@@ -30,6 +32,9 @@ const sections = [
 const commands = [
   { label: 'Go to Home', detail: 'Section', href: '#home', Icon: Home },
   { label: 'Go to Projects', detail: 'Section', href: '#projects', Icon: TerminalSquare },
+  { label: 'Algebra', detail: 'Agent payments case study', href: '/projects/algebra', Icon: TerminalSquare },
+  { label: 'Railor launch films', detail: 'Transfer comparison case study', href: '/projects/railor#launch-films', Icon: Film },
+  { label: 'Merged pull requests', detail: 'Open source', href: '#merged-prs', Icon: GitMerge },
   { label: 'Go to Experience', detail: 'Section', href: '#experience', Icon: BriefcaseBusiness },
   { label: 'Go to Proof', detail: 'Section', href: '#proof', Icon: BarChart3 },
   { label: 'Explore GitHub contributions', detail: 'Interactive 2D / 3D skyline', href: '#github', Icon: Github },

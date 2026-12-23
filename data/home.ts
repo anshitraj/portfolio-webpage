@@ -1,3 +1,5 @@
+import { algebra, railor } from './projects';
+
 export type HomeTech = {
   name: string;
   icon: string;
@@ -37,6 +39,7 @@ export type HomeProject = {
   logo?: string;
   image: string;
   video?: { src: string; poster: string; caption: string };
+  filmCount?: number;
   tags: string[];
   metrics: { value: string; label: string }[];
   live?: string;
@@ -45,7 +48,33 @@ export type HomeProject = {
   layout: 'spotlight' | 'flagship' | 'wide' | 'standard';
 };
 
+function featuredProduct(project: typeof algebra | typeof railor, emoji: string): HomeProject {
+  return {
+    tier: 'top',
+    layout: 'flagship',
+    slug: project.slug,
+    title: project.title,
+    subtitle: project.subtitle,
+    shortDescription: project.oneLiner,
+    description: project.whatIBuilt,
+    status: project.status,
+    year: project.year,
+    emoji,
+    logo: project.logo,
+    image: project.image,
+    video: project.video,
+    filmCount: 'films' in project ? project.films.length : undefined,
+    tags: project.tags,
+    metrics: project.metrics,
+    live: project.links.live,
+    repo: project.links.repo,
+    caseStudy: `/projects/${project.slug}`,
+  };
+}
+
 export const HOME_PROJECTS: HomeProject[] = [
+  featuredProduct(algebra, '🤖'),
+  featuredProduct(railor, '🌍'),
   {
     tier: 'top',
     slug: 'webcoin-labs',
@@ -184,28 +213,6 @@ export const HOME_PROJECTS: HomeProject[] = [
   },
   {
     tier: 'secondary',
-    slug: 'railor',
-    title: 'Railor',
-    shortDescription: 'Compare stablecoin, banking, card and compliance rails before integrating.',
-    subtitle: 'Financial infrastructure, mapped',
-    description:
-      'A source-backed intelligence and orchestration layer for comparing stablecoin, banking, card and compliance infrastructure before teams integrate.',
-    status: 'BUILDING',
-    year: '2026',
-    emoji: '🛤️',
-    logo: '/projects/railor/logo.svg',
-    image: '/projects/railor/cover.png',
-    tags: ['Stablecoins', 'Payments', 'APIs', 'Infrastructure'],
-    metrics: [
-      { value: '4', label: 'rail categories' },
-      { value: 'Live', label: 'change feed' },
-    ],
-    live: 'https://railor.xyz/',
-    repo: 'https://github.com/anshitraj/railor',
-    layout: 'standard',
-  },
-  {
-    tier: 'secondary',
     slug: 'cryptodapp',
     title: 'CryptoDapp.lol',
     shortDescription: 'A live product leaderboard powered by wallet-based USDC and USDT bids.',
@@ -309,4 +316,38 @@ export const HOME_PROJECTS: HomeProject[] = [
 /** Existing projects whose media and full case studies remain available below the primary grid. */
 export const MORE_PROJECT_SLUGS = [
   'mini-cast-store',
+] as const;
+
+/** Selected contributions to upstream projects. Dates are UTC merge dates. */
+export const MERGED_PRS = [
+  {
+    repo: 'c-ares/c-ares',
+    number: 1519,
+    merged: '2026-12-17',
+    summary: 'Replaced raw buffer access in the DNS configuration parser with c-ares containers.',
+  },
+  {
+    repo: 'meta/zstd',
+    number: 5202,
+    merged: '2026-12-16',
+    summary: 'Fixed a bounds check in Zstandard’s dictionary loader to avoid forming an out-of-bounds pointer.',
+  },
+  {
+    repo: 'getsentry/symbol-collector',
+    number: 266,
+    merged: '2026-12-14',
+    summary: 'Skipped uploads to Google Cloud Storage when a batch contains no debug files.',
+  },
+  {
+    repo: 'LedgerHQ/device-sdk-ts',
+    number: 2117,
+    merged: '2026-11-30',
+    summary: 'Fixed Ethereum message signing for accented characters and other multi-byte UTF-8 text.',
+  },
+  {
+    repo: 'blindpaylabs/blindpay-node',
+    number: 77,
+    merged: '2026-10-27',
+    summary: 'Added euro support to the Node.js SDK for incoming payments, payouts and FX quotes.',
+  },
 ] as const;

@@ -1,4 +1,124 @@
-import type { Project } from './types';
+import type { LaunchFilm, Project } from './types';
+
+export const algebra = {
+  slug: 'algebra',
+  tier: 'featured',
+  title: 'Algebra',
+  subtitle: 'Spending controls for AI agents',
+  status: 'LIVE',
+  year: '2026',
+  oneLiner: 'Set a budget for an AI agent to buy API calls in USDC without giving it your wallet keys.',
+  problem: 'An agent needs a weather forecast and a token price. Several APIs sell both. Who picks the seller, what can each call cost, and how do you check what the agent actually bought?',
+  whatIBuilt: 'I built a router that compares API quotes and checks each purchase against a Spend Pass. The pass sets a budget, a per-call limit and an approval threshold. On Solana devnet, Algebra pays the chosen provider and returns the result with a signed receipt.',
+  myRole: [
+    'Built the Go router and exposed it through REST and MCP.',
+    'Implemented the Solana vault and on-chain spending limits in Rust with Anchor.',
+    'Added Job Passes so agents can share a task budget and return unused funds.',
+    'Built the console for comparing offers, approving payments and reviewing receipts.',
+  ],
+  flow: [
+    'Set a budget and decide which purchases need approval.',
+    'Ask for a result. Algebra compares providers by price and availability.',
+    'Check the quote against the pass before paying in USDC over x402.',
+    'Verify the response and return it with a signed receipt.',
+  ],
+  challenges: 'A provider can time out after a payment goes through. Retrying the entire purchase could pay twice. I gave each request an idempotency key so a retry can recover the original result, and kept settlement checks separate from delivery checks.',
+  tech: ['Go', 'Rust', 'Anchor', 'Solana', 'x402', 'PostgreSQL', 'Next.js', 'MCP'],
+  tags: ['AI agents', 'Solana', 'x402', 'MCP'],
+  metrics: [
+    { value: '3', label: 'routing strategies' },
+    { value: 'USDC', label: 'Solana devnet' },
+    { value: 'Signed', label: 'receipts' },
+  ],
+  image: '/projects/algebra/cover.jpg',
+  hasRealImage: true,
+  logo: '/projects/algebra/mark.svg',
+  video: {
+    src: '/projects/algebra/walkthrough.mp4',
+    poster: '/projects/algebra/poster.jpg',
+    caption: 'On Solana devnet, I set approval rules, compare quotes for a Lisbon weather report and a SOL price, then check the receipt for the weather call.',
+  },
+  links: {
+    live: 'https://www.usealgebra.xyz/',
+    repo: 'https://github.com/anshitraj/algebra-ai',
+    extra: [{ label: 'Try the demo', href: 'https://www.usealgebra.xyz/demo' }],
+  },
+} satisfies Project;
+
+const railorFilms: LaunchFilm[] = [
+  {
+    title: 'Introducing Railor',
+    duration: '1:32',
+    src: '/projects/railor/launch.mp4',
+    poster: '/projects/railor/launch.jpg',
+    subtitles: '/projects/railor/launch.vtt',
+    caption: 'Follow a $1,000 transfer to India through bank fees, exchange rate markups and the final payout.',
+  },
+  {
+    title: 'Compare providers',
+    duration: '0:20',
+    src: '/projects/railor/compare.mp4',
+    poster: '/projects/railor/compare.jpg',
+    caption: 'A side-by-side comparison of Wise and Remitly shows how a fee and an exchange rate change the amount received.',
+  },
+  {
+    title: 'Global Routes',
+    duration: '0:15',
+    src: '/projects/railor/routes.mp4',
+    poster: '/projects/railor/routes.jpg',
+    subtitles: '/projects/railor/routes.vtt',
+    caption: 'Trace a route from Spain to Canada and find the providers that serve it.',
+  },
+  {
+    title: 'Railor for business',
+    duration: '0:56',
+    src: '/projects/railor/cinema.mp4',
+    poster: '/projects/railor/cinema.jpg',
+    caption: 'A tour of the tools for checking stablecoin routes, comparing payroll costs and monitoring prices.',
+  },
+];
+
+export const railor = {
+  slug: 'railor',
+  tier: 'featured',
+  title: 'Railor',
+  subtitle: 'International transfer comparison',
+  status: 'LIVE',
+  year: '2026',
+  oneLiner: 'Compare banks, transfer apps and stablecoin routes by how much the recipient gets after fees.',
+  problem: 'A transfer with no upfront fee can still cost more than one with a fee. To see the difference you need quotes for the same amount, destination and customer type, collected close together in time.',
+  whatIBuilt: 'I built Railor to rank transfer options by the final payout. Each price shows its source and when it was checked. People can set rate alerts, and finance teams can compare the cost of paying invoices or running payroll across countries.',
+  myRole: [
+    'Built the transfer calculator, provider comparisons and interactive route map.',
+    'Normalized exchange rates and fees from provider quotes and published price schedules.',
+    'Added historical pricing and read-only comparisons over REST and MCP.',
+    'Built invoice checks and payroll comparisons for finance teams.',
+  ],
+  flow: [
+    'Enter the amount, currencies and sender profile.',
+    'Find providers that serve the route and flag any eligibility conditions.',
+    'Compare fees, exchange rates and payouts with a source and timestamp for each price.',
+    'Choose a provider to complete the transfer or set an alert for a better rate.',
+  ],
+  challenges: 'A public quote can be current and still be unavailable to a particular customer. I separated the source of a price from account eligibility and labelled estimates so people can see what they still need to confirm with the provider.',
+  tech: ['TypeScript', 'Next.js', 'PostgreSQL', 'Cloud Run', 'REST', 'MCP'],
+  tags: ['Payments', 'FX', 'APIs', 'MCP'],
+  metrics: [
+    { value: '400+', label: 'providers tracked' },
+    { value: '109', label: 'countries' },
+    { value: '86', label: 'currencies' },
+  ],
+  image: '/projects/railor/launch.jpg',
+  hasRealImage: true,
+  logo: '/projects/railor/mark.png',
+  video: railorFilms[1],
+  films: railorFilms,
+  links: {
+    live: 'https://www.railor.xyz/',
+    repo: 'https://github.com/anshitraj/railor',
+    extra: [{ label: 'MCP docs', href: 'https://www.railor.xyz/docs/mcp' }],
+  },
+} satisfies Project;
 
 /**
  * Three tiers so the work reads as a hierarchy rather than 13 identical cards:
@@ -10,6 +130,8 @@ import type { Project } from './types';
  */
 export const projects: Project[] = [
   // ─────────────────────────────────────────────────────────── FEATURED ──
+  algebra,
+  railor,
   {
     slug: 'webcoin-labs',
     tier: 'featured',
@@ -906,7 +1028,7 @@ export function getProject(slug: string): Project | undefined {
 }
 
 /** Shown in the "Currently Building" strip directly under the hero. */
-export const CURRENTLY_BUILDING = ['webcoin-labs', 'arc-pass'] as const;
+export const CURRENTLY_BUILDING = [algebra.slug, railor.slug, 'webcoin-labs', 'arc-pass'] as const;
 
 /**
  * Narrow a project down to the fields the media components render.

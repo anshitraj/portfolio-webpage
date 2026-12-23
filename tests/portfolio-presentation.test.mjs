@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { runInNewContext } from 'node:vm';
 import test from 'node:test';
@@ -6,15 +6,22 @@ import assert from 'node:assert/strict';
 import ts from 'typescript';
 
 function dataset(path) {
-  const code = readFileSync(new URL(path, import.meta.url), 'utf8');
+  const url = new URL(path, import.meta.url);
+  const code = readFileSync(url, 'utf8');
   const { outputText } = ts.transpileModule(code, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } });
   const compiled = { exports: {} };
-  runInNewContext(outputText, { module: compiled, exports: compiled.exports, require: createRequire(import.meta.url) });
+  const require = createRequire(url);
+  runInNewContext(outputText, {
+    module: compiled,
+    exports: compiled.exports,
+    require: (id) => id.startsWith('.') ? dataset(new URL(`${id}.ts`, url)) : require(id),
+  });
   return compiled.exports;
 }
 
 const { IMPACT_GROUPS, IMPACT_METRICS } = dataset('../data/metrics.ts');
-const { HOME_PROJECTS } = dataset('../data/home.ts');
+const { HOME_PROJECTS, MERGED_PRS } = dataset('../data/home.ts');
+const { projects } = dataset('../data/projects.ts');
 const visible = IMPACT_METRICS.filter((metric) => metric.verified !== false);
 
 test('all 15 original quantified outcomes remain visible and grouped once', () => {
@@ -36,7 +43,53 @@ test('compact project copy retains the original descriptions, demos and proof po
     assert.ok(project.description.length > project.shortDescription.length);
     assert.ok(project.metrics.length >= 2);
   }
-  for (const project of HOME_PROJECTS.slice(0, 4)) assert.ok(project.video.src.endsWith('.mp4'));
+  for (const slug of ['webcoin-labs', 'arc-pass', 'arcpay', 'agentic-api-economy']) {
+    assert.ok(HOME_PROJECTS.find((project) => project.slug === slug).video.src.endsWith('.mp4'));
+  }
+});
+
+test('Algebra and Railor lead the grid with linked case studies and local media', () => {
+  assert.equal(new Set(HOME_PROJECTS.map((p) => p.slug)).size, HOME_PROJECTS.length);
+  assert.equal(new Set(projects.map((p) => p.slug)).size, projects.length);
+  for (const [index, slug] of ['algebra', 'railor'].entries()) {
+    const card = HOME_PROJECTS[index];
+    const study = projects.find((p) => p.slug === slug);
+    assert.equal(card.slug, slug);
+    assert.equal(card.tier, 'top');
+    assert.equal(card.caseStudy, `/projects/${study.slug}`);
+    assert.equal(card.repo, study.links.repo);
+    assert.equal(card.live, study.links.live);
+    assert.equal(card.video.src, study.video.src);
+    for (const asset of [card.logo, card.image, card.video.src, card.video.poster]) {
+      assert.ok(statSync(new URL(`../public${asset}`, import.meta.url)).size > 0);
+    }
+  }
+});
+
+test('Railor has four distinct launch films, playable files and matching posters', () => {
+  const { films } = projects.find((p) => p.slug === 'railor');
+  assert.equal(HOME_PROJECTS.find((p) => p.slug === 'railor').filmCount, films.length);
+  assert.equal(new Set(films.map((film) => film.src)).size, 4);
+  for (const film of films) {
+    assert.match(film.duration, /^\d+:\d{2}$/);
+    for (const asset of [film.src, film.poster]) {
+      assert.ok(statSync(new URL(`../public${asset}`, import.meta.url)).size > 0);
+    }
+    if (film.subtitles) {
+      assert.match(readFileSync(new URL(`../public${film.subtitles}`, import.meta.url), 'utf8'), /^WEBVTT/);
+    }
+  }
+});
+
+test('selected pull requests point to distinct upstream merges, newest first', () => {
+  assert.ok(MERGED_PRS.length >= 5);
+  assert.equal(new Set(MERGED_PRS.map((pr) => `${pr.repo}#${pr.number}`)).size, MERGED_PRS.length);
+  for (const [index, pr] of MERGED_PRS.entries()) {
+    assert.match(pr.repo, /^[\w.-]+\/[\w.-]+$/);
+    assert.ok(Number.isInteger(pr.number) && pr.number > 0);
+    assert.equal(new Date(pr.merged).toISOString().slice(0, 10), pr.merged);
+    if (index) assert.ok(pr.merged <= MERGED_PRS[index - 1].merged);
+  }
 });
 
 test('GitHub follows projects and uses scroll-driven 2D to 3D with manual controls', () => {

@@ -13,6 +13,7 @@ import {
   Code2,
   DollarSign,
   FileText,
+  GitMerge,
   Github,
   Handshake,
   Linkedin,
@@ -31,7 +32,7 @@ import {
 } from 'lucide-react';
 import { visibleAchievements } from '@/data/achievements';
 import { experience } from '@/data/experience';
-import { HOME_PROJECTS, HOME_TECH, MORE_PROJECT_SLUGS, type HomeProject } from '@/data/home';
+import { HOME_PROJECTS, HOME_TECH, MERGED_PRS, MORE_PROJECT_SLUGS, type HomeProject } from '@/data/home';
 import { ECOSYSTEM_WORK, IMPACT_GROUPS, IMPACT_METRICS } from '@/data/metrics';
 import { projects } from '@/data/projects';
 import { RESUME_TRACKS } from '@/data/resumes';
@@ -110,11 +111,19 @@ function ProjectCard({ project }: { project: HomeProject }) {
   };
 
   return (
-    <article id={`project-${project.slug}`} className={`${styles.projectCard} ${styles[project.layout]}`}>
+    <article id={`project-${project.slug}`} className={`group ${styles.projectCard} ${styles[project.layout]}`}>
       <div className={styles.projectMediaShell}>
         <div className={styles.projectMediaTopline}>
           <span>{project.emoji} {project.tags[0]}</span>
-          <span>{project.video ? <><Play aria-hidden /> WALKTHROUGH</> : 'LIVE PRODUCT'}</span>
+          {project.video && project.caseStudy ? (
+            <Link href={`${project.caseStudy}#${project.filmCount ? 'launch-films' : 'demo'}`}>
+              <Play aria-hidden />
+              {project.filmCount ? `Watch ${project.filmCount} launch films` : 'Watch demo'}
+              <ArrowUpRight aria-hidden />
+            </Link>
+          ) : (
+            <span>{project.video ? <><Play aria-hidden /> WALKTHROUGH</> : 'LIVE PRODUCT'}</span>
+          )}
         </div>
         <ProjectMedia
           project={mediaProject}
@@ -123,7 +132,6 @@ function ProjectCard({ project }: { project: HomeProject }) {
             : project.layout === 'flagship' || project.layout === 'wide'
               ? '(max-width: 760px) 100vw, 680px'
               : '(max-width: 760px) 100vw, 470px'}
-          priority={project.slug === 'unipayscan'}
           className={`${styles.projectMedia} ${project.video ? styles.projectVideo : ''}`}
           imgClassName={styles.projectMediaImage}
         />
@@ -170,6 +178,36 @@ function ProjectCard({ project }: { project: HomeProject }) {
         </footer>
       </div>
     </article>
+  );
+}
+
+function MergedPullRequests() {
+  const date = new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+  });
+
+  return (
+    <div className={styles.merges} id="merged-prs">
+      <header>
+        <h3>Selected merged pull requests</h3>
+        <a href={`https://github.com/search?q=is%3Apr+is%3Amerged+author%3A${SITE.handle}+is%3Apublic&type=pullrequests`} target="_blank" rel="noreferrer">
+          All merged PRs <ArrowUpRight aria-hidden />
+        </a>
+      </header>
+      <ul>
+        {MERGED_PRS.map(({ repo, number, summary, merged }) => (
+          <li key={`${repo}#${number}`}>
+            <a href={`https://github.com/${repo}/pull/${number}`} target="_blank" rel="noreferrer">
+              <GitMerge aria-hidden />
+              <strong>{repo} <span>#{number}</span></strong>
+              <p>{summary}</p>
+              <time dateTime={merged}>{date.format(new Date(merged))}</time>
+              <ArrowUpRight aria-hidden />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -255,7 +293,8 @@ export function HomePortfolio() {
 
               <ul className={styles.profilePoints}>
                 <li><span aria-hidden>⚡</span><p>I build <strong>payment infrastructure</strong>, <strong>agentic systems</strong> and zero-to-one fintech products.</p></li>
-                <li><span aria-hidden>🧭</span><p>Currently building <a href="https://universal-payment-scanner.vercel.app/" target="_blank" rel="noreferrer">UniPayScan</a> and <a href="https://railor.xyz/" target="_blank" rel="noreferrer">Railor</a>.</p></li>
+                <li><span aria-hidden>🧭</span><p>I built <Link href="/projects/algebra">Algebra</Link> for agent payments and <Link href="/projects/railor">Railor</Link> for comparing international transfers.</p></li>
+                <li><span aria-hidden><GitMerge size={16} /></span><p>My <a href="#merged-prs">merged pull requests</a> include fixes for Zstandard, c-ares, Sentry and Ledger.</p></li>
               </ul>
 
               <div className={styles.profileActions}>
@@ -296,7 +335,7 @@ export function HomePortfolio() {
             <SectionHeading id="projects-title" index="02" title="Projects" note="Watch the demos. Explore the builds." />
             <div className={styles.projectTierHeading}>
               <div><span aria-hidden>◆</span><strong>Top products</strong></div>
-              <small>05 / flagship builds</small>
+              <small>{String(topProjects.length).padStart(2, '0')} / flagship builds</small>
             </div>
             <div className={styles.projectGrid}>
               {topProjects.map((project) => <ProjectCard key={project.slug} project={project} />)}
@@ -323,7 +362,8 @@ export function HomePortfolio() {
           </section>
 
           <section className={styles.section} id="github" aria-labelledby="github-title">
-            <SectionHeading id="github-title" index="03" title="GitHub" note="From daily commits to a year of building." />
+            <SectionHeading id="github-title" index="03" title="GitHub" note="Open source contributions and daily activity." />
+            <MergedPullRequests />
             <GitHubContributions />
           </section>
 
