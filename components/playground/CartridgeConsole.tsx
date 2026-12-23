@@ -241,7 +241,7 @@ export function CartridgeConsole() {
                           {p.title}
                         </span>
                         <span className="block truncate font-mono text-[11px] uppercase tracking-[0.1em] text-[rgb(var(--bench-dim))]">
-                          {p.status} · {p.year}
+                          <span className={p.status === 'CLOSED' ? 'text-red-600 dark:text-red-300' : undefined}>{p.status}</span> · {p.year}
                         </span>
                       </span>
                     </button>

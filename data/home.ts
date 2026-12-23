@@ -1,4 +1,4 @@
-import { algebra, railor } from './projects';
+import { algebra, failSafe, railor, railorPay, signScope, trader } from './projects';
 
 export type HomeTech = {
   name: string;
@@ -11,7 +11,7 @@ export const HOME_TECH: HomeTech[] = [
   { name: 'TypeScript', icon: '/tech/typescript.svg', href: 'https://www.typescriptlang.org/', tone: '#3178c6' },
   { name: 'Rust', icon: '/tech/rust.svg', href: 'https://www.rust-lang.org/', tone: '#a84e2a' },
   { name: 'Python', icon: '/tech/python.svg', href: 'https://www.python.org/', tone: '#3776ab' },
-  { name: 'Go language', icon: '/tech/go.svg', href: 'https://go.dev/', tone: '#00add8' },
+  { name: 'Go', icon: '/tech/go.svg', href: 'https://go.dev/', tone: '#00add8' },
   { name: 'React', icon: '/tech/react.svg', href: 'https://react.dev/', tone: '#087ea4' },
   { name: 'Next.js', icon: '/tech/nextdotjs.svg', href: 'https://nextjs.org/', tone: '#3e3e46' },
   { name: 'Tailwind CSS', icon: '/tech/tailwindcss.svg', href: 'https://tailwindcss.com/', tone: '#0f766e' },
@@ -33,9 +33,9 @@ export type HomeProject = {
   subtitle: string;
   description: string;
   shortDescription?: string;
-  status: 'BUILDING' | 'LIVE' | 'OPEN SOURCE';
+  status: 'BUILDING' | 'LIVE' | 'OPEN SOURCE' | 'BETA';
   year: string;
-  emoji: string;
+  track?: 'gtm';
   logo?: string;
   image: string;
   video?: { src: string; poster: string; caption: string };
@@ -48,7 +48,7 @@ export type HomeProject = {
   layout: 'spotlight' | 'flagship' | 'wide' | 'standard';
 };
 
-function featuredProduct(project: typeof algebra | typeof railor, emoji: string): HomeProject {
+function featuredProduct(project: typeof algebra | typeof railor | typeof railorPay | typeof trader | typeof signScope | typeof failSafe): HomeProject {
   return {
     tier: 'top',
     layout: 'flagship',
@@ -59,23 +59,27 @@ function featuredProduct(project: typeof algebra | typeof railor, emoji: string)
     description: project.whatIBuilt,
     status: project.status,
     year: project.year,
-    emoji,
     logo: project.logo,
     image: project.image,
     video: project.video,
     filmCount: 'films' in project ? project.films.length : undefined,
     tags: project.tags,
     metrics: project.metrics,
-    live: project.links.live,
-    repo: project.links.repo,
+    live: 'live' in project.links ? project.links.live : undefined,
+    repo: 'repo' in project.links ? project.links.repo : undefined,
     caseStudy: `/projects/${project.slug}`,
   };
 }
 
 export const HOME_PROJECTS: HomeProject[] = [
-  featuredProduct(algebra, '🤖'),
-  featuredProduct(railor, '🌍'),
+  featuredProduct(algebra),
+  featuredProduct(railor),
+  featuredProduct(trader),
+  featuredProduct(railorPay),
+  featuredProduct(failSafe),
+  featuredProduct(signScope),
   {
+    track: 'gtm',
     tier: 'top',
     slug: 'webcoin-labs',
     title: 'Webcoin Labs',
@@ -85,7 +89,6 @@ export const HOME_PROJECTS: HomeProject[] = [
       'An operating layer for early-stage founders: identity, builder discovery, investor access and launch support in one place instead of across fifteen tabs.',
     status: 'BUILDING',
     year: '2022 — Present',
-    emoji: '🌐',
     logo: '/logos/webcoinlabs.jpg',
     image: '/projects/webcoin-labs/cover.png',
     video: {
@@ -105,6 +108,7 @@ export const HOME_PROJECTS: HomeProject[] = [
   },
   {
     tier: 'top',
+    track: 'gtm',
     slug: 'arc-pass',
     title: 'Arc Pass',
     shortDescription: 'Founder and builder credentials backed by verifiable on-chain work.',
@@ -113,7 +117,6 @@ export const HOME_PROJECTS: HomeProject[] = [
       'A credential layer for the Arc ecosystem where access is earned from verifiable building history—not from simply claiming a title.',
     status: 'BUILDING',
     year: '2025 — Present',
-    emoji: '🎫',
     logo: '/logos/ArcPass.png',
     image: '/projects/arc-pass/cover.png',
     video: {
@@ -132,7 +135,7 @@ export const HOME_PROJECTS: HomeProject[] = [
     layout: 'standard',
   },
   {
-    tier: 'top',
+    tier: 'secondary',
     slug: 'arcpay',
     title: 'ArcPay',
     shortDescription: 'Create payment links, verify settlement and issue receipts through one stablecoin API.',
@@ -141,7 +144,6 @@ export const HOME_PROJECTS: HomeProject[] = [
       'Developer-first stablecoin infrastructure for merchants and applications: payment links, verification, settlement tracking and receipts behind one API.',
     status: 'LIVE',
     year: '2025',
-    emoji: '💸',
     logo: '/logos/ArcPay.jpg',
     image: '/projects/arcpay/cover.png',
     video: {
@@ -161,7 +163,7 @@ export const HOME_PROJECTS: HomeProject[] = [
     layout: 'standard',
   },
   {
-    tier: 'top',
+    tier: 'secondary',
     slug: 'agentic-api-economy',
     title: 'Agentic API Economy',
     shortDescription: 'AI agents plan requests, pay for APIs and return answers—with a live execution trace.',
@@ -170,7 +172,6 @@ export const HOME_PROJECTS: HomeProject[] = [
       'A full-stack agentic economy where a natural-language request is planned, paid for through x402 and Circle Gateway, and answered autonomously.',
     status: 'LIVE',
     year: '2026',
-    emoji: '⚙️',
     image: '/projects/agentic-api-economy/cover.png',
     video: {
       src: '/projects/agentic-api-economy/walkthrough.mp4',
@@ -189,7 +190,7 @@ export const HOME_PROJECTS: HomeProject[] = [
     layout: 'wide',
   },
   {
-    tier: 'top',
+    tier: 'secondary',
     slug: 'unipayscan',
     title: 'UniPayScan',
     shortDescription: 'One parser for payment QRs, wallet addresses and links. Zero network calls.',
@@ -198,8 +199,6 @@ export const HOME_PROJECTS: HomeProject[] = [
       'Detects, validates and normalizes payment QRs, wallet addresses and payment links across fiat and crypto—with the core parser making zero network calls.',
     status: 'OPEN SOURCE',
     year: '2026',
-    emoji: '🔎',
-    logo: '/projects/unipayscan/logo.svg',
     image: '/projects/unipayscan/cover.png',
     tags: ['Rust', 'Payments', 'WASM', 'SDKs'],
     metrics: [
@@ -221,8 +220,6 @@ export const HOME_PROJECTS: HomeProject[] = [
       'A live bidding leaderboard where crypto products compete for placement by paying directly from a wallet in USDC or USDT.',
     status: 'LIVE',
     year: '2026',
-    emoji: '📈',
-    logo: '/projects/cryptodapp/logo.png',
     image: '/projects/cryptodapp/cover.png',
     tags: ['Next.js', 'Stablecoins', 'Multi-chain', 'Marketplace'],
     metrics: [
@@ -230,6 +227,7 @@ export const HOME_PROJECTS: HomeProject[] = [
       { value: '2', label: 'stablecoins' },
     ],
     live: 'https://www.cryptodapp.lol/',
+    repo: 'https://github.com/anshitraj/cryptodapp.lol',
     layout: 'standard',
   },
   {
@@ -242,7 +240,6 @@ export const HOME_PROJECTS: HomeProject[] = [
       'Lets autonomous agents transact without unrestricted wallet access by enforcing spend limits, recipients and policy outside the model.',
     status: 'OPEN SOURCE',
     year: '2025',
-    emoji: '🤖',
     logo: '/logos/omniclaw.jpg',
     image: '/projects/omniclaw/cover.png',
     video: {
@@ -257,36 +254,9 @@ export const HOME_PROJECTS: HomeProject[] = [
       { value: '100+', label: 'test payments' },
     ],
     live: 'https://omniclaw.ai/',
+    repo: 'https://github.com/anshitraj/omniclaw-demo',
     caseStudy: '/projects/omniclaw',
     layout: 'wide',
-  },
-  {
-    tier: 'secondary',
-    slug: 'ledger-agent-firewall',
-    title: 'Ledger Agent Firewall',
-    shortDescription: 'Stop prompt-injected payments before they reach a hardware wallet.',
-    subtitle: 'AI transaction security',
-    description:
-      'A deterministic signing gate that catches prompt-injected payment instructions before a transaction reaches a hardware wallet.',
-    status: 'LIVE',
-    year: '2026',
-    emoji: '🛡️',
-    logo: '/logos/ledger.jpg',
-    image: '/projects/ledger-agent-firewall/cover.png',
-    video: {
-      src: '/projects/ledger-agent-firewall/walkthrough.mp4',
-      poster: '/projects/ledger-agent-firewall/poster.jpg',
-      caption: 'A poisoned invoice is stopped before hardware-wallet signing.',
-    },
-    tags: ['Security', 'Ledger', 'Gemini', 'Payments'],
-    metrics: [
-      { value: '12K+', label: 'project views' },
-      { value: '$100', label: 'N3XT prize' },
-    ],
-    live: 'https://hardware-firewall.vercel.app/',
-    repo: 'https://github.com/anshitraj/Ledger-FailSafe',
-    caseStudy: '/projects/ledger-agent-firewall',
-    layout: 'standard',
   },
   {
     tier: 'secondary',
@@ -298,7 +268,6 @@ export const HOME_PROJECTS: HomeProject[] = [
       'A Flutter marketplace where an NFC tag on physical artwork resolves to on-chain provenance and ownership on Solana.',
     status: 'LIVE',
     year: '2026',
-    emoji: '🎨',
     logo: '/logos/Artyug.png',
     image: '/projects/artyug/cover.png',
     tags: ['Flutter', 'Solana', 'NFC', 'Marketplace'],
@@ -313,9 +282,8 @@ export const HOME_PROJECTS: HomeProject[] = [
   },
 ];
 
-/** Existing projects whose media and full case studies remain available below the primary grid. */
 export const MORE_PROJECT_SLUGS = [
-  'mini-cast-store',
+  'tally-this', 'metabolic-ai', 'private-ledger-flow', 'artyug-verifier',
 ] as const;
 
 /** Selected contributions to upstream projects. Dates are UTC merge dates. */

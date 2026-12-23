@@ -120,6 +120,111 @@ export const railor = {
   },
 } satisfies Project;
 
+export const trader = {
+  slug: 'solana-trading-bot',
+  tier: 'featured',
+  title: 'Solana Trading Bot',
+  subtitle: 'Low-latency Telegram trading',
+  status: 'BETA',
+  year: '2026',
+  oneLiner: 'A Rust trading engine that sends a signed order over three routes and measures when it first appears in a Solana block.',
+  problem: 'An RPC notification includes time spent waiting for the notification itself. I wanted to measure how much of that delay came from submitting a trade and how much came from observing it.',
+  whatIBuilt: 'I connected a Telegram interface to a Rust engine that signs once and sends the same transaction through three routes. An observer reads incoming block fragments to spot the transaction before the usual RPC notification.',
+  flow: ['Price the order from live data.', 'Sign once in Rust.', 'Send the same bytes to the leader, Helius and RPC.', 'Measure first observation and check finality separately.'],
+  challenges: 'In the November 2026 benchmark, all 162 mainnet test trades finalized. With the GetBlock feed the median time from send to first observation was 54 ms. Finality happens later. The bot remains an unaudited private beta with mainnet trading disabled by default.',
+  tech: ['Rust', 'Solana', 'Telegram', 'Helius', 'GetBlock'],
+  tags: ['Rust', 'Solana', 'Telegram'],
+  metrics: [
+    { value: '162', label: 'test trades finalized' },
+    { value: '54 ms', label: 'median detection' },
+    { value: '3', label: 'send routes' },
+  ],
+  image: '/projects/solana-trading-bot/cover.jpg',
+  hasRealImage: true,
+  logo: '/tech/solana.svg',
+  video: {
+    src: '/projects/solana-trading-bot/explainer.mp4',
+    poster: '/projects/solana-trading-bot/poster.jpg',
+    caption: 'Animated benchmark breakdown. Each square represents one finalized trade in the November 2026 test run.',
+  },
+  links: { repo: 'https://github.com/anshitraj/low-latency-trading-bot-on-solana' },
+} satisfies Project;
+
+export const railorPay = {
+  slug: 'railor-pay',
+  tier: 'featured',
+  title: 'Railor Pay',
+  subtitle: 'Stablecoin checkout for merchants',
+  status: 'LIVE',
+  year: '2026',
+  oneLiner: 'Collect USDC and EURC through hosted checkout, payment links, invoices and QR codes.',
+  problem: 'A merchant needs to know which order a wallet transfer belongs to and when that order is ready to fulfil.',
+  whatIBuilt: 'I built the checkout flow and payment tracking for Railor Pay, the next version of ArcPay. Merchants can create invoices or links, follow payment status and receive signed webhook events in their own application.',
+  tech: ['TypeScript', 'React', 'PostgreSQL', 'JavaScript SDK', 'Python SDK'],
+  tags: ['Checkout', 'Stablecoins', 'SDKs'],
+  metrics: [{ value: '2', label: 'stablecoins' }, { value: '2', label: 'SDKs' }, { value: 'Signed', label: 'webhooks' }],
+  image: '/projects/railor-pay/poster.jpg',
+  hasRealImage: true,
+  logo: '/projects/railor-pay/mark.svg',
+  video: {
+    src: '/projects/railor-pay/demo.mp4',
+    poster: '/projects/railor-pay/poster.jpg',
+    caption: 'Seven product clips covering payment links, checkout, QR payments, invoices, fees, API requests and webhooks.',
+  },
+  links: { live: 'https://pay.railor.xyz/' },
+} satisfies Project;
+
+export const signScope = {
+  slug: 'ledger-signscope',
+  tier: 'featured',
+  title: 'Ledger SignScope',
+  subtitle: 'Pre-signing transaction checks',
+  status: 'OPEN SOURCE',
+  year: '2026',
+  oneLiner: 'Compare a payment prepared by an AI agent with the original request before it reaches Ledger.',
+  problem: 'A payment proposal can look valid even when an invoice has persuaded the agent to change the recipient.',
+  whatIBuilt: 'I built a deterministic check for the recipient, amount, asset, chain and invoice ID. SignScope compares the agent’s proposal with the original request and blocks mismatches before the signing step.',
+  flow: ['Capture the payment request.', 'Scan the invoice for hidden instructions.', 'Compare the proposed transaction field by field.', 'Apply the verdict before enabling Ledger signing.'],
+  tech: ['TypeScript', 'React', 'Express', 'Gemini', 'Zod', 'Ledger DMK', 'Speculos'],
+  tags: ['Ledger', 'AI agents', 'Security'],
+  metrics: [{ value: '5', label: 'fields compared' }, { value: '3', label: 'risk verdicts' }, { value: 'Ledger', label: 'signing gate' }],
+  image: '/projects/ledger-signscope/cover.jpg',
+  hasRealImage: true,
+  logo: '/logos/ledger.jpg',
+  video: {
+    src: '/projects/ledger-signscope/explainer.mp4',
+    poster: '/projects/ledger-signscope/poster.jpg',
+    caption: 'Illustrated example of a recipient mismatch. The proposed transfer stops before a signature is requested.',
+  },
+  links: { repo: 'https://github.com/anshitraj/ledger-signscope' },
+} satisfies Project;
+
+export const failSafe = {
+  slug: 'ledger-agent-firewall',
+  tier: 'featured',
+  title: 'Ledger FailSafe',
+  subtitle: 'Hardware wallet signing demo',
+  status: 'LIVE',
+  year: '2026',
+  oneLiner: 'A testnet demo showing how a person can catch a redirected invoice payment on a Ledger display.',
+  problem: 'What happens if an AI agent prepares the wrong transaction and the software checks miss it?',
+  whatIBuilt: 'I built two versions of the same payment. A clean invoice produces the expected address. A compromised invoice changes it. The user checks the destination on the simulated device and can reject the transfer.',
+  flow: ['Choose a clean or compromised invoice.', 'Let the agent prepare the transfer.', 'Read the destination in the Ledger Ethereum app running in Speculos.', 'Approve the expected recipient or reject the mismatch.'],
+  myRole: ['Integrated Ledger Device Management Kit and the Ethereum signer.', 'Built the side-by-side payment scenarios and signing console.'],
+  tech: ['TypeScript', 'Next.js', 'Ledger DMK', 'Speculos', 'Ethereum Sepolia'],
+  tags: ['Ledger', 'Speculos', 'Ethereum'],
+  metrics: [{ value: '12K+', label: 'project views' }, { value: '$100', label: 'N3XT prize' }, { value: '2', label: 'test scenarios' }],
+  image: '/projects/ledger-agent-firewall/cover.png',
+  hasRealImage: true,
+  logo: '/logos/ledger.jpg',
+  video: {
+    src: '/projects/ledger-agent-firewall/walkthrough.mp4',
+    poster: '/projects/ledger-agent-firewall/poster.jpg',
+    caption: 'A Sepolia demonstration using Ledger’s Speculos emulator. Independent project for Ledger N3XT Build & Show.',
+  },
+  links: { live: 'https://hardware-firewall.vercel.app/', repo: 'https://github.com/anshitraj/Ledger-FailSafe' },
+} satisfies Project;
+
 /**
  * Three tiers so the work reads as a hierarchy rather than 13 identical cards:
  *   featured    → full case study, large card
@@ -132,6 +237,42 @@ export const projects: Project[] = [
   // ─────────────────────────────────────────────────────────── FEATURED ──
   algebra,
   railor,
+  trader,
+  railorPay,
+  failSafe,
+  signScope,
+  {
+    slug: 'tally-this',
+    title: 'TallyThis',
+    tier: 'selected',
+    subtitle: 'Accounting automation',
+    year: '2026',
+    status: 'LIVE',
+    oneLiner: 'Turn bank statements into checked Tally entries and marketplace reports into GST summaries.',
+    whatIBuilt: 'I built an upload and review workflow for accountants. It reads statements, applies ledger rules and lets the accountant correct entries before exporting to Tally.',
+    tech: ['Next.js', 'PostgreSQL', 'OCR', 'Docker'],
+    tags: ['Accounting', 'Automation'],
+    metrics: [],
+    image: '/projects/tally-this/cover.jpg',
+    hasRealImage: true,
+    links: { live: 'https://www.tallythis.xyz/', repo: 'https://github.com/anshitraj/tally-this' },
+  },
+  {
+    slug: 'metabolic-ai',
+    title: 'Metabolic AI',
+    tier: 'selected',
+    subtitle: 'Model routing on a budget',
+    year: '2026',
+    status: 'LIVE',
+    oneLiner: 'An AI service that prices each request and picks a model it can afford to run.',
+    whatIBuilt: 'I connected model selection to a running treasury balance. The service tracks the cost and revenue of each answer and publishes a record on NEAR testnet that people can check against their receipts.',
+    tech: ['NEAR testnet', 'Model routing', 'API'],
+    tags: ['AI', 'NEAR'],
+    metrics: [],
+    image: '/projects/metabolic-ai/cover.jpg',
+    hasRealImage: true,
+    links: { live: 'https://metabolic-ai-five.vercel.app/', repo: 'https://github.com/anshitraj/metabolic-ai' },
+  },
   {
     slug: 'webcoin-labs',
     tier: 'featured',
@@ -440,76 +581,6 @@ export const projects: Project[] = [
   },
 
   {
-    slug: 'ledger-agent-firewall',
-    tier: 'featured',
-    title: 'Ledger Agent Firewall',
-    subtitle: 'AI Transaction Security',
-    status: 'LIVE',
-    year: '2026',
-    oneLiner:
-      'A deterministic security layer that catches prompt-injected payment instructions before they ever reach a hardware wallet for signing.',
-
-    problem: `An AI agent processing an invoice will read whatever is in that invoice — including instructions hidden inside it. A poisoned document can redirect a payment to an attacker's address, and the agent will produce a perfectly well-formed transaction for it. The model is the vulnerability, so the model cannot also be the check.`,
-
-    whyIBuiltIt: `Treasury agents are being deployed right now on the assumption that the model will behave. That assumption fails on the first adversarial invoice. The fix has to sit outside the model, at the hardware boundary.`,
-
-    whatIBuilt: `A verification gate between agent output and hardware signing. The user's stated intent is captured first. The invoice is scanned separately. The AI-produced transaction is then compared deterministically against the original intent — not by another model, by code — and the difference drives a risk decision. Only transactions that survive that comparison reach the Ledger signing gate, where the device's trusted display shows the user what they are actually signing.`,
-
-    flow: [
-      'User intent captured',
-      'Invoice scanned',
-      'AI produces a transaction',
-      'Deterministic comparison against original intent',
-      'Risk decision',
-      'Ledger signing gate — trusted display confirms',
-    ],
-
-    myRole: [
-      'Security architecture and threat model',
-      'Deterministic comparison engine',
-      'Ledger DMK and Speculos integration',
-      'API design with OpenAPI and Zod validation',
-      'Full frontend',
-    ],
-
-    challenges: `The comparison layer cannot use an LLM — that would reintroduce the exact vulnerability it exists to close. Everything had to reduce to deterministic checks over structured transaction fields, which means the parsing has to be exhaustive rather than clever.`,
-
-    learned: `Hardware wallets already solve this problem; the industry just stopped routing decisions through them. The trusted display is the last surface an attacker cannot reach, and any agent architecture that bypasses it is trusting the wrong component.`,
-
-    tech: [
-      'Gemini',
-      'Ledger DMK',
-      'Speculos',
-      'TypeScript',
-      'React',
-      'Vite',
-      'Express',
-      'OpenAPI',
-      'Zod',
-    ],
-    tags: ['Security', 'Agentic AI', 'Ledger', 'Hardware Wallet'],
-
-    metrics: [
-      { label: 'Project views', value: '12K+' },
-      { label: 'Recognition', value: 'Engagement from Ledger leadership' },
-    ],
-
-    image: '/projects/ledger-agent-firewall/cover.png',
-    hasRealImage: true,
-    logo: '/logos/ledger.jpg',
-    video: {
-      src: '/projects/ledger-agent-firewall/walkthrough.mp4',
-      poster: '/projects/ledger-agent-firewall/poster.jpg',
-      caption: 'A poisoned invoice caught before the transaction it produces ever reaches the Ledger signing gate.',
-    },
-    links: {
-      live: 'https://hardware-firewall.vercel.app',
-      repo: 'https://github.com/anshitraj/Ledger-FailSafe',
-      extra: [{ label: 'SignScope', href: 'https://github.com/anshitraj/ledger-signscope' }],
-    },
-  },
-
-  {
     slug: 'agentic-api-economy',
     tier: 'featured',
     title: 'Agentic API Economy',
@@ -591,7 +662,7 @@ export const projects: Project[] = [
     tier: 'featured',
     title: 'Mini Cast Store',
     subtitle: 'Mini-App Marketplace',
-    status: 'LIVE',
+    status: 'CLOSED',
     year: '2025',
     oneLiner:
       'A marketplace for Base and Farcaster mini-apps — developer submission, review, moderation and discovery, shipped end to end.',
@@ -632,9 +703,7 @@ export const projects: Project[] = [
 
     image: '/projects/mini-cast-store/cover.png',
     hasRealImage: true,
-    logo: '/logos/minicast.jpg',
     links: {
-      live: 'https://www.minicast.store',
       repo: 'https://github.com/anshitraj/farcaster-base-hub',
     },
   },
@@ -734,34 +803,18 @@ export const projects: Project[] = [
     slug: 'riddlepay',
     tier: 'selected',
     title: 'RiddlePay',
-    subtitle: 'Gamified Rewards Platform',
-    status: 'LIVE',
+    subtitle: 'Riddle-locked gifts on Base',
+    status: 'CLOSED',
     year: '2025',
-    oneLiner:
-      'A rewards platform built to test growth loops — challenges, referrals and retention experiments layered on crypto incentives.',
-    problem: `Reward products acquire users cheaply and lose them just as fast. The interesting question is not how to get someone to claim a reward once, it is what brings them back on day seven.`,
-    whatIBuilt: `A challenge-and-reward loop with referrals, built specifically so the growth mechanics could be measured and iterated rather than assumed.`,
-    myRole: ['Product and engineering', 'Growth loop design', 'Retention experiments'],
-    learned: `Referral loops only compound when the reward is worth less than the effort of gaming them. Most of the tuning was on that boundary.`,
-    tech: ['React', 'Node.js', 'PostgreSQL', 'Solana'],
-    tags: ['Gamification', 'Growth', 'Consumer'],
-    metrics: [
-      {
-        label: 'Users',
-        value: '500+',
-        verified: false,
-        note: 'Awaiting confirmation.',
-      },
-      {
-        label: 'Engagement improvement',
-        value: '40%',
-        verified: false,
-        note: 'Awaiting confirmation of baseline and measurement window.',
-      },
-    ],
+    oneLiner: 'A Base mini app for sending a friend a USDC or ETH gift they could claim by solving a riddle.',
+    whatIBuilt: 'I built a gift link flow that let the sender write a riddle, fund the gift and share it. A correct answer unlocked the claim. An expiry let the sender recover an unclaimed gift.',
+    myRole: ['Gift creation and claim flow', 'Wallet integration', 'Custom expiration settings'],
+    tech: ['Base', 'ETH', 'USDC', 'ethers.js'],
+    tags: ['Mini app', 'Payments'],
+    metrics: [],
     image: '/projects/riddlepay/cover.png',
     hasRealImage: true,
-    links: { live: 'https://www.riddlepay.tech' },
+    links: { repo: 'https://github.com/anshitraj/Riddlepay' },
   },
 
   {
@@ -803,7 +856,7 @@ export const projects: Project[] = [
     metrics: [{ label: 'Focus', value: 'Encrypted computation' }],
     image: '/projects/private-ledger-flow/cover.png',
     hasRealImage: true,
-    links: { live: 'https://private-ledger-steel.vercel.app' },
+    links: { repo: 'https://github.com/anshitraj/private-ledger-flow' },
   },
 
   {

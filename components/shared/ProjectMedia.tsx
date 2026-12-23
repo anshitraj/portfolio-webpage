@@ -156,12 +156,6 @@ export function ProjectMedia({
         />
       )}
 
-      {/* Tagged so it reads as a real recording, not a decorative loop */}
-      <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-pill bg-ink/75 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-paper backdrop-blur-sm">
-        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-paper" aria-hidden />
-        Demo
-      </span>
-
       {showControl ? (
         <button
           type="button"

@@ -7,13 +7,15 @@ import {
   Bot,
   Boxes,
   CalendarDays,
-  Check,
   ChevronDown,
   Cloud,
   Code2,
   DollarSign,
   FileText,
   GitMerge,
+  Images,
+  QrCode,
+  ChartNoAxesColumnIncreasing,
   Github,
   Handshake,
   Linkedin,
@@ -25,7 +27,6 @@ import {
   Radio,
   Rocket,
   ShieldCheck,
-  Sparkles,
   TrendingUp,
   Trophy,
   Users,
@@ -33,10 +34,14 @@ import {
 import { visibleAchievements } from '@/data/achievements';
 import { experience } from '@/data/experience';
 import { HOME_PROJECTS, HOME_TECH, MERGED_PRS, MORE_PROJECT_SLUGS, type HomeProject } from '@/data/home';
-import { ECOSYSTEM_WORK, IMPACT_GROUPS, IMPACT_METRICS } from '@/data/metrics';
+import { galleryImageCount } from '@/data/gallery';
+import { filmCount } from '@/data/films';
+import { CountUp } from '@/components/shared/CountUp';
+import { TechStrip } from './TechStrip';
+import { ECOSYSTEM_WORK, IMPACT_METRICS } from '@/data/metrics';
 import { projects } from '@/data/projects';
 import { RESUME_TRACKS } from '@/data/resumes';
-import { ABOUT, SITE } from '@/data/site';
+import { SITE } from '@/data/site';
 import { writing } from '@/data/writing';
 import { visible } from '@/lib/metrics';
 import { ProjectMedia } from '@/components/shared/ProjectMedia';
@@ -56,15 +61,17 @@ const socials = [
   { label: 'GitHub', href: SITE.socials.github, Icon: Github },
   { label: 'LinkedIn', href: SITE.socials.linkedin, Icon: Linkedin },
   { label: 'X / Twitter', href: SITE.socials.x, Icon: XIcon },
-  { label: 'CVs', href: '#resumes', Icon: FileText },
 ] as const;
 
 const moreProjects = MORE_PROJECT_SLUGS.map((slug) => projects.find((project) => project.slug === slug)).filter(
   (project): project is NonNullable<typeof project> => Boolean(project),
 );
-const topProjects = HOME_PROJECTS.filter((project) => project.tier === 'top');
+const archiveIndex = projects.filter((project) =>
+  project.status !== 'CLOSED' && !HOME_PROJECTS.some(({ slug }) => slug === project.slug)
+  && !moreProjects.some(({ slug }) => slug === project.slug)
+);
+const closedProjects = projects.filter((project) => project.status === 'CLOSED');
 const secondaryProjects = HOME_PROJECTS.filter((project) => project.tier === 'secondary');
-const archiveVideoCount = moreProjects.filter((project) => project.video).length;
 const metricIcons: Record<string, typeof Boxes> = {
   shipped: Boxes, clients: DollarSign, mrr: TrendingUp, startups: Handshake,
   investors: Network, creators: Megaphone, community: Users, active: Activity,
@@ -102,6 +109,7 @@ function ProjectLinks({ project }: { project: HomeProject }) {
 }
 
 function ProjectCard({ project }: { project: HomeProject }) {
+  const Mark = project.slug === 'unipayscan' ? QrCode : project.slug === 'cryptodapp' ? ChartNoAxesColumnIncreasing : Bot;
   const mediaProject = {
     title: project.title,
     subtitle: project.subtitle,
@@ -111,10 +119,10 @@ function ProjectCard({ project }: { project: HomeProject }) {
   };
 
   return (
-    <article id={`project-${project.slug}`} className={`group ${styles.projectCard} ${styles[project.layout]}`}>
+    <article id={`project-${project.slug}`} className={`group ${styles.projectCard} ${project.layout === 'spotlight' ? styles.spotlight : ''}`}>
       <div className={styles.projectMediaShell}>
         <div className={styles.projectMediaTopline}>
-          <span>{project.emoji} {project.tags[0]}</span>
+          <span>{project.tags[0]} · {project.year}</span>
           {project.video && project.caseStudy ? (
             <Link href={`${project.caseStudy}#${project.filmCount ? 'launch-films' : 'demo'}`}>
               <Play aria-hidden />
@@ -141,16 +149,16 @@ function ProjectCard({ project }: { project: HomeProject }) {
         <header className={styles.projectTitleRow}>
           <div className={styles.projectIdentity}>
             {project.logo ? (
-              <Image src={project.logo} alt="" width={42} height={42} className={styles.projectLogo} />
+              <Image src={project.logo} alt="" width={42} height={42} className={styles.projectLogo} data-slug={project.slug} />
             ) : (
-              <span className={styles.projectEmojiMark} aria-hidden>{project.emoji}</span>
+              <span className={styles.projectIcon} aria-hidden><Mark /></span>
             )}
             <div>
               <h3>{project.title}</h3>
               <p>{project.subtitle}</p>
             </div>
           </div>
-          <span className={styles.projectStatus}><i aria-hidden />{project.status}</span>
+          <span className={styles.projectStatus} data-status={project.status}><i aria-hidden />{project.status}</span>
         </header>
 
         <p className={styles.projectDescription}>{project.shortDescription ?? project.description}</p>
@@ -230,7 +238,7 @@ function ArchiveProjectCard({ project }: { project: (typeof projects)[number] })
             {project.logo ? <Image src={project.logo} alt="" width={38} height={38} className={styles.projectLogo} /> : null}
             <div><h3>{project.title}</h3><p>{project.subtitle}</p></div>
           </div>
-          <span className={styles.projectStatus}><i aria-hidden />{project.status}</span>
+          <span className={styles.projectStatus} data-status={project.status}><i aria-hidden />{project.status}</span>
         </header>
         <p>{project.oneLiner}</p>
         {metrics.length ? (
@@ -248,152 +256,227 @@ function ArchiveProjectCard({ project }: { project: (typeof projects)[number] })
   );
 }
 
-export function HomePortfolio() {
+const proofDetails: Record<string, { href: string; logo?: string }> = {
+  shipped: { href: '#projects' },
+  ledger: { href: '/projects/ledger-agent-firewall', logo: '/logos/ledger.jpg' },
+  payments: { href: '/projects/omniclaw', logo: '/logos/omniclaw.jpg' },
+  cloud: { href: '/projects/omniclaw', logo: '/logos/google-cloud.svg' },
+  zama: { href: '/projects/private-ledger-flow', logo: '/logos/zama.svg' },
+  developers: { href: '/projects/mini-cast-store' },
+  clients: { href: '/projects/webcoin-labs', logo: '/logos/webcoinlabs.jpg' },
+  community: { href: '/projects/webcoin-labs' },
+  creators: { href: '/projects/webcoin-labs' },
+  artyug: { href: '/projects/artyug', logo: '/logos/Artyug.png' },
+  startups: { href: '/projects/webcoin-labs' },
+  investors: { href: '/projects/webcoin-labs' },
+  minicast: { href: '/projects/mini-cast-store' },
+  active: { href: '/projects/webcoin-labs' },
+  mrr: { href: '#projects' },
+};
+
+function Proof({ gtm }: { gtm: boolean }) {
+  const order = gtm
+    ? ['clients', 'startups', 'community', 'creators', 'investors', 'active', 'mrr', 'artyug', 'minicast']
+    : ['shipped', 'cloud', 'ledger', 'payments', 'developers', 'zama'];
+  const metrics = visible(IMPACT_METRICS);
+  return (
+    <section className={`${styles.section} ${styles.proofSection}`} id="proof" aria-labelledby="proof-title">
+      <SectionHeading id="proof-title" index="01" title="Proof in numbers" />
+      <ul className={styles.proofCards}>
+        {order.map((id) => {
+          const metric = metrics.find((item) => item.id === id);
+          if (!metric) return null;
+          const Icon = metricIcons[id];
+          const { href, logo } = proofDetails[id];
+          return (
+            <li key={id}>
+              <Link href={href}>
+                <div className={styles.metricTop}>
+                  {logo ? <Image src={logo} width={34} height={34} alt="" className={id === 'cloud' ? styles.cloudLogo : undefined} />
+                    : <span><Icon aria-hidden /></span>}
+                  <ArrowUpRight aria-hidden />
+                </div>
+                <strong><CountUp value={metric.value} /></strong>
+                <b>{metric.shortLabel}</b>
+                <small>{metric.context}</small>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+function Highlights({ gtm }: { gtm: boolean }) {
+  const achievements = visibleAchievements.filter((item) => item.category === (gtm ? 'STARTUP' : 'TECH'));
+  return (
+    <section className={styles.section} aria-labelledby="outcome-title" id="campaigns">
+      <SectionHeading id="outcome-title" index="03" title={gtm ? 'GTM in action' : 'Awards & recognition'} />
+      {gtm ? (
+        <ul className={styles.campaigns}>
+          {ECOSYSTEM_WORK.map((item) => (
+            <li key={item.org}>
+              <div>
+                <Image
+                  src={item.logo}
+                  alt=""
+                  width={150}
+                  height={46}
+                  data-tone={item.tone}
+                  className={item.wide ? styles.wordmark : undefined}
+                />
+              </div>
+              <h3>{item.org}</h3>
+              <p>{item.outcome}</p>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {gtm ? <h3 className={styles.outcomeHeading}>Selected outcomes</h3> : null}
+      <div className={styles.stories}>
+        {achievements.map((achievement) => (
+          <Link key={achievement.id} href={achievement.projectSlug ? `/projects/${achievement.projectSlug}` : '/gallery'}>
+            {achievement.image ? <Image src={achievement.image} alt="" width={420} height={224} sizes="(max-width: 680px) 110px, 350px" /> : null}
+            <div>
+              <small>{achievement.year} <ArrowUpRight aria-hidden /></small>
+              <strong>{achievement.result}</strong>
+              <span>{achievement.title}</span>
+              {achievement.projectSlug === 'mini-cast-store' ? <b className={styles.closed}>Closed</b> : null}
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function GalleryPreview({ gtm }: { gtm: boolean }) {
+  return (
+    <section className={styles.section} id="gallery" aria-labelledby="gallery-title">
+      <SectionHeading index={gtm ? "05" : "06"} id="gallery-title" title="Gallery" note={`${filmCount} films and demos · ${galleryImageCount} photos and milestones`} />
+      <div className={styles.galleryPreview}>
+        {[
+          { href: '/gallery#films', label: 'Launch films', src: '/projects/railor/routes.jpg', Icon: Play },
+          { href: '/projects/solana-trading-bot#demo', label: 'Engineering demos', src: '/projects/solana-trading-bot/poster.jpg', Icon: Code2 },
+          { href: '/gallery#photos', label: 'Photos & milestones', src: '/gallery/agentic-commerce-sf.jpeg', Icon: Images },
+        ].map(({ href, label, src, Icon }) => (
+          <Link key={label} href={href}>
+            <Image src={src} alt="" fill sizes="(max-width: 680px) 60vw, 360px" />
+            <span><Icon aria-hidden />{label}</span>
+          </Link>
+        ))}
+      </div>
+      <Link className={styles.textLink} href="/gallery">Open gallery <ArrowRight aria-hidden /></Link>
+    </section>
+  );
+}
+
+export function HomePortfolio({ gtm = false }: { gtm?: boolean }) {
+  const topProjects = HOME_PROJECTS.filter((project) => project.tier === 'top' && (project.track === 'gtm') === gtm);
+  const roles = experience.filter((item) => item.track === (gtm ? 'gtm' : 'engineering'));
+  const cvTracks = RESUME_TRACKS.filter((track) => (track.id !== 'engineering') === gtm);
+  const posts = writing.filter((post) => (post.slug === 'marketplace-workflows') === gtm);
   return (
     <div className={styles.page}>
       <a className={styles.skip} href="#main">Skip to content</a>
-      <PortfolioNavigation />
+      <PortfolioNavigation gtm={gtm} />
       <CommandPalette />
 
       <div className={styles.shell}>
         <main id="main">
+          <nav aria-label="Portfolio views" className={styles.trackNav}>
+            <Link href="/" aria-current={!gtm ? 'page' : undefined}><Code2 aria-hidden />Engineering</Link>
+            <Link href="/gtm" aria-current={gtm ? 'page' : undefined}><TrendingUp aria-hidden />Go-to-market</Link>
+            <Link href="/gallery"><Images aria-hidden />Gallery</Link>
+          </nav>
           <section className={styles.hero} id="home" aria-labelledby="profile-name">
             <div className={styles.banner}>
-              <Image
-                src="/payment-rails-banner.webp"
-                alt="A moonlit financial city connected by global payment rails"
-                fill
-                sizes="(max-width: 1280px) 100vw, 1180px"
-                fetchPriority="high"
-                loading="eager"
-              />
+              <Image src="/payment-rails-banner.webp" alt="" fill sizes="(max-width: 1280px) 100vw, 1180px" fetchPriority="high" loading="eager" />
               <div className={styles.bannerShade} aria-hidden />
-              <div className={styles.bannerCaption}><Radio aria-hidden /> PAYMENT RAILS / 18°N</div>
+              <div className={styles.bannerCaption}><Radio aria-hidden /> {gtm ? 'PARTNERSHIPS / GROWTH' : 'PAYMENT RAILS / 18°N'}</div>
               <BannerClock />
             </div>
-
             <div className={styles.profile}>
               <div className={styles.profileTopline}>
                 <Image className={styles.avatar} src="/Portrait.png" alt="Anshit Raj" width={126} height={126} loading="eager" />
                 <div className={styles.identity}>
-                  <div className={styles.nameRow}>
-                    <h1 id="profile-name">Anshit Raj</h1>
-                    <span className={styles.verified} role="img" aria-label="Verified profile"><Check aria-hidden /></span>
-                  </div>
-                  <p>Founding Engineer</p>
-                  <small>AI × Payments × Fintech</small>
-                  <div className={styles.quickProof}>
-                    <span><strong>10+</strong> products shipped</span>
-                    <span><strong>$100K</strong> for clients</span>
-                    <span><strong>275+</strong> startups supported</span>
-                  </div>
+                  <div className={styles.nameRow}><h1 id="profile-name">Anshit Raj</h1></div>
+                  <p>{gtm ? 'Go-to-market & partnerships' : 'Founding Engineer'}</p>
+                  <small>{gtm ? 'Launches · Community · Distribution' : 'AI agents · Payments · Fintech'}</small>
                 </div>
                 <div className={styles.profileControls}><PaletteTrigger /><ThemeButton /></div>
               </div>
-
-              <ul className={styles.profilePoints}>
-                <li><span aria-hidden>⚡</span><p>I build <strong>payment infrastructure</strong>, <strong>agentic systems</strong> and zero-to-one fintech products.</p></li>
-                <li><span aria-hidden>🧭</span><p>I built <Link href="/projects/algebra">Algebra</Link> for agent payments and <Link href="/projects/railor">Railor</Link> for comparing international transfers.</p></li>
-                <li><span aria-hidden><GitMerge size={16} /></span><p>My <a href="#merged-prs">merged pull requests</a> include fixes for Zstandard, c-ares, Sentry and Ledger.</p></li>
-              </ul>
-
+              <div className={styles.profileIntro}>
+                {gtm ? (
+                  <p>I help founders find partners and launch products. At <Link href="/projects/webcoin-labs">Webcoin Labs</Link>, I worked with 275+ startups and built a network of 1,500+ creators.</p>
+                ) : (
+                  <p>I built <Link href="/projects/algebra">Algebra</Link> for AI agent payments and <Link href="/projects/railor">Railor</Link> for international transfers. My <a href="#merged-prs">open source work</a> includes Zstandard, Sentry and Ledger.</p>
+                )}
+              </div>
               <div className={styles.profileActions}>
-                <a className={styles.primaryAction} href={SITE.calendar} target="_blank" rel="noreferrer"><CalendarDays aria-hidden /> Let&apos;s talk</a>
-                <a href={`mailto:${SITE.email}`}><Mail aria-hidden /> Email me</a>
-              </div>
-
-              <p className={styles.socialIntro}>Find me online · choose a CV</p>
-              <div className={styles.socials}>
+                <a className={styles.primaryAction} href="#resumes"><FileText aria-hidden />{gtm ? 'GTM CVs' : 'Engineering CVs'}</a>
+                <a href={SITE.calendar} target="_blank" rel="noreferrer"><CalendarDays aria-hidden /> Let&apos;s talk</a>
+                <a href={`mailto:${SITE.email}`} aria-label="Email Anshit"><Mail aria-hidden /></a>
                 {socials.map(({ label, href, Icon }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target={href.startsWith('http') ? '_blank' : undefined}
-                    rel={href.startsWith('http') ? 'noreferrer' : undefined}
-                  >
-                    <Icon aria-hidden />{label}
-                  </a>
+                  <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}><Icon aria-hidden /></a>
                 ))}
-                <PaletteTrigger compact />
               </div>
             </div>
           </section>
-
-          <section className={styles.section} aria-labelledby="tech-stack-title">
-            <SectionHeading id="tech-stack-title" index="01" title="Tech stack" note="Tools I ship with." />
-            <div className={styles.techGrid}>
-              {HOME_TECH.map((tech) => (
-                <a key={tech.name} href={tech.href} target="_blank" rel="noreferrer" aria-label={`${tech.name} website`}>
-                  <span style={{ backgroundColor: tech.tone }}><Image src={tech.icon} alt="" width={28} height={28} /></span>
-                  <small>{tech.name}</small>
-                </a>
-              ))}
-            </div>
-          </section>
+          {!gtm ? <TechStrip items={HOME_TECH} /> : null}
+          <Proof gtm={gtm} />
 
           <section className={styles.section} id="projects" aria-labelledby="projects-title">
-            <SectionHeading id="projects-title" index="02" title="Projects" note="Watch the demos. Explore the builds." />
-            <div className={styles.projectTierHeading}>
-              <div><span aria-hidden>◆</span><strong>Top products</strong></div>
-              <small>{String(topProjects.length).padStart(2, '0')} / flagship builds</small>
-            </div>
+            <SectionHeading id="projects-title" index="02" title={gtm ? 'Launches' : 'Engineering projects'} />
             <div className={styles.projectGrid}>
               {topProjects.map((project) => <ProjectCard key={project.slug} project={project} />)}
             </div>
-
-            <div className={styles.projectTierHeading}>
-              <div><span aria-hidden>◇</span><strong>More products</strong></div>
-              <small>{String(secondaryProjects.length).padStart(2, '0')} / shipped &amp; building</small>
-            </div>
-            <div className={styles.projectGrid}>
-              {secondaryProjects.map((project) => <ProjectCard key={project.slug} project={project} />)}
-            </div>
-
-            <details className={styles.archiveDisclosure} open>
-              <summary>
-                <span>More shipped work</span>
-                <small>{moreProjects.length} project{moreProjects.length === 1 ? '' : 's'} · {archiveVideoCount} demo{archiveVideoCount === 1 ? '' : 's'}</small>
-                <ChevronDown aria-hidden />
-              </summary>
-              <div className={styles.archiveGrid}>
-                {moreProjects.map((project) => <ArchiveProjectCard key={project.slug} project={project} />)}
-              </div>
-            </details>
-          </section>
-
-          <section className={styles.section} id="github" aria-labelledby="github-title">
-            <SectionHeading id="github-title" index="03" title="GitHub" note="Open source contributions and daily activity." />
-            <MergedPullRequests />
-            <GitHubContributions />
-          </section>
-
-          <section className={`${styles.section} ${styles.aboutSection}`} id="about" aria-labelledby="about-title">
-            <SectionHeading id="about-title" index="04" title="How I work" note="Engineering × product × distribution." />
-            <div className={styles.aboutGrid}>
-              <div>
-                <p className={styles.aboutLead}>{ABOUT.heading}</p>
-                <ol className={styles.workSteps}>
-                  <li><span><Code2 aria-hidden /></span><div><strong>Build the missing layer</strong><p>Payment rails, agent permissions, developer tools.</p></div></li>
-                  <li><span><Rocket aria-hidden /></span><div><strong>Ship to real users</strong><p>Fast first versions. Practical feedback.</p></div></li>
-                  <li><span><TrendingUp aria-hidden /></span><div><strong>Turn usage into growth</strong><p>Product iteration, partnerships, distribution.</p></div></li>
-                </ol>
-                <details className={styles.aboutDetails}>
-                  <summary>The longer story <ChevronDown aria-hidden /></summary>
-                  {ABOUT.body.map((paragraph) => <p key={paragraph.slice(0, 32)}>{paragraph}</p>)}
-                </details>
-              </div>
-              <aside>
-                <Sparkles aria-hidden />
-                <blockquote>“{ABOUT.pullQuote}”</blockquote>
-                <span>BUILD → SHIP → LEARN → REPEAT</span>
-              </aside>
+            {!gtm ? (
+              <details className={styles.archiveDisclosure}>
+                <summary>
+                  <span>More projects</span>
+                  <small>{secondaryProjects.length + moreProjects.length + archiveIndex.length} builds</small>
+                  <ChevronDown aria-hidden />
+                </summary>
+                <div className={styles.archiveGrid}>
+                  {secondaryProjects.map((project) => <ProjectCard key={project.slug} project={project} />)}
+                  {moreProjects.map((project) => <ArchiveProjectCard key={project.slug} project={project} />)}
+                </div>
+                <ul className={styles.archiveIndex}>
+                  {archiveIndex.map(({ slug, title, subtitle }) => (
+                    <li key={slug}>
+                      <Link href={`/projects/${slug}`}>
+                        <strong>{title}</strong><span>{subtitle}</span><ArrowUpRight aria-hidden />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : null}
+            <div className={styles.closedList}>
+              {closedProjects.map((project) => (
+                <Link href={`/projects/${project.slug}`} key={project.slug}>
+                  <span className={styles.closed}>Closed</span><strong>{project.title}</strong>
+                  <small>{project.subtitle}</small><ArrowUpRight aria-hidden />
+                </Link>
+              ))}
             </div>
           </section>
+          <Highlights gtm={gtm} />
+
+          {!gtm ? (
+            <section className={styles.section} id="github" aria-labelledby="github-title">
+              <SectionHeading id="github-title" index="04" title="GitHub" />
+              <MergedPullRequests />
+              <GitHubContributions />
+            </section>
+          ) : null}
 
           <section className={styles.section} id="experience" aria-labelledby="experience-title">
-            <SectionHeading id="experience-title" index="05" title="Experience" note="Engineering, partnerships and founder-side work." />
+            <SectionHeading id="experience-title" index={gtm ? "04" : "05"} title={gtm ? "GTM experience" : "Engineering experience"} />
             <div className={styles.experienceList}>
-              {experience.map((item, index) => {
+              {roles.map((item, index) => {
                 const metrics = visible(item.metrics);
                 return (
                   <article key={`${item.company}-${item.period}`} className={styles.experienceRow}>
@@ -423,62 +506,12 @@ export function HomePortfolio() {
             </div>
           </section>
 
-          <section className={`${styles.section} ${styles.proofSection}`} id="proof" aria-labelledby="proof-title">
-            <SectionHeading id="proof-title" index="06" title="Proof in numbers" note="Revenue. Reach. Shipped work." />
-            <div className={styles.metricGroups}>
-              {IMPACT_GROUPS.map((group, groupIndex) => {
-                const metrics = visible(IMPACT_METRICS).filter((metric) => metric.group === group.id);
-                return (
-                  <section key={group.id} className={styles.metricGroup} aria-labelledby={`metric-${group.id}`}>
-                    <header><span>0{groupIndex + 1}</span><h3 id={`metric-${group.id}`}>{group.title}</h3><small>{group.note}</small></header>
-                    <dl className={styles.metricsGrid} style={{ '--metric-columns': metrics.length } as React.CSSProperties}>
-                      {metrics.map((metric) => {
-                        const MetricIcon = metricIcons[metric.id ?? ''] ?? Sparkles;
-                        return (
-                          <div key={metric.id ?? metric.label} className={styles.metricCard}>
-                            <span className={styles.metricIcon} aria-hidden><MetricIcon /></span>
-                            <dt><strong aria-hidden>{metric.shortLabel ?? metric.label}</strong><span className="sr-only">{metric.label}</span><small>{metric.context}</small></dt>
-                            <dd>{metric.value}</dd>
-                          </div>
-                        );
-                      })}
-                    </dl>
-                  </section>
-                );
-              })}
-            </div>
-
-            <div className={styles.proofSplit}>
-              <div>
-                <h3>GTM in action</h3>
-                <div className={styles.ecosystemList}>
-                  {ECOSYSTEM_WORK.map((item) => (
-                    <div key={item.org}>
-                      {'logo' in item && item.logo ? <Image src={item.logo} alt="" width={34} height={34} /> : <span>{item.monogram}</span>}
-                      <p><strong>{item.org}</strong>{item.outcome}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <h3>Selected outcomes</h3>
-                <div className={styles.outcomes}>
-                  {visibleAchievements.map((achievement) => (
-                    <Link key={achievement.id} href={achievement.projectSlug ? `/projects/${achievement.projectSlug}` : '/gallery'}>
-                      {achievement.image ? <Image src={achievement.image} alt="" width={96} height={72} /> : null}
-                      <span><small>{achievement.year} · {achievement.category}</small><strong>{achievement.result}</strong><b>{achievement.title}</b></span>
-                      <ArrowUpRight aria-hidden />
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
+          <GalleryPreview gtm={gtm} />
 
           <section className={styles.section} id="writing" aria-labelledby="writing-title">
-            <SectionHeading id="writing-title" index="07" title="Writing" note="Notes from the build." />
+            <SectionHeading id="writing-title" index={gtm ? "06" : "07"} title="Writing" note="Notes from the build." />
             <div className={styles.writingList}>
-              {writing.slice(0, 3).map((post, index) => (
+              {posts.map((post, index) => (
                 <Link key={post.slug} href={`/blog/${post.slug}`}>
                   <span>{String(index + 1).padStart(2, '0')}</span>
                   <time dateTime={post.date}>{new Intl.DateTimeFormat('en', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(`${post.date}T12:00:00`))}</time>
@@ -492,24 +525,15 @@ export function HomePortfolio() {
 
           <section className={`${styles.section} ${styles.resumeSection}`} id="resumes" aria-labelledby="resumes-title">
             <SectionHeading
-              index="08"
+              index={gtm ? "07" : "08"}
               id="resumes-title"
-              title="Role-Specific CVs"
-              note="Pick the role. Open the right CV."
+              title={gtm ? "GTM & operations CVs" : "Engineering CVs"}
+              note={gtm ? "Business development, customer service and founder’s office." : "Software development, stablecoins and growth engineering."}
             />
 
             <div className={styles.resumeRouter}>
-              <div className={styles.resumePrompt}>
-                <span aria-hidden>↳</span>
-                <div>
-                  <small>RECRUITER ROUTER / 08 FILES</small>
-                  <p>You&apos;re hiring for…</p>
-                </div>
-                <strong>Pick a track, then open the tailored CV.</strong>
-              </div>
-
               <div className={styles.resumeBoard}>
-                {RESUME_TRACKS.map((track, trackIndex) => (
+                {cvTracks.map((track, trackIndex) => (
                   <article key={track.id} className={styles.resumeTrack}>
                     <header>
                       <span aria-hidden>{track.glyph}</span>
@@ -544,8 +568,8 @@ export function HomePortfolio() {
 
           <section className={styles.contact} id="contact" aria-labelledby="contact-title">
             <p>AVAILABLE FOR THE RIGHT PROBLEM</p>
-            <h2 id="contact-title">Building infrastructure that has to work?</h2>
-            <span>Payments · AI agents · Developer tools · Zero-to-one products</span>
+            <h2 id="contact-title">{gtm ? 'Planning a product launch?' : 'Building payment infrastructure?'}</h2>
+            <span>{gtm ? 'Partnerships · Community · Founder support' : 'Payments · AI agents · Developer tools'}</span>
             <a href={SITE.calendar} target="_blank" rel="noreferrer">Let&apos;s talk <ArrowUpRight aria-hidden /></a>
           </section>
         </main>
@@ -556,6 +580,8 @@ export function HomePortfolio() {
             <a href={SITE.socials.github} target="_blank" rel="noreferrer">GitHub</a>
             <a href={SITE.socials.x} target="_blank" rel="noreferrer">X</a>
             <a href={SITE.socials.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+            <Link href={gtm ? '/' : '/gtm'}>{gtm ? 'Engineering' : 'Go-to-market'}</Link>
+            <Link href="/gallery">Gallery</Link>
             <a href="#resumes">CVs</a>
             <a href={`mailto:${SITE.email}`}>Email</a>
           </nav>

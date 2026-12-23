@@ -66,9 +66,8 @@ export function Numbers() {
                 className="flex items-center gap-3 border-b border-rule py-3.5"
               >
                 <BrandMark
-                  src={'logo' in e ? e.logo : undefined}
+                  src={e.logo}
                   name={e.org}
-                  monogram={'monogram' in e ? e.monogram : undefined}
                   size="sm"
                 />
                 <span className="min-w-0">

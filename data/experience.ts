@@ -3,6 +3,7 @@ import type { ExperienceEntry } from './types';
 export const experience: ExperienceEntry[] = [
   {
     company: 'Webcoin Labs',
+    track: 'gtm',
     role: 'Product, Partnerships & Founder Support',
     period: 'Dec 2022 — Dec 2025',
     weight: 'primary',
@@ -12,7 +13,7 @@ export const experience: ExperienceEntry[] = [
     bullets: [
       'Worked directly with 275+ startups on fundraising prep, partnerships, launch and distribution.',
       'Built relationships with 50+ investors and a 1,500+ creator network I run campaigns through.',
-      'Grew the Webcoin community from zero to 200K, peaking at 3,000+ daily active members in 2021.',
+      'Grew the Webcoin community from zero to 200K, peaking at 3,000+ daily active members.',
       'Grew the ALTAVA community from zero to 5K, and supported Monsterra’s growth from 30K to 60K.',
       'Sourced 100+ influencer contacts for DAO Maker and ran an event campaign for Corite (the Alan Walker-backed project) that added 5,000+ followers.',
       'Ran collaboration work with the Binance, MEXC and Gate.io teams.',
@@ -31,6 +32,7 @@ export const experience: ExperienceEntry[] = [
 
   {
     company: 'Stealth Startup',
+    track: 'engineering',
     role: 'SDE Intern',
     period: 'Jun 2025 — Aug 2025',
     weight: 'primary',
@@ -59,6 +61,7 @@ export const experience: ExperienceEntry[] = [
 
   {
     company: 'HTX',
+    track: 'engineering',
     role: 'Contractor',
     period: 'Jan 2025 — Feb 2025',
     weight: 'secondary',
@@ -72,10 +75,11 @@ export const experience: ExperienceEntry[] = [
 
   {
     company: 'ALTAVA GROUP',
+    track: 'engineering',
     role: 'SDE Intern',
     period: 'Oct 2024 — Dec 2024',
     weight: 'secondary',
-    logoSrc: '/logos/altava.jpg',
+    logoSrc: '/logos/altava-mark.png',
     summary: 'Remote blockchain product work with Next.js and on-chain integrations.',
     bullets: [
       'Built and iterated on product features with Next.js.',
@@ -87,6 +91,7 @@ export const experience: ExperienceEntry[] = [
 
   {
     company: 'Raydium Protocol',
+    track: 'engineering',
     role: 'Protocol Contributor',
     period: 'May 2023 — Jul 2023',
     weight: 'secondary',
@@ -102,6 +107,7 @@ export const experience: ExperienceEntry[] = [
 
   {
     company: 'Acid Rainbow',
+    track: 'gtm',
     role: 'Influencer Marketing Manager',
     period: 'Mar 2022 — Apr 2022',
     weight: 'secondary',

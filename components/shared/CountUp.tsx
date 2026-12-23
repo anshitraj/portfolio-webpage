@@ -16,10 +16,8 @@ export function CountUp({ value, className }: { value: string; className?: strin
   const inView = useInView(ref, { once: true, amount: 0.5 });
   const reduced = useReducedMotion();
   const parsed = parseMetric(value);
-  const [display, setDisplay] = useState(() => {
-    if (!parsed || reduced) return value;
-    return `${parsed.prefix}${formatMetricNumber(0, parsed.decimals, value)}${parsed.suffix}`;
-  });
+  // Keep the final figure in server HTML, including when JavaScript is disabled.
+  const [display, setDisplay] = useState(value);
 
   useEffect(() => {
     if (!parsed || reduced) {
@@ -28,7 +26,7 @@ export function CountUp({ value, className }: { value: string; className?: strin
     }
     if (!inView) return;
 
-    const duration = 900;
+    const duration = 720;
     let frame = 0;
     const start = performance.now();
 
@@ -49,7 +47,8 @@ export function CountUp({ value, className }: { value: string; className?: strin
 
   return (
     <span ref={ref} className={className}>
-      {display}
+      <span aria-hidden>{display}</span>
+      <span className="sr-only">{value}</span>
     </span>
   );
 }

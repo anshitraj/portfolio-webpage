@@ -25,7 +25,7 @@ export type Metric = {
 
 export type ProjectTier = 'featured' | 'selected' | 'experiment';
 
-export type ProjectStatus = 'BUILDING' | 'LIVE' | 'BETA' | 'OPEN SOURCE' | 'ARCHIVED';
+export type ProjectStatus = 'BUILDING' | 'LIVE' | 'BETA' | 'OPEN SOURCE' | 'ARCHIVED' | 'CLOSED';
 
 export type LaunchFilm = {
   title: string;
@@ -88,6 +88,7 @@ export type Project = {
 };
 
 export type ExperienceEntry = {
+  track: 'engineering' | 'gtm';
   company: string;
   role: string;
   period: string;

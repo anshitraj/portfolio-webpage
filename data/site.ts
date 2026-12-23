@@ -22,12 +22,12 @@ export const SITE = {
   resume: 'https://drive.google.com/file/d/1JoQyqU6rkQ98vizKbT2JlnZFqgOIJGQX/view?usp=drivesdk',
 } as const;
 
-/** Anchor targets on the Official page + the one real sub-route in the nav. */
+/** Primary portfolio views and section links. */
 export const NAV_LINKS = [
-  { label: 'Work', href: '/#projects' },
+  { label: 'Engineering', href: '/' },
+  { label: 'GTM', href: '/gtm' },
   { label: 'Experience', href: '/#experience' },
-  { label: 'About', href: '/#about' },
-  { label: 'Outcomes', href: '/#proof' },
+  { label: 'Proof', href: '/#proof' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'CVs', href: '/#resumes' },
   { label: 'Contact', href: '/#contact' },
@@ -36,11 +36,12 @@ export const NAV_LINKS = [
 /** Section ids the scroll-spy watches, in document order. */
 export const SECTION_IDS = [
   'home',
-  'projects',
-  'github',
-  'about',
-  'experience',
   'proof',
+  'projects',
+  'campaigns',
+  'github',
+  'experience',
+  'gallery',
   'writing',
   'resumes',
   'contact',

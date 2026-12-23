@@ -71,7 +71,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <article className="shell">
           <Reveal>
             <Link
-              href="/#projects"
+              href={slug === 'webcoin-labs' || slug === 'arc-pass' ? '/gtm#projects' : '/#projects'}
               className="link-underline inline-flex items-center gap-1.5 text-[13px] text-muted hover:text-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden />

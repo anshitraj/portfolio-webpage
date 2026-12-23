@@ -45,7 +45,7 @@ const SOCIALS = [
  */
 const DOCK_LINKS = [
   { label: 'Home', href: '/', Icon: Home },
-  { label: 'Work', href: '/#work', Icon: LayoutGrid },
+  { label: 'GTM', href: '/gtm', Icon: LayoutGrid },
   { label: 'Experience', href: '/#experience', Icon: Briefcase },
   { label: 'Gallery', href: '/gallery', Icon: Images },
   { label: 'CVs', href: '/#resumes', Icon: FileText },

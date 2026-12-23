@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import {
   BarChart3,
   BriefcaseBusiness,
+  Images,
   FileText,
   Film,
   GitMerge,
@@ -22,22 +23,25 @@ import { SITE } from '@/data/site';
 
 const sections = [
   { label: 'Home', href: '#home', id: 'home', Icon: Home },
-  { label: 'Projects', href: '#projects', id: 'projects', Icon: TerminalSquare },
-  { label: 'GitHub', href: '#github', id: 'github', Icon: Github },
-  { label: 'Experience', href: '#experience', id: 'experience', Icon: BriefcaseBusiness },
   { label: 'Proof', href: '#proof', id: 'proof', Icon: BarChart3 },
+  { label: 'Work', href: '#projects', id: 'projects', Icon: TerminalSquare },
+  { label: 'GitHub', href: '#github', id: 'github', Icon: Github },
+  { label: 'Gallery', href: '#gallery', id: 'gallery', Icon: Images },
   { label: 'CVs', href: '#resumes', id: 'resumes', Icon: FileText },
 ] as const;
 
 const commands = [
+  { label: 'Engineering portfolio', detail: 'Projects & GitHub', href: '/', Icon: TerminalSquare },
+  { label: 'Go-to-market (GTM)', detail: 'Partnerships & growth', href: '/gtm', Icon: BriefcaseBusiness },
+  { label: 'Gallery', detail: 'Launch films & photos', href: '/gallery', Icon: Images },
   { label: 'Go to Home', detail: 'Section', href: '#home', Icon: Home },
   { label: 'Go to Projects', detail: 'Section', href: '#projects', Icon: TerminalSquare },
   { label: 'Algebra', detail: 'Agent payments case study', href: '/projects/algebra', Icon: TerminalSquare },
   { label: 'Railor launch films', detail: 'Transfer comparison case study', href: '/projects/railor#launch-films', Icon: Film },
-  { label: 'Merged pull requests', detail: 'Open source', href: '#merged-prs', Icon: GitMerge },
+  { label: 'Merged pull requests', detail: 'Open source', href: '/#merged-prs', Icon: GitMerge },
   { label: 'Go to Experience', detail: 'Section', href: '#experience', Icon: BriefcaseBusiness },
   { label: 'Go to Proof', detail: 'Section', href: '#proof', Icon: BarChart3 },
-  { label: 'Explore GitHub contributions', detail: 'Interactive 2D / 3D skyline', href: '#github', Icon: Github },
+  { label: 'Explore GitHub contributions', detail: 'Interactive 2D / 3D skyline', href: '/#github', Icon: Github },
   { label: 'Go to Writing', detail: 'Section', href: '#writing', Icon: FileText },
   { label: 'Browse role-specific CVs', detail: '8 tailored files', href: '#resumes', Icon: FileText },
   { label: 'Open GitHub', detail: 'External', href: SITE.socials.github, Icon: Github },
@@ -105,26 +109,36 @@ export function PaletteTrigger({ compact = false }: { compact?: boolean }) {
   );
 }
 
-export function PortfolioNavigation() {
+export function PortfolioNavigation({ gtm }: { gtm: boolean }) {
+  const links = sections.map((item) => gtm && item.id === 'github'
+    ? { label: 'Roles', id: 'experience', href: '#experience', Icon: BriefcaseBusiness }
+    : item);
   const [active, setActive] = useState('home');
 
   useEffect(() => {
-    const nodes = sections.map((item) => document.getElementById(item.id)).filter(Boolean) as HTMLElement[];
+    const nodes = document.querySelectorAll('#home, #proof, #projects, #campaigns, #github, #experience, #gallery, #writing, #resumes, #contact');
+    const parentSection: Record<string, string> = {
+      campaigns: 'projects', experience: gtm ? 'experience' : 'github',
+      writing: 'gallery', contact: 'resumes',
+    };
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(visible[0].target.id);
+        if (visible[0]) {
+          const id = visible[0].target.id;
+          setActive(parentSection[id] ?? id);
+        }
       },
       { rootMargin: '-20% 0px -68% 0px' }
     );
     nodes.forEach((node) => observer.observe(node));
     return () => observer.disconnect();
-  }, []);
+  }, [gtm]);
 
   return (
     <>
       <nav className="portfolio-side-nav" aria-label="Section navigation">
-        {sections.map(({ label, href, id, Icon }) => (
+        {links.map(({ label, href, id, Icon }) => (
           <a key={id} href={href} className={active === id ? 'is-active' : ''} aria-label={label} aria-current={active === id ? 'location' : undefined} data-tooltip={label}>
             <Icon aria-hidden />
           </a>
@@ -136,7 +150,7 @@ export function PortfolioNavigation() {
       </nav>
 
       <nav className="portfolio-mobile-nav" aria-label="Mobile section navigation">
-        {sections.map(({ label, href, id, Icon }) => (
+        {links.map(({ label, href, id, Icon }) => (
           <a key={id} href={href} className={active === id ? 'is-active' : ''} aria-label={label} aria-current={active === id ? 'location' : undefined}>
             <Icon aria-hidden />
             <small>{label}</small>

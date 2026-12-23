@@ -19,10 +19,47 @@ function dataset(path) {
   return compiled.exports;
 }
 
-const { IMPACT_GROUPS, IMPACT_METRICS } = dataset('../data/metrics.ts');
-const { HOME_PROJECTS, MERGED_PRS } = dataset('../data/home.ts');
+const { IMPACT_GROUPS, IMPACT_METRICS, ECOSYSTEM_WORK } = dataset('../data/metrics.ts');
+const { HOME_PROJECTS, HOME_TECH, MERGED_PRS } = dataset('../data/home.ts');
+const { filmGroups, filmCount } = dataset('../data/films.ts');
 const { projects } = dataset('../data/projects.ts');
 const visible = IMPACT_METRICS.filter((metric) => metric.verified !== false);
+
+test('recruiter views distinguish launches, engineering projects and closed products', () => {
+  const top = HOME_PROJECTS.filter((project) => project.tier === 'top');
+  for (const slug of ['algebra', 'railor', 'railor-pay', 'ledger-agent-firewall', 'ledger-signscope', 'solana-trading-bot']) {
+    assert.ok(top.some((p) => p.slug === slug && p.track !== 'gtm' && p.caseStudy === '/projects/' + slug));
+  }
+  for (const slug of ['webcoin-labs', 'arc-pass']) {
+    assert.ok(top.some((p) => p.slug === slug && p.track === 'gtm'));
+  }
+  for (const slug of ['riddlepay', 'mini-cast-store']) {
+    const study = projects.find((p) => p.slug === slug);
+    assert.equal(study.status, 'CLOSED');
+    assert.ok(!study.links.live);
+    assert.ok(!HOME_PROJECTS.some((p) => p.slug === slug));
+  }
+});
+
+test('every tech tool and GTM campaign has a local brand mark', () => {
+  for (const path of [...HOME_TECH.map((t) => t.icon), ...ECOSYSTEM_WORK.map((c) => c.logo)]) {
+    assert.ok(statSync(new URL('../public' + path, import.meta.url)).size > 0, path);
+  }
+});
+
+test('gallery has distinct playable local cuts, posters and subtitle assets', () => {
+  const films = filmGroups.flatMap((group) => group.films);
+  assert.equal(films.length, filmCount);
+  assert.ok(filmCount >= 22);
+  assert.equal(new Set(films.map((film) => film.src)).size, filmCount);
+  for (const film of films) {
+    assert.ok(film.title && film.poster && film.caption);
+    assert.match(film.duration, /^\d+:[0-5]\d$/);
+    for (const path of [film.src, film.poster, film.subtitles].filter(Boolean)) {
+      assert.ok(statSync(new URL('../public' + path, import.meta.url)).size > 0, path);
+    }
+  }
+});
 
 test('all 15 original quantified outcomes remain visible and grouped once', () => {
   assert.equal(visible.length, 15);
@@ -97,7 +134,7 @@ test('GitHub follows projects and uses scroll-driven 2D to 3D with manual contro
   const github = readFileSync(new URL('../components/portfolio/GitHubContributions.tsx', import.meta.url), 'utf8');
   const skyline = readFileSync(new URL('../components/ui/contribution-skyline.tsx', import.meta.url), 'utf8');
   assert.ok(home.indexOf('id="projects"') < home.indexOf('id="github"'));
-  assert.ok(home.indexOf('id="github"') < home.indexOf('id="about"'));
+  assert.ok(home.indexOf('id="github"') < home.indexOf('id="experience"'));
   assert.equal(home.split('id="github"').length - 1, 1);
   assert.match(github, /defaultView="2d"/);
   assert.match(github, /offset: \['start 82%', 'start 38%'\]/);
