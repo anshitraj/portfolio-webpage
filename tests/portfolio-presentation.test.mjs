@@ -52,7 +52,7 @@ test('a PR merged between API requests appears only in the merged bay', () => {
   assert.equal(prUrl(feed.merged[0]), prUrl(pr));
 });
 
-test('featured X posts link to their sources and each technical CV opens a distinct Drive file', () => {
+test('featured X posts link to their sources', () => {
   const { tweets } = dataset('../data/tweets.ts');
   assert.ok(tweets.length >= 5 && tweets.length <= 6);
   assert.equal(new Set(tweets.map(post => post.id)).size, tweets.length);
@@ -60,12 +60,30 @@ test('featured X posts link to their sources and each technical CV opens a disti
     assert.equal(post.url, 'https://x.com/SolRishu/status/' + post.id);
     assert.ok(post.text && post.likes > 0 && post.reposts >= 0 && post.replies >= 0);
   }
+});
+
+test('CV wallets have the seven expected roles, distinct files and two verified outcomes per pass', () => {
   const { RESUME_TRACKS } = dataset('../data/resumes.ts');
-  const { resumes } = RESUME_TRACKS.find(t => t.id === 'engineering');
-  assert.equal(resumes.length, 3);
-  assert.equal(new Set(resumes.map(cv => cv.href)).size, 3);
-  for (const cv of resumes) assert.match(cv.href, /^https:\/\/drive\.google\.com\/file\/d\/[-\w]+\/view/);
-  assert.ok(statSync(new URL('../public/technical-cvs.webp', import.meta.url)).size);
+  const all = RESUME_TRACKS.flatMap(track => track.resumes);
+  const technical = RESUME_TRACKS.find(track => track.id === 'engineering').resumes;
+  assert.equal(technical.length, 3);
+  assert.deepEqual(Array.from(all, cv => cv.title), [
+    'Software Development', 'Stablecoin Engineer', 'Growth Engineer', 'Founder’s Office',
+    'Founder’s Office — Payments', 'Business Development', 'Business Development — Payments',
+  ]);
+  assert.equal(new Set(all.map(cv => cv.href)).size, 7);
+  const style = readFileSync(new URL('../components/portfolio/ResumeWallet.module.css', import.meta.url), 'utf8');
+  for (const cv of all) {
+    assert.match(cv.href, /^https:\/\/drive\.google\.com\/file\/d\/[-\w]+\/view/);
+    assert.ok(style.includes("data-cv='" + cv.code + "'"));
+    assert.equal(cv.metrics.length, 2);
+    for (const m of cv.metrics) {
+      assert.ok(visible.some(v => v.shortLabel === m.label && v.value === m.value && v.context === m.context));
+    }
+  }
+  for (const asset of ['emblems', 'grain']) {
+    assert.ok(statSync(new URL('../public/cv/' + asset + '.svg', import.meta.url)).size);
+  }
 });
 
 test('recruiter views distinguish launches, engineering projects and closed products', () => {

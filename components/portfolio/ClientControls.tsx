@@ -43,7 +43,7 @@ const commands = [
   { label: 'Go to Proof', detail: 'Section', href: '#proof', Icon: BarChart3 },
   { label: 'Explore GitHub contributions', detail: 'Interactive 2D / 3D skyline', href: '/#github', Icon: Github },
   { label: 'Posts on X', detail: 'Section', href: '#tweets', Icon: FileText },
-  { label: 'Browse role-specific CVs', detail: '8 tailored files', href: '#resumes', Icon: FileText },
+  { label: 'Browse role-specific CVs', detail: 'CV wallet', href: '#resumes', Icon: FileText },
   { label: 'Open GitHub', detail: 'External', href: SITE.socials.github, Icon: Github },
   { label: 'Open LinkedIn', detail: 'External', href: SITE.socials.linkedin, Icon: UserRound },
   { label: 'Open X / Twitter', detail: 'External', href: SITE.socials.x, Icon: Send },

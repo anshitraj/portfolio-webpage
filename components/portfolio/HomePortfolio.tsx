@@ -40,6 +40,7 @@ import { TechStrip } from './TechStrip';
 import { ECOSYSTEM_WORK, IMPACT_METRICS } from '@/data/metrics';
 import { projects } from '@/data/projects';
 import { RESUME_TRACKS } from '@/data/resumes';
+import { ResumeWallet } from './ResumeWallet';
 import { SITE } from '@/data/site';
 import { PostCarousel } from './PostCarousel';
 import { visible } from '@/lib/metrics';
@@ -345,7 +346,7 @@ function GalleryPreview({ gtm }: { gtm: boolean }) {
 export function HomePortfolio({ gtm = false }: { gtm?: boolean }) {
   const topProjects = HOME_PROJECTS.filter((project) => project.tier === 'top' && (project.track === 'gtm') === gtm);
   const roles = experience.filter((item) => item.track === (gtm ? 'gtm' : 'engineering'));
-  const cvTracks = RESUME_TRACKS.filter((track) => (track.id !== 'engineering') === gtm);
+  const resumes = RESUME_TRACKS.filter((track) => (track.id !== 'engineering') === gtm).flatMap(track => track.resumes);
   return (
     <div className={styles.page}>
       <a className={styles.skip} href="#main">Skip to content</a>
@@ -482,62 +483,13 @@ export function HomePortfolio({ gtm = false }: { gtm?: boolean }) {
             <PostCarousel />
           </section>
 
-          <section className={`${styles.section} ${styles.resumeSection}`} id="resumes" aria-labelledby="resumes-title">
+          <section className={styles.section} id="resumes" aria-labelledby="resumes-title">
             <SectionHeading
               index={gtm ? "07" : "08"}
               id="resumes-title"
               title={gtm ? "GTM & operations CVs" : "Technical CVs"}
-              note={gtm ? "Business development, customer service and founder’s office." : undefined}
             />
-
-            {!gtm ? (
-              <div className={styles.cvCards}>
-                {cvTracks[0].resumes.map((resume) => (
-                  <a key={resume.code} href={resume.href} target="_blank" rel="noreferrer" aria-label={`Open ${resume.title} CV`}>
-                    <div className={styles.cvArt} aria-hidden />
-                    <div>
-                      <h3>{resume.title}</h3>
-                      <p>{resume.description}</p>
-                      <span>Open CV <ArrowUpRight aria-hidden /></span>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            ) : (
-              <div className={styles.resumeRouter}>
-                <div className={styles.resumeBoard}>
-                  {cvTracks.map((track, trackIndex) => (
-                    <article key={track.id} className={styles.resumeTrack}>
-                      <header>
-                        <span aria-hidden>{track.glyph}</span>
-                        <div>
-                          <small>{String(trackIndex + 1).padStart(2, '0')} / {track.eyebrow}</small>
-                          <h3>{track.title}</h3>
-                          <p>{track.description}</p>
-                        </div>
-                        <b>{String(track.resumes.length).padStart(2, '0')}</b>
-                      </header>
-
-                      <ol>
-                        {track.resumes.map((resume) => (
-                          <li key={resume.code}>
-                            <a href={resume.href} target="_blank" rel="noreferrer" aria-label={`Open ${resume.title} CV`}>
-                              <span>{resume.code}</span>
-                              <div>
-                                <small>{resume.label}</small>
-                                <strong>{resume.title}</strong>
-                                <p>{resume.description}</p>
-                              </div>
-                              <ArrowUpRight aria-hidden />
-                            </a>
-                          </li>
-                        ))}
-                      </ol>
-                    </article>
-                  ))}
-                </div>
-              </div>
-            )}
+            <ResumeWallet resumes={resumes} />
           </section>
 
           <section className={styles.contact} id="contact" aria-labelledby="contact-title">
