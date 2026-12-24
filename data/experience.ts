@@ -8,8 +8,7 @@ export const experience: ExperienceEntry[] = [
     period: 'Dec 2022 — Dec 2025',
     weight: 'primary',
     logoSrc: '/logos/webcoinlabs.jpg',
-    summary:
-      'Built the founder-side infrastructure — network, introductions, launch support — then turned the parts that repeated into product.',
+    summary: 'Helped 275+ startups with fundraising, partnerships and launches.',
     bullets: [
       'Worked directly with 275+ startups on fundraising prep, partnerships, launch and distribution.',
       'Built relationships with 50+ investors and a 1,500+ creator network I run campaigns through.',
@@ -37,7 +36,7 @@ export const experience: ExperienceEntry[] = [
     period: 'Jun 2025 — Aug 2025',
     weight: 'primary',
     logoSrc: '/logos/stealth.jpg',
-    summary: 'Backend and systems work — concurrency handling and load behaviour under stress testing.',
+    summary: 'Tested backend reliability under heavy concurrent traffic.',
     bullets: [
       'Worked on backend service reliability, including concurrency handling for simultaneous request paths.',
       'Ran stress testing against the platform to find where throughput degraded and what broke first under load.',
@@ -66,7 +65,7 @@ export const experience: ExperienceEntry[] = [
     period: 'Jan 2025 — Feb 2025',
     weight: 'secondary',
     logoSrc: '/logos/htx.jpg',
-    summary: 'Short remote engagement supporting exchange-side engineering work.',
+    summary: 'Supported engineering work on the crypto exchange.',
     bullets: [
       'Contracted with the HTX team on discrete engineering tasks during a short remote engagement.',
     ],
@@ -79,8 +78,8 @@ export const experience: ExperienceEntry[] = [
     role: 'SDE Intern',
     period: 'Oct 2024 — Dec 2024',
     weight: 'secondary',
-    logoSrc: '/logos/altava-mark.png',
-    summary: 'Remote blockchain product work with Next.js and on-chain integrations.',
+    logoSrc: '/logos/altava.jpg',
+    summary: 'Built Next.js features and integrated on-chain services.',
     bullets: [
       'Built and iterated on product features with Next.js.',
       'Worked on on-chain integrations alongside the engineering team.',
@@ -96,7 +95,7 @@ export const experience: ExperienceEntry[] = [
     period: 'May 2023 — Jul 2023',
     weight: 'secondary',
     logoSrc: '/logos/raydium.jpg',
-    summary: 'Solana AMM tooling, SDK usage and liquidity pool integrations.',
+    summary: 'Built Solana AMM tools and integrated liquidity pools.',
     bullets: [
       'Contributed to protocol tooling and SDK integration work using web3.js and Anchor.',
       'Validated pool creation and swap flows across multiple pool types and fee tiers.',
@@ -111,8 +110,8 @@ export const experience: ExperienceEntry[] = [
     role: 'Influencer Marketing Manager',
     period: 'Mar 2022 — Apr 2022',
     weight: 'secondary',
-    logoSrc: '/logos/acid.jpg',
-    summary: 'Creator outreach and campaign coordination for brand and community launches.',
+    logoEmoji: 'AR',
+    summary: 'Recruited creators and coordinated launch campaigns.',
     bullets: [
       'Coordinated creator outreach for brand and growth campaigns.',
       'Supported campaign planning, messaging and reporting on short launch cycles.',

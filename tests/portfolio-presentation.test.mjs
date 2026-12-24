@@ -21,7 +21,7 @@ function dataset(path) {
 
 const { IMPACT_GROUPS, IMPACT_METRICS, ECOSYSTEM_WORK } = dataset('../data/metrics.ts');
 const { HOME_PROJECTS, HOME_TECH, MERGED_PRS } = dataset('../data/home.ts');
-const { filmGroups, filmCount } = dataset('../data/films.ts');
+const { filmGroups, filmCount, projectFilms } = dataset('../data/films.ts');
 const { projects } = dataset('../data/projects.ts');
 const { orderFeed, prKey, prUrl } = dataset('../lib/pull-requests.ts');
 const snapshot = JSON.parse(readFileSync(new URL('../data/github-pulls.json', import.meta.url), 'utf8'));
@@ -106,6 +106,21 @@ test('every tech tool and GTM campaign has a local brand mark', () => {
   for (const path of [...HOME_TECH.map((t) => t.icon), ...ECOSYSTEM_WORK.map((c) => c.logo)]) {
     assert.ok(statSync(new URL('../public' + path, import.meta.url)).size > 0, path);
   }
+});
+
+test('each project player includes its demo and each featured card has local artwork', () => {
+  for (const project of HOME_PROJECTS) {
+    if (project.tier === 'top') {
+      assert.ok(statSync(new URL('../public/projects/' + project.slug + '/card.webp', import.meta.url)).size);
+    }
+    if (!project.video) continue;
+    const films = projectFilms(project.slug);
+    assert.ok(films.some(film => film.src === project.video.src), project.slug);
+    assert.ok(films.every(film => film.src.startsWith('/projects/' + project.slug + '/')));
+    assert.equal(new Set(films.map(film => film.src)).size, films.length);
+  }
+  assert.equal(projectFilms('railor').length, 4);
+  assert.equal(projectFilms('arc-pass').length, 2);
 });
 
 test('gallery has distinct playable local cuts, posters and subtitle assets', () => {

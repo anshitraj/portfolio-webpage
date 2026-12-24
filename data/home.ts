@@ -45,17 +45,22 @@ export type HomeProject = {
   live?: string;
   repo?: string;
   caseStudy?: string;
-  layout: 'spotlight' | 'flagship' | 'wide' | 'standard';
+};
+
+const cardCopy: Record<string, string> = {
+  algebra: 'Set a USDC spending limit for an AI agent without sharing your wallet keys.',
+  railor: 'Compare international transfers by how much arrives after fees.',
+  'solana-trading-bot': 'Send an order through three routes and measure when it lands on Solana.',
+  'railor-pay': 'Collect USDC and EURC through payment links, invoices and QR codes.',
 };
 
 function featuredProduct(project: typeof algebra | typeof railor | typeof railorPay | typeof trader | typeof signScope | typeof failSafe): HomeProject {
   return {
     tier: 'top',
-    layout: 'flagship',
     slug: project.slug,
     title: project.title,
     subtitle: project.subtitle,
-    shortDescription: project.oneLiner,
+    shortDescription: cardCopy[project.slug] ?? project.oneLiner,
     description: project.whatIBuilt,
     status: project.status,
     year: project.year,
@@ -83,7 +88,7 @@ export const HOME_PROJECTS: HomeProject[] = [
     tier: 'top',
     slug: 'webcoin-labs',
     title: 'Webcoin Labs',
-    shortDescription: 'Founder identity, builder discovery, investor access and launch support—in one place.',
+    shortDescription: 'Find builders, connect with investors and get support for a startup launch.',
     subtitle: 'Founder operating system',
     description:
       'An operating layer for early-stage founders: identity, builder discovery, investor access and launch support in one place instead of across fifteen tabs.',
@@ -104,14 +109,13 @@ export const HOME_PROJECTS: HomeProject[] = [
     ],
     live: 'https://webcoinlabs.com',
     caseStudy: '/projects/webcoin-labs',
-    layout: 'flagship',
   },
   {
     tier: 'top',
     track: 'gtm',
     slug: 'arc-pass',
     title: 'Arc Pass',
-    shortDescription: 'Founder and builder credentials backed by verifiable on-chain work.',
+    shortDescription: 'Verify on-chain work to issue credentials for founders and builders.',
     subtitle: 'Proof-based founder and builder identity',
     description:
       'A credential layer for the Arc ecosystem where access is earned from verifiable building history—not from simply claiming a title.',
@@ -132,7 +136,6 @@ export const HOME_PROJECTS: HomeProject[] = [
     ],
     live: 'https://arc.webcoinlabs.com',
     caseStudy: '/projects/arc-pass',
-    layout: 'standard',
   },
   {
     tier: 'secondary',
@@ -160,7 +163,6 @@ export const HOME_PROJECTS: HomeProject[] = [
     live: 'https://www.arcpay.systems',
     repo: 'https://github.com/anshitraj/arc-pay-public',
     caseStudy: '/projects/arcpay',
-    layout: 'standard',
   },
   {
     tier: 'secondary',
@@ -187,7 +189,6 @@ export const HOME_PROJECTS: HomeProject[] = [
     live: 'https://arc-agentic-economy-hackathon.vercel.app/',
     repo: 'https://github.com/ahmadghoniem/arc-agentic-economy-hackathon',
     caseStudy: '/projects/agentic-api-economy',
-    layout: 'wide',
   },
   {
     tier: 'secondary',
@@ -208,7 +209,6 @@ export const HOME_PROJECTS: HomeProject[] = [
     ],
     live: 'https://universal-payment-scanner.vercel.app/',
     repo: 'https://github.com/anshitraj/Universal-Payment-Scanner',
-    layout: 'spotlight',
   },
   {
     tier: 'secondary',
@@ -228,7 +228,6 @@ export const HOME_PROJECTS: HomeProject[] = [
     ],
     live: 'https://www.cryptodapp.lol/',
     repo: 'https://github.com/anshitraj/cryptodapp.lol',
-    layout: 'standard',
   },
   {
     tier: 'secondary',
@@ -256,7 +255,6 @@ export const HOME_PROJECTS: HomeProject[] = [
     live: 'https://omniclaw.ai/',
     repo: 'https://github.com/anshitraj/omniclaw-demo',
     caseStudy: '/projects/omniclaw',
-    layout: 'wide',
   },
   {
     tier: 'secondary',
@@ -278,7 +276,6 @@ export const HOME_PROJECTS: HomeProject[] = [
     ],
     live: 'https://artyug.art/',
     caseStudy: '/projects/artyug',
-    layout: 'wide',
   },
 ];
 

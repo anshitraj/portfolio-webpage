@@ -54,3 +54,10 @@ export const filmGroups = [
 ];
 
 export const filmCount = filmGroups.reduce((sum, group) => sum + group.films.length, 0);
+
+/** Prefer the curated case-study playlist when the gallery also has alternate cuts. */
+export function projectFilms(slug: string): LaunchFilm[] {
+  return getProject(slug)?.films ?? filmGroups.flatMap(group =>
+    group.films.filter(film => film.src.startsWith('/projects/' + slug + '/'))
+  );
+}

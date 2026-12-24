@@ -13,8 +13,6 @@ import {
   DollarSign,
   FileText,
   Images,
-  QrCode,
-  ChartNoAxesColumnIncreasing,
   Github,
   Handshake,
   Linkedin,
@@ -32,7 +30,7 @@ import {
 } from 'lucide-react';
 import { visibleAchievements } from '@/data/achievements';
 import { experience } from '@/data/experience';
-import { HOME_PROJECTS, HOME_TECH, MORE_PROJECT_SLUGS, type HomeProject } from '@/data/home';
+import { HOME_PROJECTS, HOME_TECH, MORE_PROJECT_SLUGS } from '@/data/home';
 import { galleryImageCount } from '@/data/gallery';
 import { filmCount } from '@/data/films';
 import { CountUp } from '@/components/shared/CountUp';
@@ -44,6 +42,7 @@ import { ResumeWallet } from './ResumeWallet';
 import { SITE } from '@/data/site';
 import { PostCarousel } from './PostCarousel';
 import { visible } from '@/lib/metrics';
+import { ProjectCard } from './ProjectCard';
 import { ProjectMedia } from '@/components/shared/ProjectMedia';
 import { PullArcade } from './PullArcade';
 import { GitHubContributions } from './GitHubContributions';
@@ -90,103 +89,6 @@ function SectionHeading({ index, title, note, id }: { index: string; title: stri
       </div>
       <i aria-hidden />
     </header>
-  );
-}
-
-function ProjectLinks({ project }: { project: HomeProject }) {
-  return (
-    <div className={styles.projectLinks}>
-      {project.caseStudy ? (
-        <Link href={project.caseStudy}>Case study <ArrowUpRight aria-hidden /></Link>
-      ) : null}
-      {project.repo ? (
-        <a href={project.repo} target="_blank" rel="noreferrer">Source <Github aria-hidden /></a>
-      ) : null}
-      {project.live ? (
-        <a href={project.live} target="_blank" rel="noreferrer">View project <ArrowUpRight aria-hidden /></a>
-      ) : null}
-    </div>
-  );
-}
-
-function ProjectCard({ project }: { project: HomeProject }) {
-  const Mark = project.slug === 'unipayscan' ? QrCode : project.slug === 'cryptodapp' ? ChartNoAxesColumnIncreasing : Bot;
-  const mediaProject = {
-    title: project.title,
-    subtitle: project.subtitle,
-    image: project.image,
-    hasRealImage: true,
-    video: project.video,
-  };
-
-  return (
-    <article id={`project-${project.slug}`} className={`group ${styles.projectCard} ${project.layout === 'spotlight' ? styles.spotlight : ''}`}>
-      <div className={styles.projectMediaShell}>
-        <div className={styles.projectMediaTopline}>
-          <span>{project.tags[0]} · {project.year}</span>
-          {project.video && project.caseStudy ? (
-            <Link href={`${project.caseStudy}#${project.filmCount ? 'launch-films' : 'demo'}`}>
-              <Play aria-hidden />
-              {project.filmCount ? `Watch ${project.filmCount} launch films` : 'Watch demo'}
-              <ArrowUpRight aria-hidden />
-            </Link>
-          ) : (
-            <span>{project.video ? <><Play aria-hidden /> WALKTHROUGH</> : 'LIVE PRODUCT'}</span>
-          )}
-        </div>
-        <ProjectMedia
-          project={mediaProject}
-          sizes={project.layout === 'spotlight'
-            ? '(max-width: 760px) 100vw, 1140px'
-            : project.layout === 'flagship' || project.layout === 'wide'
-              ? '(max-width: 760px) 100vw, 680px'
-              : '(max-width: 760px) 100vw, 470px'}
-          className={`${styles.projectMedia} ${project.video ? styles.projectVideo : ''}`}
-          imgClassName={styles.projectMediaImage}
-        />
-      </div>
-
-      <div className={styles.projectContent}>
-        <header className={styles.projectTitleRow}>
-          <div className={styles.projectIdentity}>
-            {project.logo ? (
-              <Image src={project.logo} alt="" width={42} height={42} className={styles.projectLogo} data-slug={project.slug} />
-            ) : (
-              <span className={styles.projectIcon} aria-hidden><Mark /></span>
-            )}
-            <div>
-              <h3>{project.title}</h3>
-              <p>{project.subtitle}</p>
-            </div>
-          </div>
-          <span className={styles.projectStatus} data-status={project.status}><i aria-hidden />{project.status}</span>
-        </header>
-
-        <p className={styles.projectDescription}>{project.shortDescription ?? project.description}</p>
-        {project.shortDescription ? (
-          <details className={styles.projectDetails}>
-            <summary>Product details <ChevronDown aria-hidden /></summary>
-            <p>{project.description}</p>
-          </details>
-        ) : null}
-
-        <div className={styles.projectMetrics} aria-label={`${project.title} proof points`}>
-          {project.metrics.map((metric) => (
-            <div key={metric.label}>
-              <strong>{metric.value}</strong>
-              <span>{metric.label}</span>
-            </div>
-          ))}
-        </div>
-
-        <footer className={styles.projectFooter}>
-          <ul aria-label={`${project.title} technology stack`}>
-            {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
-          </ul>
-          <ProjectLinks project={project} />
-        </footer>
-      </div>
-    </article>
   );
 }
 
@@ -397,8 +299,8 @@ export function HomePortfolio({ gtm = false }: { gtm?: boolean }) {
           {!gtm ? <TechStrip items={HOME_TECH} /> : null}
           <Proof gtm={gtm} />
 
-          <section className={styles.section} id="projects" aria-labelledby="projects-title">
-            <SectionHeading id="projects-title" index="02" title={gtm ? 'Launches' : 'Engineering projects'} />
+          <section className={`${styles.section} ${styles.projects}`} id="projects" aria-labelledby="projects-title">
+            <SectionHeading id="projects-title" index="02" title={gtm ? 'GTM projects' : 'Engineering projects'} />
             <div className={styles.projectGrid}>
               {topProjects.map((project) => <ProjectCard key={project.slug} project={project} />)}
             </div>
@@ -445,31 +347,41 @@ export function HomePortfolio({ gtm = false }: { gtm?: boolean }) {
 
           <section className={styles.section} id="experience" aria-labelledby="experience-title">
             <SectionHeading id="experience-title" index={gtm ? "04" : "05"} title={gtm ? "GTM experience" : "Engineering experience"} />
-            <div className={styles.experienceList}>
+            <div className={styles.experienceList} data-track={gtm ? 'gtm' : 'engineering'}>
               {roles.map((item, index) => {
                 const metrics = visible(item.metrics);
                 return (
-                  <article key={`${item.company}-${item.period}`} className={styles.experienceRow}>
-                    <div className={styles.experienceIndex}>{String(index + 1).padStart(2, '0')}</div>
-                    <div className={styles.companyMark}>
-                      {item.logoSrc ? <Image src={item.logoSrc} alt="" width={46} height={46} /> : <span>{item.logoEmoji ?? item.company[0]}</span>}
-                    </div>
-                    <div className={styles.experienceBody}>
-                      <header>
-                        <div><h3>{item.company}</h3><p>{item.role}</p></div>
-                        <time>{item.period}</time>
-                      </header>
-                      <p>{item.summary}</p>
-                      {metrics.length ? (
-                        <div className={styles.experienceMetrics}>
-                          {metrics.map((metric) => <span key={metric.label}><strong>{metric.value}</strong>{metric.label}</span>)}
-                        </div>
-                      ) : null}
-                      <details className={styles.roleDetails}>
-                        <summary>What I did <ChevronDown aria-hidden /></summary>
+                  <article key={item.company} className={styles.experienceRow}>
+                    <details className={styles.roleDetails}>
+                      <summary>
+                        <span className={styles.companyMark} aria-hidden="true">
+                          <svg viewBox="0 0 160 256" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" strokeWidth=".55">
+                            {Array.from({ length: 32 }, (_, i) => {
+                              if (index === 0) return <path key={i} d="M0 -128 128 0 0 128 -128 0Z" transform={`translate(80 128) scale(${(i + 1) / 16})`} />;
+                              if (index === 3) return <path key={i} d="M0 -96 84 -48 84 48 0 96 -84 48 -84 -48Z" transform={`translate(80 128) scale(${(i + 1) / 16})`} />;
+                              if (index === 1) return <path key={i} d={`M-5 ${i * 12 - 90} C85 ${i * 12 - 15} 70 ${i * 12 - 165} 170 ${i * 12 - 88}`} />;
+                              return <ellipse key={i} cx="80" cy="128" rx="60" ry="188" transform={`rotate(${i * 5.625} 80 128)`} />;
+                            })}
+                          </svg>
+                          {item.logoSrc ? <Image src={item.logoSrc} alt="" width={128} height={128} unoptimized /> : <b>{item.logoEmoji ?? item.company[0]}</b>}
+                        </span>
+                        <span className={styles.experienceBody}>
+                          <span className={styles.period}>{item.period}</span>
+                          <strong>{item.company}</strong>
+                          <span className={styles.jobTitle}>{item.role}</span>
+                          <span className={styles.jobSummary}>{item.summary}</span>
+                          <span className={styles.disclosure}><span>View details</span><span>Hide details</span><ChevronDown aria-hidden /></span>
+                        </span>
+                      </summary>
+                      <div className={styles.roleContent}>
+                        {metrics.length > 0 && (
+                          <div className={styles.experienceMetrics}>
+                            {metrics.map((metric) => <span key={metric.label}><strong>{metric.value}</strong>{metric.label}</span>)}
+                          </div>
+                        )}
                         <ul>{item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
-                      </details>
-                    </div>
+                      </div>
+                    </details>
                   </article>
                 );
               })}
