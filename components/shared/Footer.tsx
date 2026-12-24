@@ -21,8 +21,8 @@ export function Footer() {
           <Link href="/gallery" className="link-underline text-muted hover:text-ink">
             Gallery
           </Link>
-          <Link href="/blog" className="link-underline text-muted hover:text-ink">
-            Writing
+          <Link href="/#tweets" className="link-underline text-muted hover:text-ink">
+            Posts on X
           </Link>
           <Link href="/playground" className="link-underline text-muted hover:text-ink">
             Playground

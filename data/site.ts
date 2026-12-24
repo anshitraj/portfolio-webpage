@@ -42,7 +42,7 @@ export const SECTION_IDS = [
   'github',
   'experience',
   'gallery',
-  'writing',
+  'tweets',
   'resumes',
   'contact',
 ] as const;

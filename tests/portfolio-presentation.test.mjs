@@ -23,7 +23,50 @@ const { IMPACT_GROUPS, IMPACT_METRICS, ECOSYSTEM_WORK } = dataset('../data/metri
 const { HOME_PROJECTS, HOME_TECH, MERGED_PRS } = dataset('../data/home.ts');
 const { filmGroups, filmCount } = dataset('../data/films.ts');
 const { projects } = dataset('../data/projects.ts');
+const { orderFeed, prKey, prUrl } = dataset('../lib/pull-requests.ts');
+const snapshot = JSON.parse(readFileSync(new URL('../data/github-pulls.json', import.meta.url), 'utf8'));
 const visible = IMPACT_METRICS.filter((metric) => metric.verified !== false);
+
+test('arcade fallback has real, uniquely addressable PRs in both bays and pins the selected merges', () => {
+  const { merged, open } = orderFeed(snapshot);
+  const all = [...merged, ...open];
+  assert.equal(all.length, snapshot.merged.length + snapshot.open.length);
+  assert.equal(new Set(all.map(prKey)).size, all.length);
+  assert.ok(open.length >= 4);
+  assert.ok(merged.every(pr => Number.isFinite(Date.parse(pr.merged))));
+  assert.ok(open.every(pr => pr.merged === null));
+  assert.deepEqual(Array.from(merged.slice(0, 5), prKey), Array.from(MERGED_PRS, prKey));
+  for (const pr of all) {
+    assert.match(prUrl(pr), /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/pull\/[1-9]\d*$/);
+    assert.ok(pr.title && Number.isFinite(Date.parse(pr.created)));
+  }
+  assert.ok(statSync(new URL('../public/pr-plushies.webp', import.meta.url)).size);
+});
+
+test('a PR merged between API requests appears only in the merged bay', () => {
+  const pr = snapshot.open[0];
+  const updated = { ...pr, merged: '2026-12-24T01:00:00Z' };
+  const feed = orderFeed({ merged: [updated, updated], open: [pr] });
+  assert.equal(feed.open.length, 0);
+  assert.equal(feed.merged.length, 1);
+  assert.equal(prUrl(feed.merged[0]), prUrl(pr));
+});
+
+test('featured X posts link to their sources and each technical CV opens a distinct Drive file', () => {
+  const { tweets } = dataset('../data/tweets.ts');
+  assert.ok(tweets.length >= 5 && tweets.length <= 6);
+  assert.equal(new Set(tweets.map(post => post.id)).size, tweets.length);
+  for (const post of tweets) {
+    assert.equal(post.url, 'https://x.com/SolRishu/status/' + post.id);
+    assert.ok(post.text && post.likes > 0 && post.reposts >= 0 && post.replies >= 0);
+  }
+  const { RESUME_TRACKS } = dataset('../data/resumes.ts');
+  const { resumes } = RESUME_TRACKS.find(t => t.id === 'engineering');
+  assert.equal(resumes.length, 3);
+  assert.equal(new Set(resumes.map(cv => cv.href)).size, 3);
+  for (const cv of resumes) assert.match(cv.href, /^https:\/\/drive\.google\.com\/file\/d\/[-\w]+\/view/);
+  assert.ok(statSync(new URL('../public/technical-cvs.webp', import.meta.url)).size);
+});
 
 test('recruiter views distinguish launches, engineering projects and closed products', () => {
   const top = HOME_PROJECTS.filter((project) => project.tier === 'top');

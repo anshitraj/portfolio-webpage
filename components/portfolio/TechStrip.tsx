@@ -3,21 +3,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 import type { HomeTech } from '@/data/home';
+import { useMotionPreference } from './useMotionPreference';
 import styles from './HomePortfolio.module.css';
 
 export function TechStrip({ items }: { items: HomeTech[] }) {
   const [paused, setPaused] = useState<boolean | null>(null);
-  const [reduced, setReduced] = useState(false);
+  const reduced = useMotionPreference();
   const viewport = useRef<HTMLDivElement>(null);
   const stopped = paused ?? reduced;
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setReduced(media.matches);
-    update();
-    media.addEventListener('change', update);
-    return () => media.removeEventListener('change', update);
-  }, []);
 
   useEffect(() => {
     const el = viewport.current;

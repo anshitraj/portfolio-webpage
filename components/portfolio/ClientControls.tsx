@@ -38,11 +38,11 @@ const commands = [
   { label: 'Go to Projects', detail: 'Section', href: '#projects', Icon: TerminalSquare },
   { label: 'Algebra', detail: 'Agent payments case study', href: '/projects/algebra', Icon: TerminalSquare },
   { label: 'Railor launch films', detail: 'Transfer comparison case study', href: '/projects/railor#launch-films', Icon: Film },
-  { label: 'Merged pull requests', detail: 'Open source', href: '/#merged-prs', Icon: GitMerge },
+  { label: 'Pull request arcade', detail: 'Merged & open', href: '/#merged-prs', Icon: GitMerge },
   { label: 'Go to Experience', detail: 'Section', href: '#experience', Icon: BriefcaseBusiness },
   { label: 'Go to Proof', detail: 'Section', href: '#proof', Icon: BarChart3 },
   { label: 'Explore GitHub contributions', detail: 'Interactive 2D / 3D skyline', href: '/#github', Icon: Github },
-  { label: 'Go to Writing', detail: 'Section', href: '#writing', Icon: FileText },
+  { label: 'Posts on X', detail: 'Section', href: '#tweets', Icon: FileText },
   { label: 'Browse role-specific CVs', detail: '8 tailored files', href: '#resumes', Icon: FileText },
   { label: 'Open GitHub', detail: 'External', href: SITE.socials.github, Icon: Github },
   { label: 'Open LinkedIn', detail: 'External', href: SITE.socials.linkedin, Icon: UserRound },
@@ -116,10 +116,10 @@ export function PortfolioNavigation({ gtm }: { gtm: boolean }) {
   const [active, setActive] = useState('home');
 
   useEffect(() => {
-    const nodes = document.querySelectorAll('#home, #proof, #projects, #campaigns, #github, #experience, #gallery, #writing, #resumes, #contact');
+    const nodes = document.querySelectorAll('#home, #proof, #projects, #campaigns, #github, #experience, #gallery, #tweets, #resumes, #contact');
     const parentSection: Record<string, string> = {
       campaigns: 'projects', experience: gtm ? 'experience' : 'github',
-      writing: 'gallery', contact: 'resumes',
+      tweets: 'gallery', contact: 'resumes',
     };
     const observer = new IntersectionObserver(
       (entries) => {
@@ -190,7 +190,7 @@ export function CommandPalette() {
     return () => { document.body.style.overflow = ''; };
   }, [open]);
 
-  const filtered = commands.filter((command) => command.label.toLowerCase().includes(query.toLowerCase()));
+  const filtered = commands.filter(({ label, detail }) => (label + ' ' + detail).toLowerCase().includes(query.trim().toLowerCase()));
 
   function handleDialogKeyDown(event: React.KeyboardEvent<HTMLElement>) {
     const commandNodes = Array.from(

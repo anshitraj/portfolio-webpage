@@ -3,6 +3,7 @@
  * Set GITHUB_TOKEN for 5,000 req/h; unauthenticated is 60/h.
  */
 import 'server-only';
+import type { Pull, PullFeed } from './pull-requests';
 
 const UA = 'anshitraj-portfolio/2.0 (anshitraj)';
 const GRAPHQL = 'https://api.github.com/graphql';
@@ -239,4 +240,33 @@ export async function fetchContributions(
   if (!calendar?.weeks?.length) throw new Error('No contribution data');
 
   return { weeks: calendar.weeks, totalContributions: calendar.totalContributions ?? 0 };
+}
+
+/** Only return public, authored PRs. No bodies, private repo activity or account details. */
+export async function fetchPublicPulls(status: keyof PullFeed): Promise<Pull[]> {
+  const results: Pull[] = [];
+  for (let page = 1; page <= 10; page++) {
+    const query = new URLSearchParams({
+      q: `author:${DEFAULT_USER} is:public is:pr is:${status}`,
+      sort: 'created', order: 'desc', per_page: '100', page: String(page),
+    });
+    const request = () => fetch('https://api.github.com/search/issues?' + query, {
+      headers: headers(), cache: 'no-store', signal: AbortSignal.timeout(8000),
+    });
+    // Retry a network failure once. Respect GitHub's rate limit and other HTTP errors.
+    const response = await request().catch(request);
+    if (!response.ok) throw Error('GitHub search unavailable');
+    const payload = await response.json();
+    if (payload.incomplete_results || !Array.isArray(payload.items)) throw Error('Incomplete GitHub response');
+    for (const item of payload.items) {
+      const repo = item.repository_url?.match(/^https:\/\/api\.github\.com\/repos\/([\w.-]+\/[\w.-]+)$/)?.[1];
+      const merged = item.pull_request?.merged_at ?? null;
+      if (!repo || !item.pull_request || !Number.isInteger(item.number) || !item.title ||
+          item.user?.login?.toLowerCase() !== DEFAULT_USER ||
+          (status === 'merged' ? !merged : item.state !== 'open' || merged)) continue;
+      results.push({ repo, number: item.number, title: item.title, created: item.created_at, merged });
+    }
+    if (page * 100 >= payload.total_count || payload.items.length < 100) break;
+  }
+  return results;
 }

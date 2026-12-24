@@ -12,7 +12,6 @@ import {
   Code2,
   DollarSign,
   FileText,
-  GitMerge,
   Images,
   QrCode,
   ChartNoAxesColumnIncreasing,
@@ -33,7 +32,7 @@ import {
 } from 'lucide-react';
 import { visibleAchievements } from '@/data/achievements';
 import { experience } from '@/data/experience';
-import { HOME_PROJECTS, HOME_TECH, MERGED_PRS, MORE_PROJECT_SLUGS, type HomeProject } from '@/data/home';
+import { HOME_PROJECTS, HOME_TECH, MORE_PROJECT_SLUGS, type HomeProject } from '@/data/home';
 import { galleryImageCount } from '@/data/gallery';
 import { filmCount } from '@/data/films';
 import { CountUp } from '@/components/shared/CountUp';
@@ -42,9 +41,10 @@ import { ECOSYSTEM_WORK, IMPACT_METRICS } from '@/data/metrics';
 import { projects } from '@/data/projects';
 import { RESUME_TRACKS } from '@/data/resumes';
 import { SITE } from '@/data/site';
-import { writing } from '@/data/writing';
+import { PostCarousel } from './PostCarousel';
 import { visible } from '@/lib/metrics';
 import { ProjectMedia } from '@/components/shared/ProjectMedia';
+import { PullArcade } from './PullArcade';
 import { GitHubContributions } from './GitHubContributions';
 import { BannerClock, CommandPalette, PaletteTrigger, PortfolioNavigation, ThemeButton } from './ClientControls';
 import styles from './HomePortfolio.module.css';
@@ -186,36 +186,6 @@ function ProjectCard({ project }: { project: HomeProject }) {
         </footer>
       </div>
     </article>
-  );
-}
-
-function MergedPullRequests() {
-  const date = new Intl.DateTimeFormat('en-GB', {
-    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
-  });
-
-  return (
-    <div className={styles.merges} id="merged-prs">
-      <header>
-        <h3>Selected merged pull requests</h3>
-        <a href={`https://github.com/search?q=is%3Apr+is%3Amerged+author%3A${SITE.handle}+is%3Apublic&type=pullrequests`} target="_blank" rel="noreferrer">
-          All merged PRs <ArrowUpRight aria-hidden />
-        </a>
-      </header>
-      <ul>
-        {MERGED_PRS.map(({ repo, number, summary, merged }) => (
-          <li key={`${repo}#${number}`}>
-            <a href={`https://github.com/${repo}/pull/${number}`} target="_blank" rel="noreferrer">
-              <GitMerge aria-hidden />
-              <strong>{repo} <span>#{number}</span></strong>
-              <p>{summary}</p>
-              <time dateTime={merged}>{date.format(new Date(merged))}</time>
-              <ArrowUpRight aria-hidden />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }
 
@@ -376,7 +346,6 @@ export function HomePortfolio({ gtm = false }: { gtm?: boolean }) {
   const topProjects = HOME_PROJECTS.filter((project) => project.tier === 'top' && (project.track === 'gtm') === gtm);
   const roles = experience.filter((item) => item.track === (gtm ? 'gtm' : 'engineering'));
   const cvTracks = RESUME_TRACKS.filter((track) => (track.id !== 'engineering') === gtm);
-  const posts = writing.filter((post) => (post.slug === 'marketplace-workflows') === gtm);
   return (
     <div className={styles.page}>
       <a className={styles.skip} href="#main">Skip to content</a>
@@ -415,7 +384,7 @@ export function HomePortfolio({ gtm = false }: { gtm?: boolean }) {
                 )}
               </div>
               <div className={styles.profileActions}>
-                <a className={styles.primaryAction} href="#resumes"><FileText aria-hidden />{gtm ? 'GTM CVs' : 'Engineering CVs'}</a>
+                <a className={styles.primaryAction} href="#resumes"><FileText aria-hidden />{gtm ? 'GTM CVs' : 'Technical CVs'}</a>
                 <a href={SITE.calendar} target="_blank" rel="noreferrer"><CalendarDays aria-hidden /> Let&apos;s talk</a>
                 <a href={`mailto:${SITE.email}`} aria-label="Email Anshit"><Mail aria-hidden /></a>
                 {socials.map(({ label, href, Icon }) => (
@@ -468,7 +437,7 @@ export function HomePortfolio({ gtm = false }: { gtm?: boolean }) {
           {!gtm ? (
             <section className={styles.section} id="github" aria-labelledby="github-title">
               <SectionHeading id="github-title" index="04" title="GitHub" />
-              <MergedPullRequests />
+              <PullArcade />
               <GitHubContributions />
             </section>
           ) : null}
@@ -508,62 +477,67 @@ export function HomePortfolio({ gtm = false }: { gtm?: boolean }) {
 
           <GalleryPreview gtm={gtm} />
 
-          <section className={styles.section} id="writing" aria-labelledby="writing-title">
-            <SectionHeading id="writing-title" index={gtm ? "06" : "07"} title="Writing" note="Notes from the build." />
-            <div className={styles.writingList}>
-              {posts.map((post, index) => (
-                <Link key={post.slug} href={`/blog/${post.slug}`}>
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                  <time dateTime={post.date}>{new Intl.DateTimeFormat('en', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(`${post.date}T12:00:00`))}</time>
-                  <div><strong>{post.title}</strong><p>{post.excerpt}</p><small>{post.readTime}</small></div>
-                  <ArrowUpRight aria-hidden />
-                </Link>
-              ))}
-            </div>
-            <Link className={styles.textLink} href="/blog">View all writing <ArrowRight aria-hidden /></Link>
+          <section className={styles.section} id="tweets" aria-labelledby="tweets-title">
+            <SectionHeading id="tweets-title" index={gtm ? "06" : "07"} title="Posts on X" />
+            <PostCarousel />
           </section>
 
           <section className={`${styles.section} ${styles.resumeSection}`} id="resumes" aria-labelledby="resumes-title">
             <SectionHeading
               index={gtm ? "07" : "08"}
               id="resumes-title"
-              title={gtm ? "GTM & operations CVs" : "Engineering CVs"}
-              note={gtm ? "Business development, customer service and founder’s office." : "Software development, stablecoins and growth engineering."}
+              title={gtm ? "GTM & operations CVs" : "Technical CVs"}
+              note={gtm ? "Business development, customer service and founder’s office." : undefined}
             />
 
-            <div className={styles.resumeRouter}>
-              <div className={styles.resumeBoard}>
-                {cvTracks.map((track, trackIndex) => (
-                  <article key={track.id} className={styles.resumeTrack}>
-                    <header>
-                      <span aria-hidden>{track.glyph}</span>
-                      <div>
-                        <small>{String(trackIndex + 1).padStart(2, '0')} / {track.eyebrow}</small>
-                        <h3>{track.title}</h3>
-                        <p>{track.description}</p>
-                      </div>
-                      <b>{String(track.resumes.length).padStart(2, '0')}</b>
-                    </header>
-
-                    <ol>
-                      {track.resumes.map((resume) => (
-                        <li key={resume.code}>
-                          <a href={resume.href} target="_blank" rel="noreferrer" aria-label={`Open ${resume.title} CV`}>
-                            <span>{resume.code}</span>
-                            <div>
-                              <small>{resume.label}</small>
-                              <strong>{resume.title}</strong>
-                              <p>{resume.description}</p>
-                            </div>
-                            <ArrowUpRight aria-hidden />
-                          </a>
-                        </li>
-                      ))}
-                    </ol>
-                  </article>
+            {!gtm ? (
+              <div className={styles.cvCards}>
+                {cvTracks[0].resumes.map((resume) => (
+                  <a key={resume.code} href={resume.href} target="_blank" rel="noreferrer" aria-label={`Open ${resume.title} CV`}>
+                    <div className={styles.cvArt} aria-hidden />
+                    <div>
+                      <h3>{resume.title}</h3>
+                      <p>{resume.description}</p>
+                      <span>Open CV <ArrowUpRight aria-hidden /></span>
+                    </div>
+                  </a>
                 ))}
               </div>
-            </div>
+            ) : (
+              <div className={styles.resumeRouter}>
+                <div className={styles.resumeBoard}>
+                  {cvTracks.map((track, trackIndex) => (
+                    <article key={track.id} className={styles.resumeTrack}>
+                      <header>
+                        <span aria-hidden>{track.glyph}</span>
+                        <div>
+                          <small>{String(trackIndex + 1).padStart(2, '0')} / {track.eyebrow}</small>
+                          <h3>{track.title}</h3>
+                          <p>{track.description}</p>
+                        </div>
+                        <b>{String(track.resumes.length).padStart(2, '0')}</b>
+                      </header>
+
+                      <ol>
+                        {track.resumes.map((resume) => (
+                          <li key={resume.code}>
+                            <a href={resume.href} target="_blank" rel="noreferrer" aria-label={`Open ${resume.title} CV`}>
+                              <span>{resume.code}</span>
+                              <div>
+                                <small>{resume.label}</small>
+                                <strong>{resume.title}</strong>
+                                <p>{resume.description}</p>
+                              </div>
+                              <ArrowUpRight aria-hidden />
+                            </a>
+                          </li>
+                        ))}
+                      </ol>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            )}
           </section>
 
           <section className={styles.contact} id="contact" aria-labelledby="contact-title">
