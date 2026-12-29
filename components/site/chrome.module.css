@@ -20,32 +20,45 @@
 .square[aria-pressed='true'] { color: var(--ok); }
 .square:focus-visible { outline-offset: -3px !important; }
 
-.lens {
+/* The switch is an eclipse. --eclipse is 0 with the sun out and 1 with the moon over it. */
+.lens { --size: 36px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 4px; }
+.lens button { min-height: 44px; padding: 0 10px; font-size: 0.875rem; font-weight: 500; color: var(--dim); transition: color 0.45s var(--house); }
+.lens button:first-child { text-align: right; }
+.lens button:last-child { text-align: left; }
+.lens button:hover, .lens button[aria-pressed='true'] { color: var(--fg); }
+.sky {
+  --way: calc(var(--size) * 1.18);
+  --sunny: calc(1 - var(--eclipse));
+  --total: clamp(0, (var(--eclipse) - 0.82) * 5.6, 1);
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  height: 36px;
-  border: 1px solid var(--line-2);
+  width: calc(var(--size) + var(--way));
+  height: var(--size);
+  border-radius: var(--size);
+  background: radial-gradient(circle at calc(100% - var(--size) / 2) 50%, rgb(255 226 150 / calc(0.75 * var(--sunny))), rgb(255 206 120 / calc(0.16 * var(--sunny))) 78%), #161816;
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.65), inset 0 -1px 0 rgb(255 255 255 / 0.13), 0 0 0 1px var(--line);
+  cursor: grab;
+  touch-action: pan-y;
+  transition: --eclipse 0.6s var(--house);
 }
-.lens::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 50%;
-  background: var(--fg);
-  transform: translateX(calc(var(--at) * 100%));
-  transition: transform 0.45s var(--house);
+.sky[data-held] { cursor: grabbing; transition: none; }
+.sun, .corona, .moon { position: absolute; top: 2px; width: calc(var(--size) - 4px); height: calc(var(--size) - 4px); border-radius: 50%; }
+.sun, .corona { right: 2px; }
+.sun {
+  scale: 0.94;
+  background: radial-gradient(circle, rgb(255 120 40 / calc(0.75 * var(--eclipse))), rgb(255 120 40 / calc(0.75 * var(--eclipse)))), radial-gradient(circle, #fffdf0 20%, #fff0a8 62%, #ffd95e);
+  box-shadow: 0 0 calc(var(--size) * 0.3) 1px rgb(255 224 140 / calc(0.85 * var(--sunny))), 0 0 calc(var(--size) * 1.3) calc(var(--size) * 0.12) rgb(255 206 110 / calc(0.5 * var(--sunny)));
 }
-.lens button {
-  position: relative;
-  padding: 0 16px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--dim);
-  transition: color 0.45s var(--house);
+.corona { opacity: var(--total); box-shadow: 0 0 1.5px 1.5px #fffaf0, 0 0 7px 2px rgb(255 240 214 / 0.8), 0 0 calc(var(--size) * 0.75) 3px rgb(236 226 255 / 0.42); }
+/* The surface slides as far as the moon does, so it looks like it rolls. */
+.moon {
+  left: 2px;
+  transform: translateX(calc(var(--eclipse) * var(--way)));
+  background: url('/figure/moon.webp') calc(var(--eclipse) * var(--way)) 0 / auto 100%;
+  box-shadow: calc(var(--size) * -0.04) 2px 5px rgb(0 0 0 / 0.5);
 }
-.lens button:hover { color: var(--fg); }
-.lens button[aria-pressed='true'] { color: var(--bg); }
+.moon::before, .moon::after { content: ''; position: absolute; inset: 0; border-radius: 50%; }
+.moon::before { background: radial-gradient(circle at 84% 42%, rgb(255 252 240 / 0.5), transparent 34%), radial-gradient(circle at 70% 44%, transparent 42%, rgb(8 9 12 / 0.72) 98%); }
+.moon::after { background: radial-gradient(circle at 62% 40%, #15181c, #050607 74%); opacity: calc(var(--eclipse) * 0.55 + var(--total) * 0.4); }
 
 .dock { display: none; }
 
@@ -66,6 +79,6 @@
     background: var(--bg);
     border-top: 1px solid var(--line);
   }
-  .dock .lens { height: 44px; }
-  .dock .lens button { padding: 0 6px; }
+  .dock .lens { --size: 44px; }
+  .dock .lens button { font-size: 1rem; }
 }

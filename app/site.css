@@ -114,3 +114,6 @@ html:not([data-warm]) main[data-cold] > section:not(:first-child, [data-warm]) {
 @media (prefers-reduced-motion: reduce) {
   .site *, .site *::before, .site *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-delay: 0s !important; }
 }
+
+/* How far the moon is over the sun in the Engineering / GTM switch. Registered, so it can be animated. */
+@property --eclipse { syntax: '<number>'; inherits: true; initial-value: 0; }
