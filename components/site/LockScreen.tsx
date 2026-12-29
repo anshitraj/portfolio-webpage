@@ -62,19 +62,20 @@ function NoticeCard({ notice, depth, hidden }: { notice: Notice; depth: number; 
   );
 }
 
-const SOCIALS: { label: string; href: string; icon: React.ReactNode; followers?: string; commits?: string }[] = [
-  { label: 'LinkedIn', href: SITE.socials.linkedin, icon: <LinkedInMark />, followers: REACH.linkedin },
-  { label: 'GitHub', href: SITE.socials.github, icon: <GitHubMark />, followers: REACH.github, commits: REACH.commits },
-  { label: 'X', href: SITE.socials.x, icon: <XMark />, followers: REACH.x },
-  { label: 'Email', href: `mailto:${SITE.email}`, icon: <Icon name="mail" /> },
+const SOCIALS = [
+  { label: 'LinkedIn', href: SITE.socials.linkedin, icon: <LinkedInMark />, count: REACH.linkedin, what: 'followers' },
+  { label: 'GitHub', href: SITE.socials.github, icon: <GitHubMark />, count: REACH.commits, what: 'commits' },
+  { label: 'X', href: SITE.socials.x, icon: <XMark />, count: REACH.x, what: 'followers' },
 ];
 
-/** Back of a Pixel: the camera bar, and the mark under it. */
+/** Back of a Pixel: the camera bar, the mark under it, and my camera keychain as a sticker. */
 function PixelBack() {
   return (
     <div className={s.back} aria-hidden>
       <div className={s.bar}><span className={s.lenses}><i /><i /></span><i className={s.flash} /></div>
       <svg viewBox="0 0 24 24" className={s.g}><path fill="currentColor" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z" /></svg>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/figure/keychain.webp" alt="" width={720} height={639} className={s.sticker} loading="lazy" decoding="async" draggable={false} />
     </div>
   );
 }
@@ -122,11 +123,19 @@ export function LockScreen() {
     return () => watch.disconnect();
   }, []);
 
+  // Turned over, it stays over until the next click. Scrolling brings new notices, so that turns it back.
   useEffect(() => {
     if (!turned) return;
-    const id = window.setTimeout(() => setTurned(false), 3200);
-    return () => window.clearTimeout(id);
+    const from = window.scrollY;
+    const back = () => { if (Math.abs(window.scrollY - from) > 60) setTurned(false); };
+    window.addEventListener('scroll', back, { passive: true });
+    return () => window.removeEventListener('scroll', back);
   }, [turned]);
+  /** A click anywhere on the phone turns it over, except on my picture and the notices. */
+  const flip = (e: React.MouseEvent) => {
+    if ((e.target as HTMLElement).closest('a, button, [data-face]') || !matchMedia('(min-width: 768px)').matches) return;
+    setTurned((was) => !was);
+  };
 
   const arrived = reduced ? Math.min(room, notices.length) : Math.max(landed, scrolled);
   const heard = useRef(0);
@@ -146,23 +155,23 @@ export function LockScreen() {
             <p className={s.intro}>{copy.intro}</p>
             <div className={s.actions}>
               <a className="site-btn" data-solid href={SITE.calendar} target="_blank" rel="noreferrer">Book a call</a>
-              <a className={`site-btn ${s.jump}`} href="#receipts">See the receipts</a>
-              <ul className={s.socials} aria-label="Find me on">
-                {SOCIALS.map(({ label, href, icon, followers, commits }) => (
-                  <li key={label}>
-                    <a href={href} title={label} aria-label={[label, followers && `${followers} followers`, commits && `${commits} commits`].filter(Boolean).join(', ')} {...(href.startsWith('http') ? { target: '_blank', rel: 'noreferrer me' } : null)}>{icon}{followers ? <span className={s.count}><b>{followers}</b> followers</span> : null}{commits ? <span className={s.count}><b>{commits}</b> commits</span> : null}</a>
-                  </li>
-                ))}
-                <li className={s.domains}><Icon name="globe" /><span><b>{REACH.domains}</b> domains</span></li>
-              </ul>
+              <a className={`site-btn ${s.jump}`} href="#receipts">Proof of work</a>
+              <a className="site-btn" href={`mailto:${SITE.email}`}>Email me</a>
             </div>
-            {/* Phones have no room beside the icons. */}
-            <p className={s.reach} aria-hidden>{SOCIALS.map((x) => (x.followers ? <span key={x.label}>{x.icon}<b>{x.followers}</b></span> : null))}<span><b>{REACH.commits}</b> commits</span><span><b>{REACH.domains}</b> domains</span></p>
+            <ul className={s.socials} aria-label="Find me on">
+              {SOCIALS.map(({ label, href, icon, count, what }) => (
+                <li key={label}>
+                  <a href={href} title={label} aria-label={`${label}, ${count} ${what}`} target="_blank" rel="noreferrer me">{icon}<span><b>{count}</b><span data-what={what}> {what}</span></span></a>
+                </li>
+              ))}
+              <li className={s.domains}><Icon name="globe" /><span><b>{REACH.domains}</b> domains</span></li>
+            </ul>
           </div>
         </div>
 
         <div className={s.phone} data-rail="phone">
-          <div className={s.device} data-turned={turned || undefined}>
+          {/* The power button does the same from the keyboard. */}
+          <div className={s.device} data-turned={turned || undefined} onClick={flip}>
             <PixelBack />
             {[1, 2, 3, 4, 5, 6].map((z) => <i key={z} className={s.edge} style={{ '--z': z } as React.CSSProperties} />)}
             <button type="button" className={s.power} onClick={() => setTurned((was) => !was)} aria-label="Turn the phone over" title="Turn the phone over" />

@@ -12,7 +12,7 @@ export function Logos({ ids }: { ids?: readonly LogoId[] }) {
           <span key={id} title={logo.name} data-fill={logo.fill} style={logo.tile ? { background: logo.tile } : undefined}>
             {/* Tiny local marks. The optimiser would only add a request. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={logo.src} alt="" width={24} height={24} loading="lazy" decoding="async" />
+            <img src={logo.src} alt="" width={24} height={24} data-soon loading="lazy" decoding="async" />
           </span>
         );
       })}

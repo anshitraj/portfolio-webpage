@@ -90,6 +90,12 @@ export function Home() {
   }, [main]);
   // Moving or waking sections changes where every scroll trigger starts.
   useEffect(() => ScrollTrigger.refresh(), [lens, cold]);
+  // Once the page has settled, fetch the logos, film stills and first film, so none of them arrive late.
+  useEffect(() => {
+    if (cold || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    main.current!.querySelectorAll<HTMLImageElement>('img[data-soon]').forEach((img) => { img.loading = 'eager'; });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) main.current!.querySelector<HTMLVideoElement>('video[data-loop]')?.setAttribute('preload', 'auto');
+  }, [main, lens, cold]);
   return (
     <>
       {/* Runs only from the server's page. React warns about live scripts it renders itself. */}

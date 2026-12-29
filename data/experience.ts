@@ -4,7 +4,7 @@ export const experience: ExperienceEntry[] = [
   {
     company: 'Webcoin Labs',
     track: 'gtm',
-    role: 'Product, Partnerships & Founder Support',
+    role: 'Founder (Product, Business & Partnerships)',
     period: 'Dec 2022 — Dec 2025',
     weight: 'primary',
     logoSrc: '/logos/webcoinlabs.jpg',
@@ -75,7 +75,7 @@ export const experience: ExperienceEntry[] = [
   {
     company: 'ALTAVA GROUP',
     track: 'engineering',
-    role: 'SDE Intern',
+    role: 'GTM Engineer',
     period: 'Oct 2024 — Dec 2024',
     weight: 'secondary',
     logoSrc: '/logos/altava.jpg',

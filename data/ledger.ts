@@ -54,7 +54,7 @@ const entries: LedgerEntry[] = [
   { id: 'railor-post', date: '2026-12-11', title: '“if you receive international payments…”', detail: 'Railor post on X', types: ['GTM'], amount: '46.6K views', proof: POSTS.railor, logos: ['x'] },
   { id: 'railor-launch', date: '2026-12-02', title: '“Introducing Railor”', detail: 'Launch post and film on X', types: ['GTM'], amount: '6.1K views', proof: POSTS.railorLaunch, logos: ['x'] },
   { id: 'x-personal', date: '2026-12', title: '@SolRishu', detail: 'My account on X', types: ['GTM'], amount: '20.5K followers', proof: 'https://x.com/SolRishu', logos: ['x'] },
-  { id: 'github-personal', date: '2026-12', title: '@anshitraj', detail: 'My account on GitHub', types: ['Engineering'], amount: '24 followers', proof: 'https://github.com/anshitraj', logos: ['github'] },
+  { id: 'github-personal', date: '2026-12', title: '@anshitraj', detail: 'My account on GitHub', types: ['Engineering'], amount: '1.3K+ commits', proof: 'https://github.com/anshitraj', logos: ['github'] },
   { id: 'domains', date: '2026-12', title: 'Domains', detail: 'Owned right now', types: ['Engineering', 'GTM'], amount: '14' },
   { id: 'x-webcoin', date: '2026-12', title: '@WebcoinLabs', detail: 'Company account on X', types: ['GTM'], amount: '80.6K followers', proof: 'https://x.com/WebcoinLabs', logos: ['x'] },
   { id: 'circle-listing', date: '2025', title: 'Circle Alliance Directory', detail: 'ArcPay, now Railor Pay', types: ['GTM'], amount: 'Listed', proof: '/gallery#circle-alliance-listing', logos: ['circle'] },
@@ -71,6 +71,11 @@ const entries: LedgerEntry[] = [
   { id: 'daomaker', date: '2025', period: '2022 to 2025', title: 'DAO Maker', detail: 'Creator contacts sourced for campaigns', types: ['GTM'], amount: '100+', logos: ['daomaker'] },
   { id: 'exchanges', date: '2025', period: '2022 to 2025', title: 'Binance, MEXC, Gate.io', detail: 'Coordinated partnership work with exchange teams', types: ['GTM'], amount: '3 exchanges', logos: ['binance', 'mexc', 'gate'] },
   { id: 'fundraising', date: '2025', period: '2022 to 2025', title: 'ALTAVA, Huma Finance, Solv', detail: 'Supported fundraising', types: ['GTM'], amount: '3 teams', logos: ['altava', 'huma', 'solv'] },
+  { id: 'apps-revenue', date: '2026-12', title: 'Apps I built', detail: 'Revenue generated, all apps', types: ['Engineering'], amount: '$10K', logos: ['railor', 'whowillfund'] },
+  { id: 'apps-visitors', date: '2026-12', title: 'Apps I built', detail: 'Visitors, all apps', types: ['Engineering', 'GTM'], amount: '100K+', logos: ['railor', 'whowillfund', 'minicast'] },
+  { id: 'railor-people', date: '2026-12', title: 'Railor', detail: '5,000+ visitors so far', types: ['Engineering', 'GTM'], amount: '400 customers', logos: ['railor'] },
+  { id: 'wwf-people', date: '2026-12', title: 'whowillfund.me', detail: '1,000+ visitors so far', types: ['Engineering', 'GTM'], amount: '200+ customers', logos: ['whowillfund'] },
+  { id: 'minicast-people', date: '2025', title: 'Mini Cast Store', detail: '30,000+ visitors in all', types: ['Engineering', 'GTM'], amount: '2,500+ sign-ups', logos: ['minicast'] },
   { id: 'minicast', date: '2025', title: 'Mini Cast Store', detail: 'Signups in week one. Now closed', types: ['GTM', 'Engineering'], amount: '1,500+', logos: ['minicast'] },
   { id: 'acid', date: '2022-04', title: 'Acid Rainbow', detail: 'Influencer marketing manager, two months', types: ['GTM'], amount: 'Role', logos: ['acid'] },
 
@@ -83,7 +88,7 @@ const entries: LedgerEntry[] = [
   { id: 'metabolic', date: '2026', title: 'Metabolic AI', detail: 'Picks a model it can afford to run', types: ['Engineering'], amount: 'Live', proof: 'https://metabolic-ai-five.vercel.app/' },
   { id: 'stealth', date: '2025-08', title: 'Stealth startup', detail: 'SDE intern. Backend load and concurrency testing', types: ['Engineering'], amount: 'Role' },
   { id: 'htx', date: '2025-02', title: 'HTX', detail: 'Contract engineering for the exchange', types: ['Engineering'], amount: 'Role', logos: ['htx'] },
-  { id: 'altava-eng', date: '2024-12', title: 'ALTAVA Group', detail: 'SDE intern. Next.js features and on-chain integrations', types: ['Engineering'], amount: 'Role', logos: ['altava'] },
+  { id: 'altava-eng', date: '2024-12', title: 'ALTAVA Group', detail: 'GTM engineer. Next.js features and on-chain integrations', types: ['Engineering', 'GTM'], amount: 'Role', logos: ['altava'] },
   { id: 'raydium', date: '2023-07', title: 'Raydium', detail: 'Protocol contributor. SDK and pool tooling', types: ['Engineering', 'Open source'], amount: 'Role', logos: ['raydium'] },
 ];
 

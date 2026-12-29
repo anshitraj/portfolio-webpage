@@ -5,6 +5,8 @@ const nextConfig = {
   devIndicators: false,
   images: {
     formats: ['image/avif', 'image/webp'],
+    // A resized picture is slow for whoever asks first, so keep it for a month.
+    minimumCacheTTL: 2678400,
   },
   async headers() {
     return [

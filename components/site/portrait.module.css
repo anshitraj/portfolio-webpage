@@ -7,3 +7,7 @@
 .head svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .near { transform: translate(calc(var(--x) * 14px), calc(var(--y) * 10px)); }
 .shine { transform: translateX(calc(var(--x) * -110px)); }
+.portrait { pointer-events: none; }
+.face, .shirt { position: absolute; pointer-events: auto; cursor: default; }
+.face { inset: 4% 21% 20% 20%; border-radius: 48%; }
+.shirt { inset: 74% 0 0; border-radius: 30% 30% 0 0; }

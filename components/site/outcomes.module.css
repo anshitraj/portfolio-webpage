@@ -1,16 +1,35 @@
 .outcomes { padding-block: clamp(64px, 7.4vw, 112px); color: var(--sheet-ink); background: var(--sheet); }
-/* The amounts are ten characters together, so both fit one row at any width. */
+/* The amounts are nine characters together, so both fit one row at any width. */
 .big { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 32px clamp(24px, 5vw, 80px); margin-top: clamp(36px, 5vw, 72px); }
 .big > div, .more > div { display: flex; flex-direction: column; }
-.big dd { margin-left: -0.05em; font: 500 clamp(5rem, 13.8vw, 12.75rem) / 0.8 var(--pixel); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.big dd:first-child { margin-left: -0.05em; font: 500 clamp(5rem, 13.8vw, 12.75rem) / 0.8 var(--pixel); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .big dt { display: flex; align-items: center; gap: 12px; margin-top: clamp(20px, 2.6vw, 36px); font-size: 1.125rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
-.more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(20px, 2.6vw, 40px); margin-top: clamp(40px, 5vw, 72px); padding-top: 20px; border-top: 2px solid var(--sheet-ink); }
+.rupees { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 14px; }
+.rupees b { font: 500 1.75rem/1.2 var(--mono); letter-spacing: -0.05em; }
+.rupees a { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; color: var(--sheet-dim); font-size: 0.9375rem; }
+.rupees a:hover { color: var(--sheet-ink); }
+.apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(40px, 5vw, 72px); border-block: 2px solid var(--sheet-ink); }
+.apps li { padding: 20px clamp(16px, 2.2vw, 32px) 22px; }
+.apps li:first-child { padding-left: 0; }
+.apps li + li { border-left: 2px dashed var(--sheet-line); }
+.apps h3 { display: flex; align-items: center; gap: 10px; font: 600 1.125rem/1.3 var(--sans); letter-spacing: -0.015em; }
+.apps h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.apps dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.apps dl div { display: flex; flex-direction: column; }
+.apps dd { font: 500 clamp(1.5rem, 2.5vw, 2.25rem)/1.1 var(--mono); letter-spacing: -0.06em; }
+.apps dt { margin-top: 6px; }
+.more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(20px, 2.6vw, 40px); margin-top: 28px; }
 .more dd { display: flex; align-items: center; gap: 10px; font: 500 1.75rem/1.2 var(--mono); letter-spacing: -0.05em; }
 .more dt { margin-top: 8px; line-height: 1.4; text-wrap: pretty; }
 @media (max-width: 900px) { .more { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   .big { grid-template-columns: minmax(0, 1fr); }
-  .big dd { font-size: 24vw; }
+  .big dd:first-child { font-size: 24vw; }
+  .apps { grid-template-columns: minmax(0, 1fr); }
+  .apps li, .apps li:first-child { padding: 16px 0 18px; }
+  .apps li + li { border-left: 0; border-top: 2px dashed var(--sheet-line); }
+  .apps dl { margin-top: 12px; }
+  .apps dd { font-size: 1.75rem; }
   .big dt { font-size: 1rem; }
 }
 

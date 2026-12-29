@@ -109,6 +109,8 @@ export function Portrait({ className }: { className?: string }) {
           </g>
         </svg>
       </div>
+      {/* The shape of me, for clicks. The pictures are square, so most of them is empty. */}
+      <i className={s.face} data-face /><i className={s.shirt} data-face />
     </div>
   );
 }

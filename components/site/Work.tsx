@@ -9,10 +9,9 @@ import { PolicyGate } from './PolicyGate';
 import { Lines, Receipt, StatusTag } from './Receipt';
 import { useSite } from './SiteShell';
 
-const FILM_SIZES = '(max-width: 900px) 100vw, 780px';
 
 function Exhibit({ project }: { project: ReceiptProject }) {
-  const film = project.film ? <Film film={project.film} sizes={FILM_SIZES} /> : null;
+  const film = project.film ? <Film film={project.film} name={project.name} /> : null;
   // OmniClaw comes with a limit to play with.
   return project.slug === 'omniclaw' ? <>{film}<PolicyGate /></> : film;
 }
@@ -61,7 +60,7 @@ function FlipCard({ project, lens, order }: { project: ReceiptProject; lens: Len
   const shown = face.project;
   return (
     <article ref={card} className={s.card}>
-      {shown.film ? <Film key={shown.slug} film={shown.film} sizes="(max-width: 760px) 100vw, 620px" /> : null}
+      {shown.film ? <Film key={shown.slug} film={shown.film} name={shown.name} /> : null}
       <div className={s.cardHead}>
         <h3><Link href={`/projects/${shown.slug}`}>{shown.name}</Link></h3>
         <StatusTag status={shown.status} />

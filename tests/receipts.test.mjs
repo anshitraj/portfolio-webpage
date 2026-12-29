@@ -50,7 +50,7 @@ test('every number on a receipt has proof, and no receipt has more than three', 
       for (const item of project.items[lens]) assertProof(item.proof, `${project.name} ${item.label}`);
       assert.ok(slugs.has(project.slug), `${project.slug} has no case study`);
       assert.equal(getReceipt(project.slug), project);
-      if (project.film) [project.film.loop, project.film.poster, project.film.full?.src].filter(Boolean).forEach(asset);
+      if (project.film) [project.film.loop, project.film.poster, project.film.full?.src, project.film.sound].filter(Boolean).forEach(asset);
     }
   }
   for (const fact of VIRAL.facts) assertProof(fact.proof, fact.label);
@@ -220,10 +220,16 @@ test('every cube in the foam pit is used by the projects it names', () => {
 test('outcomes and crowds link to a page, or have a matching self-reported line in the ledger', () => {
   const claims = LEDGER.filter((e) => !e.proof).map((e) => `${e.title} ${e.amount}`.toLowerCase());
   const claimed = (name, amount) => claims.some((c) => c.includes(name.toLowerCase()) && c.includes(amount.toLowerCase()));
-  for (const { value, label, proof } of [...OUTCOMES.headline, ...OUTCOMES.more]) {
-    if (proof) assertProof(proof, label);
-    else assert.ok(claimed('Mini Cast Store', value), label);
+  for (const { label, proof } of OUTCOMES.more) assertProof(proof, label);
+  for (const { value, label } of [OUTCOMES.revenue, OUTCOMES.visitors]) assert.ok(claimed('Apps I built', value), label);
+  for (const { name, href, counts: [[visitors], [people, what]] } of OUTCOMES.apps) {
+    assertProof(href, name);
+    assert.ok(claimed(name, `${people} ${what}`), name);
+    assert.ok(LEDGER.some((e) => e.title === name && e.detail.startsWith(`${visitors} visitors`)), name);
   }
+  // The rupee line is the headline at the printed rate, in Indian digit groups.
+  const rate = Number(OUTCOMES.revenue.rate.match(/₹([\d.]+)/)[1]);
+  assert.equal(OUTCOMES.revenue.rupees, `₹${Math.round(10_000 * rate).toLocaleString('en-IN')}`);
   for (const { name, value, from, to, proof } of CROWDS) {
     assert.ok(from >= 0 && to > from, name);
     if (proof) assertProof(proof, name);

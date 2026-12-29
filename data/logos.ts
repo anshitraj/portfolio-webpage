@@ -45,8 +45,8 @@ export const LOGOS = {
   algebra: { name: 'Algebra', src: '/brands/algebra.svg', fill: true },
   tallythis: { name: 'TallyThis', src: '/brands/tallythis.svg', fill: true },
   webcoin: { name: 'Webcoin Labs', src: '/logos/webcoinlabs.jpg', fill: true },
-  arcpass: { name: 'Arc Pass', src: '/logos/ArcPass.png', fill: true },
-  artyug: { name: 'Artyug', src: '/logos/Artyug.png', fill: true },
+  arcpass: { name: 'Arc Pass', src: '/brands/arcpass.webp', fill: true },
+  artyug: { name: 'Artyug', src: '/brands/artyug.webp', fill: true },
   minicast: { name: 'Mini Cast Store', src: '/logos/minicast.jpg', fill: true },
 
   ledger: { name: 'Ledger', src: '/logos/ledger.jpg', fill: true },

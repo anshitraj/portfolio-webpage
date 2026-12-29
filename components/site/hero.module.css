@@ -53,23 +53,17 @@
 .intro { margin-top: clamp(24px, 3.2vw, 40px); max-width: 44ch; font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3125rem); line-height: 1.45; color: #c9c8bf; text-wrap: pretty; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 
-.socials { display: flex; flex-wrap: wrap; gap: 0 22px; width: 100%; margin-top: 10px; }
+.socials { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 20px; }
 .socials a, .domains { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--dim); font-size: 1rem; transition: color 0.3s var(--house); }
-.reach { display: none; }
-.socials b, .reach b { font: 500 1rem var(--mono); letter-spacing: -0.03em; color: var(--fg); }
+.socials b { font: 500 1rem var(--mono); letter-spacing: -0.03em; color: var(--fg); }
 .socials a:hover { color: var(--fg); }
 .socials svg { font-size: 18px; }
-.reach svg { display: inline-block; margin-right: 5px; font-size: 14px; vertical-align: -2px; }
-@media (min-width: 768px) and (max-width: 1199px) {
-  .socials { gap: 0 14px; }
-  .socials a, .domains { gap: 7px; font-size: 0.9375rem; }
-  .socials b { font-size: 0.9375rem; }
-}
 
 /* ── Phone: a Google Pixel ─────────────────────────────────────────── */
 .phone { position: relative; height: min(100%, 780px); aspect-ratio: 9 / 19; perspective: 1500px; }
 .device { position: absolute; inset: 0; transform-style: preserve-3d; animation: arrive 1.5s 0.15s var(--house) backwards; transition: transform 0.9s var(--house); }
 .device[data-turned] { transform: rotateY(-180deg); }
+@media (min-width: 768px) { .screen, .back { cursor: pointer; } }
 @keyframes arrive { from { transform: translateY(24px) rotateY(-196deg); } }
 .screen, .back, .edge { position: absolute; inset: 0; border-radius: 46px; }
 .screen {
@@ -100,7 +94,8 @@
 .lenses { display: flex; align-items: center; justify-content: space-around; width: 45%; height: 62%; border-radius: 99px; background: #0b0c0b; }
 .lenses i { width: 26%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #5a7084 0 9%, #16212b 24% 52%, #050606 56%); box-shadow: 0 0 0 2px #2a2d2a; }
 .flash { width: 7%; aspect-ratio: 1; border-radius: 50%; background: #f4efdc; }
-.g { position: absolute; top: 45%; left: 50%; width: 15%; margin-left: -7.5%; color: #7f8881; }
+.g { position: absolute; top: 31%; left: 50%; width: 15%; margin-left: -7.5%; color: #7f8881; }
+.sticker { position: absolute; top: 46%; left: 11%; width: 78%; height: auto; transform: rotate(-5deg); }
 
 .notices { position: absolute; z-index: 2; inset: auto 8px 26px; height: var(--stack); overflow: hidden; }
 @container (max-height: 720px) {
@@ -163,13 +158,14 @@
   .copy { position: relative; z-index: 1; grid-row: 2; max-width: none; margin-inline: -16px; padding: 4px 16px 0; background: var(--bg); }
   .board { gap: 4px 2px; --cell: calc((100cqw - 13 * 2px) / 14); }
   .intro { margin-top: 14px; font-size: 1rem; }
-  .actions { flex-wrap: nowrap; gap: 6px; margin: 14px 0; }
-  .actions > a { flex: 1; min-height: 46px; padding-inline: 10px; }
-  .jump, .count, .domains { display: none; }
-  .socials { flex-wrap: nowrap; gap: 6px; width: auto; margin: 0; }
-  .socials a { justify-content: center; width: 46px; height: 46px; color: var(--fg); background: var(--bg); border: 1px solid var(--line-2); }
-  .reach { display: flex; flex-wrap: wrap; gap: 0 9px; margin-bottom: 12px; color: var(--dim); font-size: 0.8125rem; }
-  .reach b { font-size: 0.8125rem; }
+  .actions { flex-wrap: nowrap; gap: 6px; margin: 14px 0 0; }
+  .actions > a { flex: 1 1 auto; min-height: 46px; padding-inline: 8px; white-space: nowrap; }
+  /* The icon says who counts what, except for commits and domains. */
+  .socials { flex-wrap: nowrap; justify-content: space-between; gap: 0; margin: 2px 0; }
+  .socials a, .domains { gap: 6px; font-size: 0.875rem; white-space: nowrap; }
+  .socials b { font-size: 0.875rem; }
+  .socials svg { font-size: 16px; }
+  .socials [data-what='followers'], .domains svg { display: none; }
 
   .phone, .device, .screen { display: contents; }
   .screen { --stack: inherit; }
@@ -184,8 +180,14 @@
   .stage { --stack: 160px; }
 }
 
+@media (max-width: 379px) {
+  .socials a, .domains, .socials b { font-size: 0.8125rem; }
+  .socials a { gap: 5px; }
+  .socials svg { font-size: 14px; }
+}
 @media (max-width: 359px) {
-  .actions > a { padding-inline: 4px; }
-  .socials a { width: 42px; }
+  .actions > a { padding-inline: 4px; font-size: 0.8125rem; }
+  .socials a, .domains, .socials b { font-size: 0.75rem; }
+  .socials a { gap: 4px; }
   .intro { font-size: 0.9375rem; }
 }

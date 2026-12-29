@@ -1,11 +1,14 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { OUTCOMES } from '@/data/receipts';
 import { CountUp } from './CountUp';
 import { Logos } from './Logos';
 import s from './outcomes.module.css';
 import { Proof } from './Receipt';
+
+const { revenue, visitors, apps, more } = OUTCOMES;
 
 /** For builders: who paid, who came, and what held up. */
 export function Outcomes() {
@@ -29,15 +32,29 @@ export function Outcomes() {
       <div className="site-wrap">
         <h2 id="outcomes-title" className="site-h2">People paid. People showed up.</h2>
         <dl className={s.big}>
-          {OUTCOMES.headline.map(({ value, label, proof, logos }) => (
-            <div key={label}>
-              <dd><Proof href={proof} label={label}><CountUp value={value} run={seen} /></Proof></dd>
-              <dt><Logos ids={logos} /><span>{label}</span></dt>
-            </div>
-          ))}
+          <div>
+            <dd><CountUp value={revenue.value} run={seen} /></dd>
+            <dt>{revenue.label}</dt>
+            <dd className={s.rupees}>
+              <b>{revenue.rupees}</b>
+              <a href="https://railor.xyz" target="_blank" rel="noreferrer" title={revenue.rate}>Conversion powered by <Logos ids={['railor']} /> Railor</a>
+            </dd>
+          </div>
+          <div>
+            <dd><CountUp value={visitors.value} run={seen} /></dd>
+            <dt>{visitors.label}</dt>
+          </div>
         </dl>
+        <ul className={s.apps} aria-label="Three of the apps">
+          {apps.map(({ name, href, logo, counts }) => (
+            <li key={name}>
+              <h3><Logos ids={[logo]} /><Link href={href}>{name}</Link></h3>
+              <dl>{counts.map(([value, what]) => <div key={what}><dd>{value}</dd><dt>{what}</dt></div>)}</dl>
+            </li>
+          ))}
+        </ul>
         <dl className={s.more}>
-          {OUTCOMES.more.map(({ value, label, proof, logos }) => (
+          {more.map(({ value, label, proof, logos }) => (
             <div key={label}>
               <dd><Logos ids={logos} /><Proof href={proof} label={label}>{value}</Proof></dd>
               <dt>{label}</dt>
