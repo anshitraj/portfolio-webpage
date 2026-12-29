@@ -5,6 +5,7 @@ import { LOGOS, type LogoId } from '@/data/logos';
 import type { Lens } from '@/data/receipts';
 import s from './hero.module.css';
 import { useReducedMotion } from './hooks';
+import { currentTheme, PAPER } from './theme';
 
 /** What travels on the rails: money for the builder, reach for the operator. */
 const CARGO: Record<Lens, LogoId[]> = {
@@ -14,8 +15,10 @@ const CARGO: Record<Lens, LogoId[]> = {
 
 const GAP = 34;
 const TILE = 28;
-const DOT = '#33362f';
-const LIT = '134, 189, 159';
+const INK = {
+  dark: { dot: '#33362f', lit: '134, 189, 159' },
+  light: { dot: '#cfcec5', lit: '42, 103, 71' },
+};
 const NEAR = 160;
 /** Seconds it takes to lay the track when the page opens. */
 const LAY = 1.6;
@@ -88,6 +91,8 @@ export function Rails({ lens }: { lens: Lens }) {
     let wait = 0;
     let frame = 0;
     let before = 0;
+    let ink = INK[currentTheme()];
+    let paper = PAPER[currentTheme()];
     let seen = false;
     const pointer = { x: -1e4, y: -1e4, heat: 0 };
 
@@ -124,15 +129,19 @@ export function Rails({ lens }: { lens: Lens }) {
       const goal = phone ?? (head && { l: width * 0.36, r: width * 0.64, t: 84, b: board?.t ?? head.b });
       rails = goal ? lay(goal, phone ? 4 : 3) : [];
 
+      speckle();
+      trips = [];
+      if (reduced) still();
+    };
+
+    const speckle = () => {
       dots = document.createElement('canvas');
       dots.width = el.width;
       dots.height = el.height;
-      const ink = dots.getContext('2d')!;
-      ink.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ink.fillStyle = DOT;
-      for (let i = 0; i < cols * rows; i++) if (!closed[i]) ink.fillRect(x(i % cols) - 1, y(Math.floor(i / cols)) - 1, 2, 2);
-      trips = [];
-      if (reduced) still();
+      const to = dots.getContext('2d')!;
+      to.scale(el.width / width, el.height / height);
+      to.fillStyle = ink.dot;
+      for (let i = 0; i < cols * rows; i++) if (!closed[i]) to.fillRect(x(i % cols) - 1, y(Math.floor(i / cols)) - 1, 2, 2);
     };
 
     /** Rails from both edges of the window into the goal, in order, so they run side by side instead of crossing. */
@@ -181,14 +190,14 @@ export function Rails({ lens }: { lens: Lens }) {
       pen.lineWidth = 1;
       for (const { path, length } of rails) {
         const to = length * share;
-        pen.strokeStyle = `rgba(${LIT}, 0.3)`;
+        pen.strokeStyle = `rgba(${ink.lit}, 0.3)`;
         if (to > 0) line(path, 0, to);
         // A station wherever the track turns.
         for (let i = 1; i < path.length - 1 && i <= to; i++) {
           const [a, b, c] = [path[i - 1], path[i], path[i + 1]];
           if ((a[0] === b[0]) === (b[0] === c[0])) continue;
-          pen.fillStyle = '#0c0d0c';
-          pen.strokeStyle = `rgba(${LIT}, 0.6)`;
+          pen.fillStyle = paper;
+          pen.strokeStyle = `rgba(${ink.lit}, 0.6)`;
           pen.fillRect(b[0] - 3, b[1] - 3, 6, 6);
           pen.strokeRect(b[0] - 3, b[1] - 3, 6, 6);
         }
@@ -199,7 +208,7 @@ export function Rails({ lens }: { lens: Lens }) {
       const logo: { src: string; tile?: string; fill?: true } = LOGOS[id];
       const img = picture(id);
       const l = Math.round(cx - TILE / 2), t = Math.round(cy - TILE / 2);
-      pen.fillStyle = '#0c0d0c';
+      pen.fillStyle = paper;
       pen.fillRect(l - 3, t - 3, TILE + 6, TILE + 6);
       pen.fillStyle = logo.tile ?? '#fff';
       pen.fillRect(l, t, TILE, TILE);
@@ -216,7 +225,7 @@ export function Rails({ lens }: { lens: Lens }) {
       pen.lineWidth = 2;
       for (let k = 0; k < 7; k++) {
         const a = tail + ((trip.at - tail) * k) / 7;
-        pen.strokeStyle = `rgba(${LIT}, ${0.16 * (k + 1) * fade})`;
+        pen.strokeStyle = `rgba(${ink.lit}, ${0.16 * (k + 1) * fade})`;
         if (trip.at > a) line(trip.path, a, Math.min(trip.at, a + (trip.at - tail) / 7 + 0.02));
       }
       if (!trip.done) tile(trip.logo, spot(trip.path, trip.at));
@@ -261,7 +270,7 @@ export function Rails({ lens }: { lens: Lens }) {
           const share = 1 - Math.hypot(x(c) - pointer.x, y(r) - pointer.y) / NEAR;
           if (share <= 0 || closed[r * cols + c]) continue;
           const side = 2 + share * 9;
-          pen.fillStyle = `rgba(${LIT}, ${share * pointer.heat})`;
+          pen.fillStyle = `rgba(${ink.lit}, ${share * pointer.heat})`;
           pen.fillRect(x(c) - side / 2, y(r) - side / 2, side, side);
         }
       }
@@ -288,6 +297,16 @@ export function Rails({ lens }: { lens: Lens }) {
     const watch = new IntersectionObserver((entries) => { seen = entries.at(-1)!.isIntersecting; run(); });
     const size = new ResizeObserver(() => { measure(); run(); });
 
+    // Day and night each have their own ink.
+    const theme = new MutationObserver(() => {
+      ink = INK[currentTheme()];
+      paper = PAPER[currentTheme()];
+      if (!dots) return;
+      speckle();
+      if (reduced) still();
+    });
+    theme.observe(document.documentElement, { attributeFilter: ['data-theme'] });
+
     // The headline and the face paint first.
     const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 300));
     const cancel = window.cancelIdleCallback ?? window.clearTimeout;
@@ -304,6 +323,7 @@ export function Rails({ lens }: { lens: Lens }) {
       cancelAnimationFrame(frame);
       watch.disconnect();
       size.disconnect();
+      theme.disconnect();
       window.removeEventListener('pointermove', onMove);
       document.removeEventListener('visibilitychange', run);
     };

@@ -11,3 +11,10 @@
 .face, .shirt { position: absolute; pointer-events: auto; cursor: default; }
 .face { inset: 4% 21% 20% 20%; border-radius: 48%; }
 .shirt { inset: 74% 0 0; border-radius: 30% 30% 0 0; }
+/* Ivory specs with brown glass at night, so they stand out from the dark. Black ones by day. */
+.portrait { --frame: #efe5d3; --gleam: #ffffff; --lens-top: #2b170c; --lens-foot: #7d4b27; }
+:global(html[data-theme='light']) .portrait { --frame: #0b0a0c; --gleam: #d2d6db; --lens-top: #040405; --lens-foot: #17171c; }
+.frame { fill: var(--frame); }
+.gleam { stroke: var(--gleam); }
+.lensTop { stop-color: var(--lens-top); }
+.lensFoot { stop-color: var(--lens-foot); }

@@ -123,7 +123,7 @@ export function FoamPit() {
       const line = (points: (readonly [number, number])[], alpha: number, width = 1) => {
         to.beginPath();
         points.forEach(([x, y], i) => (i ? to.lineTo(x, y) : to.moveTo(x, y)));
-        to.strokeStyle = `rgb(226 238 230 / ${alpha})`;
+        to.strokeStyle = `rgb(38 70 54 / ${alpha})`;
         to.lineWidth = width;
         to.stroke();
       };
@@ -134,10 +134,10 @@ export function FoamPit() {
       };
 
       [room, to] = layer();
-      shape(to, [e, f, g, h], fade(0, e[1], 0, g[1], [0, 'rgb(134 189 159 / 0.05)'], [1, 'rgb(134 189 159 / 0.13)']));
-      shape(to, [a, e, h, d], fade(a[0], 0, e[0], 0, [0, 'rgb(226 238 230 / 0.1)'], [1, 'rgb(226 238 230 / 0.03)']));
-      shape(to, [b, f, g, c], fade(b[0], 0, f[0], 0, [0, 'rgb(226 238 230 / 0.1)'], [1, 'rgb(226 238 230 / 0.03)']));
-      shape(to, [h, g, c, d], fade(0, h[1], 0, d[1], [0, '#14201a'], [1, '#1f3429']));
+      shape(to, [e, f, g, h], fade(0, e[1], 0, g[1], [0, 'rgb(42 103 71 / 0.04)'], [1, 'rgb(42 103 71 / 0.11)']));
+      shape(to, [a, e, h, d], fade(a[0], 0, e[0], 0, [0, 'rgb(38 70 54 / 0.14)'], [1, 'rgb(38 70 54 / 0.05)']));
+      shape(to, [b, f, g, c], fade(b[0], 0, f[0], 0, [0, 'rgb(38 70 54 / 0.14)'], [1, 'rgb(38 70 54 / 0.05)']));
+      shape(to, [h, g, c, d], fade(0, h[1], 0, d[1], [0, '#d3ddd4'], [1, '#bfcfc3']));
       line([e, f, g, h, e], 0.2);
       line([a, e], 0.26); line([b, f], 0.26); line([d, h], 0.2); line([c, g], 0.2);
 
@@ -146,7 +146,7 @@ export function FoamPit() {
       streak(W * 0.05, W * 0.075, 0.1);
       streak(W * 0.145, W * 0.018, 0.08);
       streak(W * 0.74, W * 0.1, 0.055);
-      line([a, d, c, b], 0.55, 2);
+      line([a, d, c, b], 0.6, 2);
       line([[a[0] + 7, a[1]], [d[0] + 7, d[1] - 7], [c[0] - 7, c[1] - 7], [b[0] - 7, b[1]]], 0.13);
       // The open rim is the thickest part of the glass, so it catches most light.
       line([a, b], 0.85, 3);
@@ -156,7 +156,7 @@ export function FoamPit() {
     /* ── Drawing ──────────────────────────────────────────────────── */
 
     const paint = (cubes: Cube[], z: number, dim: number) => {
-      const [ex, ey] = eye();
+      const [ex, ey] = eye(), haze = `rgb(250 250 247 / ${1 - dim})`;
       const list = cubes.filter((c) => faces.has(c)).map((c) => {
         const [mx, my] = middle(c), [ax, ay, bx, by] = sides(c);
         const x = [mx - ax / 2 - bx / 2, mx + ax / 2 - bx / 2, mx + ax / 2 + bx / 2, mx - ax / 2 + bx / 2];
@@ -170,14 +170,16 @@ export function FoamPit() {
           const j = (i + 1) % 4, nx = y[j] - y[i], ny = x[i] - x[j];
           if ((ex - x[i]) * nx + (ey - y[i]) * ny <= 0) continue;
           const up = -ny / (Math.hypot(nx, ny) || 1);
-          shape(pen, [see(x[i], y[i], z), see(x[j], y[j], z), see(x[j], y[j], z + size), see(x[i], y[i], z + size)], shade(tone, (0.56 + (up > 0 ? up * 0.56 : up * 0.16)) * dim));
+          const side = [see(x[i], y[i], z), see(x[j], y[j], z), see(x[j], y[j], z + size), see(x[i], y[i], z + size)];
+          shape(pen, side, shade(tone, 0.56 + (up > 0 ? up * 0.56 : up * 0.16)));
+          if (dim < 1) shape(pen, side, haze);
         }
       }
       for (const { x, y, face: side } of list) {
         const [px, py] = see(x[0], y[0], z), [qx, qy] = see(x[1], y[1], z), [rx, ry] = see(x[3], y[3], z), n = side.width;
         pen.setTransform((dpr * (qx - px)) / n, (dpr * (qy - py)) / n, (dpr * (rx - px)) / n, (dpr * (ry - py)) / n, dpr * px, dpr * py);
         pen.drawImage(side, 0, 0);
-        if (dim < 1) { pen.fillStyle = `rgb(12 13 12 / ${1 - dim})`; pen.fillRect(0, 0, n, n); }
+        if (dim < 1) { pen.fillStyle = haze; pen.fillRect(0, 0, n, n); }
       }
       pen.setTransform(dpr, 0, 0, dpr, 0, 0);
     };

@@ -18,25 +18,27 @@
 .map[data-asleep] .breath { animation: breathe 1.9s var(--house) infinite alternate; }
 @keyframes breathe { to { transform: scale(1.004, 1.035); } }
 
-.surface { fill: #1b1d1a; transition: fill 0.4s var(--house); }
-.surface[data-on] { fill: #24382d; }
-.wall { fill: #1f211e; transition: fill 0.4s var(--house); }
-.surface[data-on] + .treads + .wall { fill: #2f4d3c; }
-.behind .wall { fill: #181a17; }
-.behind .surface[data-on] + .treads + .wall { fill: #203528; }
-.behind .surface { fill: #151715; }
-.behind .surface[data-on] { fill: #1b2a22; }
-.treads { fill: none; stroke: #0c0d0c; stroke-width: 1.5; opacity: 0.7; }
+.map { --step: #1b1d1a; --step-on: #24382d; --wall: #1f211e; --wall-on: #2f4d3c; --far-wall: #181a17; --far-wall-on: #203528; --far-step: #151715; --far-step-on: #1b2a22; --trunk: #41352a; --bark: #2e251d; --soil: #1c2a22; --grass: #2f4a3a; --leaf-1: #29493a; --leaf-2: #4a7a60; }
+:global(html[data-theme='light']) .map { --step: #ecebe4; --step-on: #d3e6da; --wall: #dcdbd2; --wall-on: #9cc4ac; --far-wall: #d2d1c8; --far-wall-on: #84ad95; --far-step: #e2e1d9; --far-step-on: #bcd6c6; --trunk: #8a6f56; --bark: #6b543f; --soil: #b9a88f; --grass: #7fae91; --leaf-1: #3d6f55; --leaf-2: #5b9474; }
+.surface { fill: var(--step); transition: fill 0.4s var(--house); }
+.surface[data-on] { fill: var(--step-on); }
+.wall { fill: var(--wall); transition: fill 0.4s var(--house); }
+.surface[data-on] + .treads + .wall { fill: var(--wall-on); }
+.behind .wall { fill: var(--far-wall); }
+.behind .surface[data-on] + .treads + .wall { fill: var(--far-wall-on); }
+.behind .surface { fill: var(--far-step); }
+.behind .surface[data-on] { fill: var(--far-step-on); }
+.treads { fill: none; stroke: var(--bg); stroke-width: 1.5; opacity: 0.7; }
 .edge { fill: none; stroke: var(--line-2); stroke-width: 1.5; }
 .rim { fill: none; stroke: var(--ok); stroke-width: 3; stroke-dasharray: 1; }
 .behind .rim { opacity: 0.6; }
-.trunk { fill: #41352a; }
-.bark { fill: #2e251d; }
-.soil { fill: #1c2a22; }
-.grass { fill: #2f4a3a; }
-.leaves path { fill: #29493a; }
-.leaves path[data-shade='1'] { fill: #4a7a60; }
-.leaves path[data-shade='2'] { fill: var(--ok); }
+.trunk { fill: var(--trunk); }
+.bark { fill: var(--bark); }
+.soil { fill: var(--soil); }
+.grass { fill: var(--grass); }
+.leaves path { fill: var(--leaf-1); }
+.leaves path[data-shade='1'] { fill: var(--leaf-2); }
+.leaves path[data-shade='2'] { fill: #86bd9f; }
 
 /* ── Landing ───────────────────────────────────────────────────────── */
 .landing { position: absolute; z-index: 6; left: var(--land); top: var(--floor); }

@@ -14,19 +14,24 @@
 .links { grid-column: 3; justify-self: end; display: flex; align-items: center; height: 100%; }
 .wide { display: flex; align-items: center; height: 100%; padding: 0 14px; color: var(--dim); font-size: 0.9375rem; transition: color 0.3s var(--house); }
 .wide:hover { color: var(--fg); }
-.square { display: grid; place-items: center; width: var(--nav); height: 100%; border-left: 1px solid var(--line); font-size: 18px; transition: background-color 0.3s var(--house); }
+.square { display: grid; place-items: center; width: 60px; height: 100%; border-left: 1px solid var(--line); font-size: 18px; transition: background-color 0.3s var(--house); }
 .wide + .square { margin-left: 10px; }
 .square:hover { background: var(--raise); }
 .square[aria-pressed='true'] { color: var(--ok); }
 .square:focus-visible { outline-offset: -3px !important; }
 
 /* The switch is an eclipse. --eclipse is 0 with the sun out and 1 with the moon over it. */
-.lens { --size: 36px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 4px; }
-.lens button { min-height: 44px; padding: 0 10px; font-size: 0.875rem; font-weight: 500; color: var(--dim); transition: color 0.45s var(--house); }
+.lens { --size: 50px; position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; view-transition-name: eclipse-switch; }
+.lens button { min-height: 44px; padding: 0 10px; font-size: 1.0625rem; font-weight: 500; color: var(--dim); transition: color 0.45s var(--house); }
 .lens button:first-child { text-align: right; }
-.lens button:last-child { text-align: left; }
+.lens button:last-of-type { text-align: left; }
 .lens button:hover, .lens button[aria-pressed='true'] { color: var(--fg); }
+.nudge { position: absolute; top: calc(100% + 17px); left: calc(50% + var(--size) * 0.75); display: flex; align-items: flex-end; gap: 6px; white-space: nowrap; color: var(--fg); font: 400 1.125rem/1 'Segoe Print', 'Bradley Hand', 'Marker Felt', var(--font-hand), cursive; transform: rotate(-2deg); transform-origin: 0 0; pointer-events: none; transition: opacity 0.35s var(--house); }
+.nudge[data-away] { opacity: 0; }
+.nudge svg { flex: none; margin-bottom: 4px; }
 .sky {
+  --track: #161816;
+  --well: inset 0 2px 4px rgb(0 0 0 / 0.65), inset 0 -1px 0 rgb(255 255 255 / 0.13);
   --way: calc(var(--size) * 1.18);
   --sunny: calc(1 - var(--eclipse));
   --total: clamp(0, (var(--eclipse) - 0.82) * 5.6, 1);
@@ -34,12 +39,14 @@
   width: calc(var(--size) + var(--way));
   height: var(--size);
   border-radius: var(--size);
-  background: radial-gradient(circle at calc(100% - var(--size) / 2) 50%, rgb(255 226 150 / calc(0.75 * var(--sunny))), rgb(255 206 120 / calc(0.16 * var(--sunny))) 78%), #161816;
-  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.65), inset 0 -1px 0 rgb(255 255 255 / 0.13), 0 0 0 1px var(--line);
+  background: radial-gradient(circle at calc(100% - var(--size) / 2) 50%, rgb(255 226 150 / calc(0.75 * var(--sunny))), rgb(255 206 120 / calc(0.16 * var(--sunny))) 78%), var(--track);
+  box-shadow: var(--well), 0 0 0 1px var(--line);
   cursor: grab;
   touch-action: pan-y;
+  user-select: none;
   transition: --eclipse 0.6s var(--house);
 }
+:global(html[data-theme='light']) .sky { --track: #dddbd2; --well: inset 0 3px 6px rgb(60 50 30 / 0.32), inset 0 -2px 1px rgb(255 255 255 / 0.9); }
 .sky[data-held] { cursor: grabbing; transition: none; }
 .sun, .corona, .moon { position: absolute; top: 2px; width: calc(var(--size) - 4px); height: calc(var(--size) - 4px); border-radius: 50%; }
 .sun, .corona { right: 2px; }
@@ -49,6 +56,8 @@
   box-shadow: 0 0 calc(var(--size) * 0.3) 1px rgb(255 224 140 / calc(0.85 * var(--sunny))), 0 0 calc(var(--size) * 1.3) calc(var(--size) * 0.12) rgb(255 206 110 / calc(0.5 * var(--sunny)));
 }
 .corona { opacity: var(--total); box-shadow: 0 0 1.5px 1.5px #fffaf0, 0 0 7px 2px rgb(255 240 214 / 0.8), 0 0 calc(var(--size) * 0.75) 3px rgb(236 226 255 / 0.42); }
+/* A few stars in the dark half of the track. */
+.sky::before { content: ''; position: absolute; inset: 0; border-radius: inherit; opacity: var(--total); background: radial-gradient(circle at 16% 34%, #dfe4ff 0 0.6px, transparent 1.1px), radial-gradient(circle at 29% 68%, #dfe4ff 0 0.5px, transparent 1px), radial-gradient(circle at 38% 26%, #dfe4ff 0 0.7px, transparent 1.2px), radial-gradient(circle at 11% 62%, #dfe4ff 0 0.4px, transparent 0.9px); }
 /* The surface slides as far as the moon does, so it looks like it rolls. */
 .moon {
   left: 2px;
@@ -79,6 +88,8 @@
     background: var(--bg);
     border-top: 1px solid var(--line);
   }
-  .dock .lens { --size: 44px; }
-  .dock .lens button { font-size: 1rem; }
+  .dock .lens { --size: 52px; }
+  .dock .nudge { top: auto; bottom: calc(100% + 12px); left: calc(50% - var(--size) * 0.8); align-items: center; font-size: 1rem; transform: rotate(-1deg); }
+  .dock .nudge svg { width: 40px; height: 18px; margin: 0; transform: scaleY(-1); }
+  .dock .lens button { font-size: 1.0625rem; }
 }

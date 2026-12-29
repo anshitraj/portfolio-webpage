@@ -54,7 +54,7 @@
   padding-bottom: 8px;
   color: var(--sheet-dim);
   background: var(--sheet-2);
-  border-top: 2px dashed #0c0d0c;
+  border-top: 2px dashed var(--bg);
   font: 500 0.875rem var(--mono);
   cursor: grab;
   -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%;
@@ -88,7 +88,7 @@
   .flat .paper { position: relative; }
   .flat .sheet { padding: 0; color: var(--fg); background: none; }
   .flat .head h3 { font-size: 1.875rem; }
-  .flat .head p { margin-top: 8px; max-width: 52ch; color: #c9c8bf; }
+  .flat .head p { margin-top: 8px; max-width: 52ch; color: var(--soft); }
   .flat .head .aka { margin-top: 2px; color: var(--dim); }
   .flat .facts { margin-top: 4px; padding: 0; border: 0; }
   .flat .facts div { display: block; color: var(--dim); }

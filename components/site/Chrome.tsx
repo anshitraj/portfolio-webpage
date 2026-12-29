@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { LENS_COPY, LENSES } from '@/data/receipts';
 import { SITE } from '@/data/site';
@@ -8,6 +8,24 @@ import { burst } from './burst';
 import s from './chrome.module.css';
 import { Icon } from './Icons';
 import { useSite } from './SiteShell';
+import { applyTheme, THEME, turnTheme } from './theme';
+
+/** A handwritten nudge by the switch, until the visitor scrolls. */
+function Nudge({ night }: { night: boolean }) {
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    const look = () => setAway(window.scrollY > 60);
+    look();
+    window.addEventListener('scroll', look, { passive: true });
+    return () => window.removeEventListener('scroll', look);
+  }, []);
+  return (
+    <p className={s.nudge} data-away={away || undefined} aria-hidden>
+      <svg viewBox="0 0 90 40" width="58" height="26" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M86 28C62 34 34 30 10 12M10 12l12 1M10 12l3 11" /></svg>
+      {night ? 'bring the sun back' : 'go on, block the sun'}
+    </p>
+  );
+}
 
 /**
  * An eclipse for a switch. The moon is the knob: on the left the sun is out,
@@ -26,13 +44,15 @@ export function LensToggle() {
     if (!el || shown.current === at) return;
     shown.current = at;
     // There is one switch in the bar and one in the dock. Only the visible one lights up.
-    if (!el.offsetParent || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    // The sparks leave when the moon is over the sun, or as soon as it lets go of it.
+    if (!el.offsetParent) return;
+    const theme = THEME[LENSES[at]];
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return applyTheme(theme);
+    // The sparks leave when the moon is over the sun, and turn back as soon as it lets go of it.
     const left = Math.abs(at - Number(getComputedStyle(el).getPropertyValue('--eclipse') || at));
     const id = window.setTimeout(() => {
       const box = el.getBoundingClientRect(), r = box.height / 2;
-      burst(box.right - r, box.top + r, r, at ? 'eclipse' : 'sun');
-    }, at ? 430 * left : 160);
+      turnTheme(theme, box.right - r, box.top + r, r, () => burst(box.right - r, box.top + r, r, at ? 'eclipse' : 'sun'));
+    }, at ? 400 * left : 60);
     return () => window.clearTimeout(id);
   }, [at]);
 
@@ -67,6 +87,8 @@ export function LensToggle() {
         ref={track}
         className={s.sky}
         style={{ '--eclipse': at } as React.CSSProperties}
+        // Without this a drag also selects text, and the browser takes over the next one.
+        onMouseDown={(e) => e.preventDefault()}
         onPointerDown={(e) => { if (e.button) return; e.currentTarget.setPointerCapture(e.pointerId); drag.current = { from: e.clientX, start: at, at, moved: false }; }}
         onPointerMove={move}
         onPointerUp={drop}
@@ -76,6 +98,7 @@ export function LensToggle() {
         <i className={s.sun} /><i className={s.corona} /><i className={s.moon} />
       </div>
       {label(LENSES[1])}
+      <Nudge night={at === 1} />
     </div>
   );
 }

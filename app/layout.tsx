@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { GeistPixelSquare } from 'geist/font/pixel/square';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Geist, Geist_Mono, Kalam } from 'next/font/google';
+import { PAPER, THEME_SCRIPT } from '@/components/site/theme';
 import { SITE, SEO } from '@/data/site';
 import './globals.css';
 import './site.css';
@@ -21,6 +22,9 @@ const geistMono = Geist_Mono({
   display: 'swap',
   variable: '--font-geist-mono',
 });
+
+/** The handwritten note. Only for devices with no handwriting font of their own, so it is never preloaded. */
+const hand = Kalam({ subsets: ['latin'], weight: '400', display: 'swap', preload: false, variable: '--font-hand' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -56,7 +60,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0c0d0c',
+  themeColor: PAPER.light,
   width: 'device-width',
   initialScale: 1,
   // No maximum-scale — pinch-zoom must stay available.
@@ -88,11 +92,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      // Home marks the page as warm before React starts.
+      // Home marks the page as warm, and the script below sets the theme, before React starts.
       suppressHydrationWarning
-      className={`dark ${geistSans.variable} ${geistMono.variable} ${GeistPixelSquare.variable}`}
+      className={`dark ${geistSans.variable} ${geistMono.variable} ${GeistPixelSquare.variable} ${hand.variable}`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

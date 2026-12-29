@@ -3,6 +3,8 @@
 /* One pixel over, or rounding lets a line of the poster show. */
 .film > video { height: calc(100% + 1px); opacity: 0; transition: opacity 0.4s var(--house); }
 .film > video[data-on] { opacity: 1; }
+/* A white film on the white page still needs an edge. */
+:global(html[data-theme='light']) .film::after { content: ''; position: absolute; inset: 0; border: 1px solid rgb(18 19 18 / 0.13); pointer-events: none; }
 .sound { position: absolute; right: 0; bottom: 0; display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 14px; color: var(--fg); background: var(--bg); font: 500 0.875rem var(--sans); cursor: pointer; transition: color 0.3s var(--house), background 0.3s var(--house); }
 .sound svg { font-size: 16px; }
 .sound:hover, .sound[data-state='on'] { color: var(--bg); background: var(--fg); }

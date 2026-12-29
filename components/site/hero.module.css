@@ -11,13 +11,13 @@
   gap: clamp(32px, 6vw, 112px);
   max-width: var(--wrap);
   margin-inline: auto;
-  padding: calc(var(--nav) + 24px) var(--gut) 24px;
+  padding: calc(var(--nav) + 44px) var(--gut) 24px;
 }
 .hero[data-still] .stage { position: relative; }
 
 /* Full width behind everything, and faded where the next section starts. */
 .stage { isolation: isolate; }
-.rails { position: absolute; z-index: -1; top: 0; left: 50%; width: 100vw; height: 100%; transform: translateX(-50%); opacity: 0; transition: opacity 1.2s var(--house); -webkit-mask-image: linear-gradient(transparent 56px, #000 110px 86%, transparent); mask-image: linear-gradient(transparent 56px, #000 110px 86%, transparent); }
+.rails { position: absolute; z-index: -1; top: 0; left: 50%; width: 100vw; height: 100%; transform: translateX(-50%); opacity: 0; transition: opacity 1.2s var(--house); -webkit-mask-image: linear-gradient(transparent var(--nav), #000 126px 86%, transparent); mask-image: linear-gradient(transparent var(--nav), #000 126px 86%, transparent); }
 .rails[data-on] { opacity: 1; }
 
 .copy { container-type: inline-size; max-width: 840px; }
@@ -45,12 +45,12 @@
   position: absolute;
   inset: 0;
   clip-path: inset(0 0 50% 0);
-  background: #1e201d;
+  background: var(--flap);
   opacity: 0;
   transform-origin: 50% 50%;
 }
 
-.intro { margin-top: clamp(24px, 3.2vw, 40px); max-width: 44ch; font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3125rem); line-height: 1.45; color: #c9c8bf; text-wrap: pretty; }
+.intro { margin-top: clamp(24px, 3.2vw, 40px); max-width: 44ch; font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3125rem); line-height: 1.45; color: var(--soft); text-wrap: pretty; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 
 .socials { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 20px; }
@@ -61,6 +61,8 @@
 
 /* ── Phone: a Google Pixel ─────────────────────────────────────────── */
 .phone { position: relative; height: min(100%, 780px); aspect-ratio: 9 / 19; perspective: 1500px; }
+.phone { --screen: #101210; --clock: #b9dcc8; }
+:global(html[data-theme='light']) .phone { --screen: linear-gradient(#e2ebe4, #f3f2ec 70%); --clock: #2a6747; }
 .device { position: absolute; inset: 0; transform-style: preserve-3d; animation: arrive 1.5s 0.15s var(--house) backwards; transition: transform 0.9s var(--house); }
 .device[data-turned] { transform: rotateY(-180deg); }
 @media (min-width: 768px) { .screen, .back { cursor: pointer; } }
@@ -70,17 +72,17 @@
   container-type: size;
   --stack: 244px;
   overflow: hidden;
-  background: #101210;
+  background: var(--screen);
   border: 8px solid #040504;
   outline: 1.5px solid #7d827a;
   backface-visibility: hidden;
 }
 .punch { position: absolute; z-index: 3; top: 13px; left: 50%; width: 15px; height: 15px; margin-left: -7.5px; border-radius: 50%; background: #000; box-shadow: inset 0 0 0 4px #000, inset 0 0 0 7px #1c2a35; }
-.date { position: absolute; top: 44px; left: 24px; font-size: 0.9375rem; font-weight: 500; color: #d6d5cc; }
+.date { position: absolute; top: 44px; left: 24px; font-size: 0.9375rem; font-weight: 500; color: var(--fg); }
 /* One row, and it ends above the hair at every phone size. */
-.clock { position: absolute; inset: 70px 0 auto; text-align: center; font: 500 29cqw / 0.76 var(--pixel); letter-spacing: -0.075em; color: #b9dcc8; }
+.clock { position: absolute; inset: 70px 0 auto; text-align: center; font: 500 29cqw / 0.76 var(--pixel); letter-spacing: -0.075em; color: var(--clock); }
 .me { position: absolute !important; left: 50%; bottom: calc(var(--stack) + 26px - 21cqw); width: 112cqw; transform: translateX(-50%); -webkit-mask-image: linear-gradient(#000 86%, transparent 99%); mask-image: linear-gradient(#000 86%, transparent 99%); }
-.pill { position: absolute; z-index: 3; left: 50%; bottom: 8px; width: 34%; height: 4px; margin-left: -17%; border-radius: 4px; background: #d6d5cc; }
+.pill { position: absolute; z-index: 3; left: 50%; bottom: 8px; width: 34%; height: 4px; margin-left: -17%; border-radius: 4px; background: var(--fg); }
 
 .edge { background: #6d726a; transform: translateZ(calc(var(--z) * -2.4px)); }
 .power, .volume { position: absolute; left: calc(100% - 1px); width: 4px; background: #7d827a; border-radius: 0 2px 2px 0; transform: translateZ(-7px); }
@@ -102,6 +104,15 @@
   .notices { height: 160px; }
   .me { bottom: calc(160px + 26px - 21cqw); }
 }
+/* A short window. The hair stays clear of the clock. */
+@container (max-height: 610px) {
+  .date { top: 34px; }
+  .clock { inset: 56px 0 auto; font-size: 27cqw; }
+  .me { width: 104cqw; bottom: calc(160px + 26px - 19.5cqw); }
+}
+@container (max-height: 535px) {
+  .me { width: 92cqw; bottom: calc(160px + 26px - 17.3cqw); }
+}
 .notice {
   position: absolute;
   inset: auto 0 0;
@@ -122,6 +133,7 @@
   transition: background-color 0.3s var(--house);
 }
 .notice > a:hover { background: #fff; }
+:global(html[data-theme='light']) .notice > a { box-shadow: inset 0 0 0 1px var(--sheet-line); }
 .notice > a:focus-visible { outline-offset: -4px; outline-color: var(--ok-ink); }
 .icon { display: grid; place-items: center; width: 36px; height: 36px; overflow: hidden; background: #0c0d0c; color: #fff; font-size: 17px; }
 .icon img { width: 100%; height: 100%; object-fit: cover; }
@@ -151,7 +163,7 @@
     grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr);
     align-items: stretch;
     gap: 0;
-    padding: var(--nav) 16px calc(var(--dock) + 10px);
+    padding: var(--nav) 16px calc(var(--dock) + 40px);
     overflow: hidden;
   }
   .hero[data-still] .stage { height: 100svh; }

@@ -91,10 +91,10 @@ export function Portrait({ className }: { className?: string }) {
       <img src="/figure/portrait-body.webp" alt="" width={1000} height={1029} draggable={false} />
       <div className={s.head}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/figure/portrait-head.webp" alt="Cartoon portrait of Anshit Raj, with messy hair, a short beard and black specs" width={1000} height={1029} fetchPriority="high" draggable={false} />
+        <img src="/figure/portrait-head.webp" alt="Cartoon portrait of Anshit Raj, with messy hair, a short beard and dark specs" width={1000} height={1029} fetchPriority="high" draggable={false} />
         <svg viewBox="0 0 1400 1440" aria-hidden>
           <defs>
-            <linearGradient id="me-lens" x2="0" y2="1"><stop offset="0" stopColor="#040405" /><stop offset="1" stopColor="#17171c" /></linearGradient>
+            <linearGradient id="me-lens" x2="0" y2="1"><stop offset="0" className={s.lensTop} /><stop offset="1" className={s.lensFoot} /></linearGradient>
             <clipPath id="me-glass"><path d={LENSES} /></clipPath>
           </defs>
           <g className={s.near}>
@@ -103,9 +103,9 @@ export function Portrait({ className }: { className?: string }) {
             <g clipPath="url(#me-glass)">
               <path className={s.shine} d="M560 560H640L540 780H460ZM664 560H682L582 780H564ZM900 560H980L880 780H800ZM1004 560H1022L922 780H904Z" fill="#c3cfdb" opacity=".15" />
             </g>
-            <path d={FRAME + LENSES} fill="#0b0a0c" fillRule="evenodd" />
-            <path d="M436 598Q486 578 560 576Q620 574 656 592Q672 604 686 628M806 600Q844 590 930 593Q980 594 1000 601L1050 628" fill="none" stroke="#d9dde2" strokeWidth="4" strokeLinecap="round" opacity=".75" />
-            <path d="M500 730L542 746Q580 752 624 746Q650 738 668 716M806 734Q822 750 844 754Q884 760 932 752L984 726" fill="none" stroke="#c8ccd2" strokeWidth="4" strokeLinecap="round" opacity=".6" />
+            <path d={FRAME + LENSES} className={s.frame} fillRule="evenodd" />
+            <path d="M436 598Q486 578 560 576Q620 574 656 592Q672 604 686 628M806 600Q844 590 930 593Q980 594 1000 601L1050 628" fill="none" className={s.gleam} strokeWidth="4" strokeLinecap="round" opacity=".75" />
+            <path d="M500 730L542 746Q580 752 624 746Q650 738 668 716M806 734Q822 750 844 754Q884 760 932 752L984 726" fill="none" className={s.gleam} strokeWidth="4" strokeLinecap="round" opacity=".6" />
           </g>
         </svg>
       </div>

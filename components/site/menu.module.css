@@ -12,7 +12,7 @@
 .row strong { font-weight: 500; }
 .row span, .row em { color: var(--dim); font-size: 0.875rem; font-style: normal; }
 .row[aria-selected='true'] { background: var(--fg); color: var(--bg); }
-.row[aria-selected='true'] span, .row[aria-selected='true'] em { color: #4b4d46; }
+.row[aria-selected='true'] span, .row[aria-selected='true'] em { color: var(--sheet-dim); }
 .none { padding: 28px 18px; color: var(--dim); }
 .paywall { display: grid; gap: 14px; justify-items: start; padding: 28px 24px 24px; font-size: 1.125rem; text-wrap: pretty; }
 .code { font: 500 6rem/0.8 var(--pixel); letter-spacing: -0.06em; color: var(--ok); }

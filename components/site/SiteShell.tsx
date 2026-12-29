@@ -2,7 +2,7 @@
 
 import Lenis from 'lenis';
 import { usePathname } from 'next/navigation';
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 import { LENS_COPY, LENSES, type Lens } from '@/data/receipts';
 import type { SearchItem } from '@/lib/search-index';
 import { CommandMenu } from './CommandMenu';
@@ -10,6 +10,7 @@ import { Dock, SiteNav } from './Chrome';
 import { useReducedMotion } from './hooks';
 import { gsap, ScrollTrigger } from './motion';
 import { enableSound, play } from './sound';
+import { applyTheme, THEME } from './theme';
 
 type Site = {
   lens: Lens;
@@ -33,7 +34,7 @@ export function useSite() {
 function useSmoothScroll(reduced: boolean) {
   useEffect(() => {
     if (reduced) return;
-    const lenis = new Lenis({ anchors: { offset: -72 }, autoRaf: false });
+    const lenis = new Lenis({ anchors: { offset: -88 }, autoRaf: false });
     const tick = (time: number) => lenis.raf(time * 1000);
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(tick);
@@ -88,6 +89,10 @@ export function SiteShell({
   */
   const fromPath = LENSES.find((l) => LENS_COPY[l].path === pathname);
   const lens = picked ?? (home ? fromPath : undefined) ?? initialLens;
+
+  // The switch turns the theme from here on. This is for arriving from another page of the site.
+  const [opened] = useState(lens);
+  useLayoutEffect(() => { if (home) applyTheme(THEME[opened]); }, [home, opened]);
 
   useSmoothScroll(reduced);
 
