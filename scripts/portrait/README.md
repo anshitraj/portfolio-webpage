@@ -11,7 +11,7 @@ node bake.mjs work ../../public/figure
 ```
 
 - `paint.py`: cuts the head and body out of the plain wall, then repaints skin, hair, beard and shirt in flat tones. The outlines in it (`SPECS`, `FACE`, `NECK`) are traced from one 720 x 1280 photo, so a new photo needs new ones.
-- `features.py`: brows and the skin around the eyes. Prints the eye shapes that `components/site/Portrait.tsx` holds.
+- `features.py`: brows and the skin around the eyes. The page covers the eyes with black specs, so it does not use the eye shapes this prints.
 - `shirt.mjs`: keeps the painted neck and draws the shirt over it, with its collar and diamond weave. The shirt in the photo came out as noise.
 - `bake.mjs`: writes `portrait-head.webp` and `portrait-body.webp`.
 

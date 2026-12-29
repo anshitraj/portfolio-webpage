@@ -1,19 +1,9 @@
 .portrait { --x: 0; --y: 0; position: relative; aspect-ratio: 1000 / 1029; user-select: none; }
 .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-/* The head leans on the neck. The eyes and the specs go a little further, so the face has some depth. */
-.head { position: absolute; inset: 0; transform-origin: 52% 84%; transform: translate(calc(var(--x) * 0.7%), calc(var(--y) * 0.5%)) rotate(calc(var(--x) * 1.8deg)); }
+/* Slopes the top of the neck, so it has no corners to show when the head tilts. */
+.portrait > img { clip-path: polygon(0 69.8%, 35.4% 69.8%, 44% 67%, 57% 67%, 65.6% 69.8%, 100% 69.8%, 100% 100%, 0 100%); }
+/* The head tilts on the neck and turns a little. The specs go further, so the face has some depth. */
+.head { position: absolute; inset: 0; transform-origin: 52% 78%; transform: perspective(900px) translate(calc(var(--x) * 1.2%), calc(var(--y) * 1%)) rotate(calc(var(--x) * 9deg)) rotateY(calc(var(--x) * 12deg)) rotateX(calc(var(--y) * -9deg)); }
 .head svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.near { transform: translate(calc(var(--x) * 6px), calc(var(--y) * 5px)); }
-.iris { transform: translate(calc(var(--x) * 25px), calc(var(--y) * 13px)); }
-/* The shine is the light in the room, so it moves less than the eye does. */
-.shine { transform: translate(calc(var(--x) * -9px), calc(var(--y) * -5px)); }
-.eye { transform-box: view-box; transition: transform 0.09s linear; }
-.portrait[data-blink] .eye { transform: scaleY(0.07); }
-
-.specs { transform-origin: 730px 660px; transition: transform 0.55s cubic-bezier(0.3, 1.5, 0.5, 1); }
-.lens { opacity: 0.86; }
-.eyes { opacity: 0.66; transition: opacity 0.4s var(--house); }
-.portrait[data-up] .specs { transform: translate(-6px, -318px) rotate(-3deg) scale(0.97); }
-.portrait[data-up] .eyes { opacity: 1; }
-.lift { position: absolute; top: 38%; left: 28%; width: 48%; height: 17%; cursor: pointer; }
-.portrait[data-up] .lift { top: 12%; height: 43%; }
+.near { transform: translate(calc(var(--x) * 14px), calc(var(--y) * 10px)); }
+.shine { transform: translateX(calc(var(--x) * -110px)); }
