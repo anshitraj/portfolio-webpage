@@ -1,0 +1,28 @@
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 36px 24px; }
+.shelf button { display: block; width: 100%; text-align: left; }
+.poster { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--raise); }
+.poster img { object-fit: cover; transition: transform 0.6s var(--house); }
+.shelf button:hover .poster img { transform: scale(1.03); }
+.play { position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px 0 14px; background: var(--bg); font: 400 0.875rem var(--mono); transition: color 0.3s var(--house); }
+.play svg { width: 12px; height: 12px; }
+.shelf button:hover .play { color: var(--ok); }
+.shelf strong { display: block; margin-top: 12px; font-weight: 500; }
+.caption { display: block; margin-top: 2px; color: var(--dim); font-size: 0.9375rem; text-wrap: pretty; }
+.shelf[data-lead] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.shelf[data-lead] li:first-child { grid-column: 1 / -1; }
+/* On a phone, a row you swipe beats a column you scroll past. */
+@media (max-width: 640px) {
+  .shelf:not([data-lead]) {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: 14px;
+    margin-inline: calc(var(--gut) * -1);
+    padding-inline: var(--gut);
+    scroll-padding-inline: var(--gut);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .shelf:not([data-lead]) li { scroll-snap-align: start; }
+}

@@ -1,0 +1,12 @@
+.film { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--raise); }
+.film > img, .film > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* One pixel over, or rounding lets a line of the poster show. */
+.film > video { height: calc(100% + 1px); opacity: 0; transition: opacity 0.4s var(--house); }
+.film > video[data-on] { opacity: 1; }
+
+.dialog { width: min(1200px, 100vw); max-width: none; max-height: none; margin: auto; padding: 0; color: var(--fg); background: var(--bg); border: 1px solid var(--line-2); }
+.dialog::backdrop { background: rgb(5 6 5 / 0.86); }
+.dialog video { display: block; width: 100%; max-height: calc(100svh - 100px); background: #000; }
+.bar { display: flex; align-items: center; justify-content: space-between; padding-left: 18px; font-weight: 500; }
+.bar button { display: grid; place-items: center; width: 52px; height: 52px; border-left: 1px solid var(--line); }
+.bar button:hover { background: var(--raise); }

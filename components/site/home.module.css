@@ -1,0 +1,22 @@
+.section { padding-block: var(--gap); }
+.intro { display: grid; gap: 14px; }
+.flagships { display: grid; gap: clamp(72px, 9vw, 136px); margin-top: clamp(40px, 5vw, 72px); }
+.flagship { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); align-items: start; gap: clamp(40px, 6vw, 96px); padding-right: 14px; }
+.exhibit { position: sticky; top: calc(var(--nav) + 32px); display: grid; gap: 14px; }
+
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 5vw, 80px) clamp(24px, 3vw, 48px); margin-top: clamp(32px, 4vw, 56px); perspective: 1600px; }
+.card { backface-visibility: hidden; }
+.cardHead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 20px; }
+.cardHead h3 { font: 500 clamp(1.75rem, 1.4rem + 1vw, 2.25rem) / 1.05 var(--pixel); letter-spacing: -0.045em; }
+.cardHead a:hover { color: var(--ok); }
+.cardLine { margin: 10px 0 10px; max-width: 46ch; color: #c9c8bf; text-wrap: pretty; }
+@media (min-width: 901px) { .card dl > div { border-top: 1px solid var(--line); } }
+
+@media (max-width: 900px) {
+  .flagships { gap: 64px; }
+  .flagship { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-right: 0; }
+  /* Film, then what it is, then the second exhibit. */
+  .exhibit { display: contents; }
+  .exhibit > :nth-child(n + 2) { order: 1; }
+}
+@media (max-width: 760px) { .cards { grid-template-columns: minmax(0, 1fr); } }

@@ -10,7 +10,7 @@ import type { Metric } from './types';
 /** Hero proof strip — four numbers, nothing more. */
 export const HERO_METRICS: Metric[] = [
   { label: 'Products shipped', value: '10+' },
-  { label: 'Generated for clients through Webcoin Labs', value: '$100K' },
+  { label: 'Generated for clients through Webcoin Labs', value: '$200K' },
   { label: 'MRR across my products', value: '$1K' },
   { label: 'Startups I’ve connected', value: '275+' },
 ];
@@ -18,7 +18,7 @@ export const HERO_METRICS: Metric[] = [
 /** The full "Numbers are better than adjectives" grid. */
 export const IMPACT_METRICS: Metric[] = [
   { id: 'shipped', group: 'engineering', shortLabel: 'Products shipped', context: 'End to end', label: 'Products shipped end to end', value: '10+' },
-  { id: 'clients', group: 'commercial', shortLabel: 'Generated for clients', context: 'Webcoin Labs', label: 'Generated for clients through Webcoin Labs', value: '$100K' },
+  { id: 'clients', group: 'commercial', shortLabel: 'Generated for clients', context: 'Webcoin Labs', label: 'Generated for clients through Webcoin Labs', value: '$200K' },
   { id: 'mrr', group: 'commercial', shortLabel: 'Monthly recurring revenue', context: 'Across products', label: 'MRR across my products', value: '$1K' },
   { id: 'startups', group: 'growth', shortLabel: 'Startups supported', context: 'Connections & launch', label: 'Startups I’ve connected and supported', value: '275+' },
   { id: 'investors', group: 'growth', shortLabel: 'Investor relationships', context: 'Founder network', label: 'Investors I’ve built relationships with', value: '50+' },

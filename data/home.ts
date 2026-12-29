@@ -103,7 +103,7 @@ export const HOME_PROJECTS: HomeProject[] = [
     },
     tags: ['Founder Tools', 'Network', 'Product', 'GTM'],
     metrics: [
-      { value: '$100K', label: 'generated for clients' },
+      { value: '$200K', label: 'generated for clients' },
       { value: '275+', label: 'startups supported' },
       { value: '50+', label: 'investor relationships' },
     ],

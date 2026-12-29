@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
-import { HomePortfolio } from '@/components/portfolio/HomePortfolio';
+import { Home } from '@/components/site/Home';
+import { SiteShell } from '@/components/site/SiteShell';
+import { searchIndex } from '@/lib/search-index';
 
 export const metadata: Metadata = {
-  title: 'Go-to-market & partnerships',
-  description: 'Anshit Raj’s startup launches, partnerships, community growth and client results at Webcoin Labs.',
+  title: 'Go-to-market',
+  description: 'Launches, audience and partnerships by Anshit Raj.',
   alternates: { canonical: '/gtm' },
 };
 
-export default function GTMPage() {
-  return <HomePortfolio gtm />;
+export default function GtmHome() {
+  return <SiteShell index={searchIndex} initialLens="gtm" home><Home /></SiteShell>;
 }

@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // The dev badge sits on top of the lens switch. Errors still show without it.
+  devIndicators: false,
   images: {
     formats: ['image/avif', 'image/webp'],
   },

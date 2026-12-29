@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { writing, getPost } from '@/data/writing';
 import { formatDate } from '@/lib/utils';
 import { SITE } from '@/data/site';
-import { Nav } from '@/components/shared/Nav';
-import { Footer } from '@/components/shared/Footer';
-import { Reveal } from '@/components/shared/Reveal';
+import { SiteFooter } from '@/components/site/Chrome';
+import s from '@/components/site/page.module.css';
+import { SiteShell } from '@/components/site/SiteShell';
+import { searchIndex } from '@/lib/search-index';
 
 export function generateStaticParams() {
   return writing.filter((p) => !p.externalUrl).map((p) => ({ slug: p.slug }));
@@ -29,7 +29,7 @@ export async function generateMetadata({
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
-      title: `${post.title} — ${SITE.name}`,
+      title: `${post.title} | ${SITE.name}`,
       description: post.excerpt,
       type: 'article',
       publishedTime: post.date,
@@ -44,36 +44,18 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   if (!post) notFound();
 
   return (
-    <>
-      <Nav />
-      <main id="main" className="pt-28 sm:pt-32">
-        <article className="shell pb-20">
-          <Reveal>
-            <Link
-              href="/blog"
-              className="link-underline inline-flex items-center gap-1.5 text-[13px] text-muted hover:text-ink"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
-              All writing
-            </Link>
-          </Reveal>
-
-          <Reveal className="mt-8 max-w-prose">
-            <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-              <time dateTime={post.date}>{formatDate(post.date)}</time>
-              <span className="h-px w-4 bg-rule" aria-hidden />
-              <span>{post.readTime}</span>
-            </p>
-            <h1 className="mt-5 text-title font-semibold text-ink">{post.title}</h1>
-            <p className="mt-4 text-lede text-muted">{post.excerpt}</p>
-          </Reveal>
-
-          <Reveal className="prose-editorial mt-12 max-w-prose border-t border-rule pt-10">
+    <SiteShell index={searchIndex}>
+      <main id="main" className={`site-wrap ${s.page}`}>
+        <article className={s.article}>
+          <Link href="/blog" className={s.back}>All writing</Link>
+          <h1>{post.title}</h1>
+          <p className={s.meta}><time dateTime={post.date}>{formatDate(post.date)}</time><span>{post.readTime}</span></p>
+          <div className={`site-prose ${s.prose}`}>
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
-          </Reveal>
+          </div>
         </article>
       </main>
-      <Footer />
-    </>
+      <SiteFooter />
+    </SiteShell>
   );
 }

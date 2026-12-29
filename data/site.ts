@@ -75,15 +75,17 @@ export const CONTACT = {
 } as const;
 
 export const SEO = {
-  title: 'Anshit Raj — Founding Engineer',
+  title: 'Anshit Raj | Founding engineer',
   description:
-    'Anshit Raj builds payment infrastructure and AI tools. Explore Algebra, Railor and his open source contributions to Zstandard, Ledger and Sentry.',
+    'Anshit Raj builds payment products and launches them. Railor, Railor Pay, OmniClaw and whowillfund.me.',
   keywords: [
     'Anshit Raj',
     'Founding Engineer',
     'AI Payments',
     'Algebra',
     'Railor',
+    'Railor Pay',
+    'whowillfund.me',
     'Stablecoin Infrastructure',
     'Agentic AI',
     'Product Engineer',

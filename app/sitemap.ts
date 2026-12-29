@@ -11,7 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/gtm`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE.url}/gallery`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${SITE.url}/blog`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${SITE.url}/playground`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
     ...projects.map((p) => ({
       url: `${SITE.url}/projects/${p.slug}`,
       lastModified: now,

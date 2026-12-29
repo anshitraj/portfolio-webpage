@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
+import { GeistPixelSquare } from 'geist/font/pixel/square';
+import { Geist, Geist_Mono } from 'next/font/google';
 import { SITE, SEO } from '@/data/site';
 import './globals.css';
+import './site.css';
 
 /*
   Served from next/font/google rather than the `geist` package: the package
@@ -20,19 +22,11 @@ const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
 });
 
-// One pull-quote in About. Upright only — no italic is used anywhere.
-const editorial = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
-  display: 'swap',
-  variable: '--font-editorial',
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
     default: SEO.title,
-    template: `%s — ${SITE.name}`,
+    template: `%s | ${SITE.name}`,
   },
   description: SEO.description,
   keywords: [...SEO.keywords],
@@ -51,7 +45,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: SEO.title,
     description: SEO.description,
-    creator: '@solrishu',
+    creator: '@SolRishu',
   },
   robots: {
     index: true,
@@ -62,26 +56,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#FCFCFD' },
-    { media: '(prefers-color-scheme: dark)', color: '#0A0A0B' },
-  ],
+  themeColor: '#0c0d0c',
   width: 'device-width',
   initialScale: 1,
   // No maximum-scale — pinch-zoom must stay available.
 };
-
-/**
- * Applied before paint so the correct theme is on <html> with no flash.
- *
- * Dark is the portfolio's deliberate default. An explicit light choice always
- * wins and persists on future visits.
- */
-const THEME_BOOTSTRAP = `
-(function(){try{
-  if(localStorage.getItem('ary-theme')!=='light')document.documentElement.classList.add('dark');
-}catch(e){}})();
-`;
 
 const personJsonLd = {
   '@context': 'https://schema.org',
@@ -89,7 +68,7 @@ const personJsonLd = {
   name: SITE.name,
   url: SITE.url,
   email: `mailto:${SITE.email}`,
-  jobTitle: 'Founding Engineer',
+  jobTitle: 'Founder, Railor',
   description: SEO.description,
   sameAs: [SITE.socials.github, SITE.socials.linkedin, SITE.socials.x],
   alumniOf: {
@@ -109,11 +88,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
+      // Home marks the page as warm before React starts.
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${editorial.variable}`}
+      className={`dark ${geistSans.variable} ${geistMono.variable} ${GeistPixelSquare.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

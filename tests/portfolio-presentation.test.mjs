@@ -119,7 +119,7 @@ test('each project player includes its demo and each featured card has local art
     assert.ok(films.every(film => film.src.startsWith('/projects/' + project.slug + '/')));
     assert.equal(new Set(films.map(film => film.src)).size, films.length);
   }
-  assert.equal(projectFilms('railor').length, 4);
+  assert.equal(projectFilms('railor').length, 5);
   assert.equal(projectFilms('arc-pass').length, 2);
 });
 
@@ -144,7 +144,7 @@ test('all 15 original quantified outcomes remain visible and grouped once', () =
     assert.equal(IMPACT_GROUPS.filter((group) => group.id === metric.group).length, 1);
     assert.ok(metric.shortLabel && metric.context && metric.label && metric.value);
   }
-  assert.equal(visible.find((metric) => metric.id === 'clients').value, '$100K');
+  assert.equal(visible.find((metric) => metric.id === 'clients').value, '$200K');
   assert.equal(visible.find((metric) => metric.id === 'artyug').value, '₹80,000');
   assert.equal(visible.find((metric) => metric.id === 'zama').value, '$1,500');
   assert.equal(visible.find((metric) => metric.id === 'cloud').value, '$20,000');
@@ -179,10 +179,10 @@ test('Algebra and Railor lead the grid with linked case studies and local media'
   }
 });
 
-test('Railor has four distinct launch films, playable files and matching posters', () => {
+test('Railor has five distinct launch films, playable files and matching posters', () => {
   const { films } = projects.find((p) => p.slug === 'railor');
   assert.equal(HOME_PROJECTS.find((p) => p.slug === 'railor').filmCount, films.length);
-  assert.equal(new Set(films.map((film) => film.src)).size, 4);
+  assert.equal(new Set(films.map((film) => film.src)).size, 5);
   for (const film of films) {
     assert.match(film.duration, /^\d+:\d{2}$/);
     for (const asset of [film.src, film.poster]) {

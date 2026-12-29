@@ -12,13 +12,15 @@ import { join } from 'node:path';
  */
 export async function geistFonts() {
   const dir = join(process.cwd(), 'assets', 'fonts');
-  const [regular, semibold] = await Promise.all([
+  const [regular, semibold, mono] = await Promise.all([
     readFile(join(dir, 'Geist-400.ttf')),
     readFile(join(dir, 'Geist-600.ttf')),
+    readFile(join(dir, 'GeistMono-500.ttf')),
   ]);
 
   return [
     { name: 'Geist', data: regular, weight: 400 as const, style: 'normal' as const },
     { name: 'Geist', data: semibold, weight: 600 as const, style: 'normal' as const },
+    { name: 'Geist Mono', data: mono, weight: 500 as const, style: 'normal' as const },
   ];
 }

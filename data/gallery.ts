@@ -20,10 +20,10 @@ export const gallery: GalleryItem[] = [
   {
     id: 'ledger-n3xt-build-show',
     images: [
-      { src: '/gallery/ledger-n3xt-acceptance.png', width: 1174, height: 646 },
+      { src: '/gallery/ledger-n3xt-acceptance-redacted.png', width: 1174, height: 424 },
     ],
     caption:
-      'Ledger N3XT Build & Show submission accepted — $100 USDC prize confirmed by the programme team.',
+      'Ledger N3XT Build & Show accepted my submission, with a $100 USDC prize.',
     date: 'Aug 2026',
     category: 'HACKATHONS',
     projectSlug: 'ledger-agent-firewall',
@@ -35,7 +35,7 @@ export const gallery: GalleryItem[] = [
         src: '/gallery/agentic-commerce-sf.jpeg',
         width: 864,
         height: 423,
-        caption: 'Circle × Google DeepMind Agentic Commerce on Arc — San Francisco.',
+        caption: 'Agentic Commerce on Arc, San Francisco.',
       },
       {
         src: '/gallery/agentic-commerce-winners.jpeg',
@@ -57,8 +57,8 @@ export const gallery: GalleryItem[] = [
       },
     ],
     caption:
-      'Won the Gemini track at Circle × Google DeepMind Agentic Commerce on Arc — San Francisco, 1,201 participants across 221 teams.',
-    date: '2025',
+      'Won the Google track at Agentic Commerce on Arc, San Francisco.',
+    date: 'Jan 2026',
     category: 'HACKATHONS',
     projectSlug: 'omniclaw',
   },
@@ -68,7 +68,7 @@ export const gallery: GalleryItem[] = [
       { src: '/gallery/base-trading-ux-research.png', width: 1899, height: 897 },
     ],
     caption:
-      'Paid UX research for a Base App perpetuals trading flow — review session and interface feedback.',
+      'Paid UX research for the Base App perpetuals trading flow.',
     date: 'Apr 2026',
     category: 'BUILDING',
   },
@@ -104,14 +104,14 @@ export const gallery: GalleryItem[] = [
         height: 1080,
       },
     ],
-    caption: 'AI & Weekends Back To School — registered to attend.',
+    caption: 'AI & Weekends Back To School. Registered to attend.',
     date: 'Aug 2026',
     category: 'EVENTS',
   },
   {
     id: 'webcoin-ecosystem',
     images: [{ src: '/projects/webcoin-labs/cover.png', width: 1385, height: 702 }],
-    caption: 'The Webcoin Labs ecosystem map — founders, builders, investors and creators.',
+    caption: 'The Webcoin Labs ecosystem map of founders, builders, investors and creators.',
     date: '2025',
     category: 'COMMUNITY',
     projectSlug: 'webcoin-labs',

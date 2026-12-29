@@ -9,7 +9,7 @@ export const achievements: Achievement[] = [
     category: 'TECH',
     description:
       'Submission accepted to Ledger’s N3XT Build & Show competition; the programme team confirmed a $100 USDC prize.',
-    image: '/gallery/ledger-n3xt-acceptance.png',
+    image: '/gallery/ledger-n3xt-acceptance-redacted.png',
     projectSlug: 'ledger-agent-firewall',
     galleryIds: ['ledger-n3xt-build-show'],
   },
@@ -17,7 +17,7 @@ export const achievements: Achievement[] = [
     id: 'agentic-commerce-hackathon',
     title: 'Agentic AI Commerce Hackathon',
     result: '1st place · $20K GCP credits',
-    year: '2025',
+    year: '2026',
     category: 'TECH',
     description:
       'Won the Gemini track and $20,000 in Google Cloud credits at Circle × Google DeepMind Agentic Commerce on Arc in San Francisco, against 221 teams and 1,201 participants. Shipped what became OmniClaw and led the frontend architecture.',
@@ -28,11 +28,11 @@ export const achievements: Achievement[] = [
   {
     id: 'webcoin-client-outcomes',
     title: 'Webcoin Labs client outcomes',
-    result: '$100K generated for clients',
+    result: '$200K generated for clients',
     year: '2022 — 2025',
     category: 'STARTUP',
     description:
-      'Supported founder fundraising, partnerships and launch execution that generated $100,000 for Webcoin Labs clients.',
+      'Supported founder fundraising, partnerships and launch execution that generated $200,000 for Webcoin Labs clients.',
     image: '/projects/webcoin-labs/cover.png',
     projectSlug: 'webcoin-labs',
   },

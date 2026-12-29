@@ -1,0 +1,113 @@
+.route { padding-block: 0 var(--gap); }
+/* slide.ts holds every size. This only picks the wide set or the narrow one. */
+.map { --width: var(--wide-width); --row: var(--wide-row); --lead: var(--wide-lead); --land: var(--wide-land); --floor: var(--wide-floor); --k: var(--wide-k); position: relative; height: var(--wide-height); margin-top: 28px; }
+.scene { position: absolute; top: 0; left: 50%; width: var(--width); height: 100%; margin-left: calc(var(--width) / -2); pointer-events: none; }
+.scene > svg { position: absolute; inset: 0; overflow: visible; }
+.scene > svg[data-slide='narrow'] { display: none; }
+
+/* Back of the slide, me on the far side, then trunk, front of the slide and leaves, then me on the near side. */
+.behind { z-index: 1; }
+.before { z-index: 3; }
+.leaves { z-index: 3; }
+.rider { position: absolute; z-index: 4; top: 0; left: 0; width: calc(var(--box-x) * var(--k)); height: calc(var(--box-y) * var(--k)); transform: translate(calc(var(--land) - var(--seat-x) * var(--k)), calc(var(--floor) - var(--seat-y) * var(--k))); }
+.rider img { position: absolute; left: 0; top: calc(var(--nap-y) * var(--k)); }
+.rider canvas { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: calc(var(--seat-x) * var(--k)) calc(var(--seat-y) * var(--k) + 14px); opacity: 0; }
+.map[data-live] .rider canvas { opacity: 1; }
+.map[data-live] .rider img { opacity: 0; }
+.breath { position: absolute; inset: 0; transform-origin: 50% 98%; }
+.map[data-asleep] .breath { animation: breathe 1.9s var(--house) infinite alternate; }
+@keyframes breathe { to { transform: scale(1.004, 1.035); } }
+
+.surface { fill: #1b1d1a; transition: fill 0.4s var(--house); }
+.surface[data-on] { fill: #24382d; }
+.wall { fill: #1f211e; transition: fill 0.4s var(--house); }
+.surface[data-on] + .treads + .wall { fill: #2f4d3c; }
+.behind .wall { fill: #181a17; }
+.behind .surface[data-on] + .treads + .wall { fill: #203528; }
+.behind .surface { fill: #151715; }
+.behind .surface[data-on] { fill: #1b2a22; }
+.treads { fill: none; stroke: #0c0d0c; stroke-width: 1.5; opacity: 0.7; }
+.edge { fill: none; stroke: var(--line-2); stroke-width: 1.5; }
+.rim { fill: none; stroke: var(--ok); stroke-width: 3; stroke-dasharray: 1; }
+.behind .rim { opacity: 0.6; }
+.trunk { fill: #41352a; }
+.bark { fill: #2e251d; }
+.soil { fill: #1c2a22; }
+.grass { fill: #2f4a3a; }
+.leaves path { fill: #29493a; }
+.leaves path[data-shade='1'] { fill: #4a7a60; }
+.leaves path[data-shade='2'] { fill: var(--ok); }
+
+/* ── Landing ───────────────────────────────────────────────────────── */
+.landing { position: absolute; z-index: 6; left: var(--land); top: var(--floor); }
+.landing > i { position: absolute; opacity: 0; }
+.ring { left: -40px; top: -9px; width: 80px; height: 18px; border: 2px solid var(--ok); }
+.dust { left: 0; top: 0; width: var(--size); height: var(--size); background: var(--fg); }
+.leaf { left: -30px; top: 0; width: 9px; height: 9px; background: var(--ok); }
+.map[data-hit] .ring { animation: ring 0.6s cubic-bezier(0.1, 0.7, 0.3, 1); }
+.map[data-hit] .ring + .ring { animation-duration: 0.85s; animation-delay: 0.08s; }
+.map[data-hit] .dust { animation: dust 0.7s cubic-bezier(0.1, 0.7, 0.4, 1); }
+.map[data-hit] .leaf { animation: leaf 2.1s var(--wait) linear; }
+.map[data-hit] .scene { animation: shake 0.34s linear; }
+@keyframes ring { from { opacity: 1; transform: scale(0.5); } to { opacity: 0; transform: scale(3.4, 3); } }
+@keyframes dust { from { opacity: 1; transform: none; } 60% { opacity: 1; } to { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(90deg); } }
+@keyframes leaf {
+  from { opacity: 0; transform: translate(var(--dx), -250px); }
+  12% { opacity: 1; }
+  30% { transform: translate(calc(var(--dx) + 22px), -170px) rotate(60deg); }
+  60% { transform: translate(calc(var(--dx) - 14px), -80px) rotate(-30deg); }
+  88% { opacity: 1; }
+  to { opacity: 0; transform: translate(calc(var(--dx) + 8px), 8px); }
+}
+@keyframes shake { 0%, 100% { transform: none; } 20% { transform: translateY(6px); } 45% { transform: translateY(-4px); } 70% { transform: translateY(2px); } }
+
+/* Asleep. The still page shows the last of these, so it needs no motion to make sense. */
+.snore { position: absolute; left: calc(-128px * var(--k) / 0.5576); top: calc(-66px * var(--k) / 0.5576); color: var(--fg); font: 500 20px/1 var(--pixel); }
+.snore span { position: absolute; }
+.snore span:nth-child(2) { left: 16px; top: -24px; font-size: 28px; }
+.snore span:nth-child(3) { left: 38px; top: -58px; font-size: 38px; }
+.map[data-live] .snore { visibility: hidden; }
+.map[data-asleep] .snore { visibility: visible; }
+.map[data-asleep] .snore span { opacity: 0; animation: snore 3.8s linear infinite; }
+.map[data-asleep] .snore span:nth-child(2) { animation-delay: 0.5s; }
+.map[data-asleep] .snore span:nth-child(3) { animation-delay: 1s; }
+@keyframes snore { 0% { opacity: 0; transform: translate(-6px, 14px); } 12%, 55% { opacity: 1; } 72%, 100% { opacity: 0; transform: translate(8px, -20px); } }
+
+/* ── Stops ─────────────────────────────────────────────────────────── */
+.route ol { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--width) minmax(0, 1fr); grid-auto-rows: var(--row); padding-top: var(--lead); }
+.route li { grid-row: var(--i); grid-column: 3; align-self: center; display: flex; align-items: center; gap: 18px; }
+.route li:nth-child(odd) { grid-column: 1; flex-direction: row-reverse; text-align: right; }
+.route li > div { max-width: 270px; transition: opacity 0.4s var(--house), transform 0.5s var(--house); }
+.route li:not([data-reached]) > div { opacity: 0.4; transform: translateX(14px); }
+.route li:nth-child(odd):not([data-reached]) > div { transform: translateX(-14px); }
+/* The tile sits right at the edge of the slide. */
+.tile { flex: none; display: grid; place-items: center; width: 48px; height: 48px; margin-inline: -42px 0; background: var(--raise); border: 1px solid var(--line-2); font: 500 1.5rem/1 var(--pixel); color: var(--dim); transition: border-color 0.3s var(--house), color 0.3s var(--house), transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
+li:nth-child(odd) > .tile { margin-inline: 0 -42px; }
+.tile img { width: 100%; height: 100%; object-fit: cover; opacity: 0.3; filter: grayscale(1); transition: opacity 0.3s var(--house), filter 0.3s var(--house); }
+li[data-reached] > .tile { border-color: var(--ok); color: var(--fg); }
+li[data-reached] > .tile img { opacity: 1; filter: none; }
+li:not([data-reached]) > .tile { transform: scale(0.84); }
+.route h3 { font: 600 1.25rem/1.2 var(--sans); letter-spacing: -0.02em; }
+.when { margin-top: 4px; color: var(--dim); font: 400 0.8125rem/1.5 var(--mono); }
+.role { margin-top: 8px; font-size: 0.9375rem; line-height: 1.35; text-wrap: balance; }
+.what { margin-top: 4px; color: var(--dim); font-size: 0.9375rem; line-height: 1.4; text-wrap: pretty; }
+
+/* No room on both sides. The slide moves left and every stop reads down the right. */
+@media (max-width: 899px) {
+  .map { --width: var(--narrow-width); --row: var(--narrow-row); --lead: var(--narrow-lead); --land: var(--narrow-land); --floor: var(--narrow-floor); --k: var(--narrow-k); height: var(--narrow-height); max-width: 520px; margin-inline: auto; margin-top: 20px; }
+  .scene { left: -8px; margin-left: 0; }
+  .scene > svg[data-slide='wide'] { display: none; }
+  .scene > svg[data-slide='narrow'] { display: block; }
+  .route ol { grid-template-columns: minmax(0, 1fr); padding: var(--lead) 0 0 calc(var(--width) + 2px); }
+  .route li, .route li:nth-child(odd) { position: relative; grid-column: 1; display: block; text-align: left; }
+  .route li:nth-child(odd):not([data-reached]) > div { transform: translateX(14px); }
+  .tile, li:nth-child(odd) > .tile { position: absolute; top: 2px; left: 0; width: 40px; height: 40px; margin-inline: 0; }
+  .route h3, .when { padding-left: 52px; }
+  .route li > div { max-width: none; }
+  .route h3 { font-size: 1.125rem; }
+  .role { margin-top: 8px; }
+  .what { margin-top: 2px; font-size: 0.875rem; }
+  .edge, .treads { stroke-width: 1; }
+  .rim { stroke-width: 2; }
+  .dust { --size: 5px !important; }
+}

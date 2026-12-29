@@ -47,6 +47,13 @@ export const algebra = {
 
 const railorFilms: LaunchFilm[] = [
   {
+    title: 'Skyscanner for global transfers',
+    duration: '0:35',
+    src: '/projects/railor/skyscanner.mp4',
+    poster: '/projects/railor/skyscanner.jpg',
+    caption: 'Type one transfer, see every provider, keep more of the money.',
+  },
+  {
     title: 'Introducing Railor',
     duration: '1:32',
     src: '/projects/railor/launch.mp4',
@@ -111,11 +118,10 @@ export const railor = {
   image: '/projects/railor/launch.jpg',
   hasRealImage: true,
   logo: '/projects/railor/mark.png',
-  video: railorFilms[1],
+  video: railorFilms[0],
   films: railorFilms,
   links: {
     live: 'https://www.railor.xyz/',
-    repo: 'https://github.com/anshitraj/railor',
     extra: [{ label: 'MCP docs', href: 'https://www.railor.xyz/docs/mcp' }],
   },
 } satisfies Project;
@@ -274,6 +280,28 @@ export const projects: Project[] = [
     links: { live: 'https://metabolic-ai-five.vercel.app/', repo: 'https://github.com/anshitraj/metabolic-ai' },
   },
   {
+    slug: 'whowillfund',
+    tier: 'selected',
+    title: 'whowillfund.me',
+    subtitle: 'Funding search for founders',
+    status: 'LIVE',
+    year: '2026',
+    oneLiner: 'Enter your domain and see the grants, fellowships, accelerators and VC funds that fit your startup.',
+    problem: 'Grants, fellowships, accelerators and VC funds each live on their own website. Founders end up applying to the few they have already heard of.',
+    whatIBuilt: 'You enter your startup’s domain and get a list of programs that fit. The index covers 1,306 programs and is free to search without an account. There is also a prompt you can copy into an AI agent, so it can run the search for you.',
+    myRole: ['Built the product.', 'Wrote the launch post and sold the first lifetime plans.'],
+    tech: ['Next.js'],
+    tags: ['Founder tools', 'Search'],
+    metrics: [
+      { value: '1,306', label: 'programs indexed' },
+      { value: '129K', label: 'views on the launch post' },
+      { value: '$550', label: 'revenue in the first 24 hours' },
+    ],
+    image: '/projects/whowillfund/loop.webp',
+    hasRealImage: true,
+    links: { live: 'https://whowillfund.me/', extra: [{ label: 'Launch post', href: 'https://x.com/SolRishu/status/2137215852030382355' }] },
+  },
+  {
     slug: 'webcoin-labs',
     tier: 'featured',
     title: 'Webcoin Labs',
@@ -315,7 +343,7 @@ export const projects: Project[] = [
     tags: ['Founder Tools', 'Network', 'Product', 'GTM'],
 
     metrics: [
-      { label: 'Generated for clients', value: '$100K' },
+      { label: 'Generated for clients', value: '$200K' },
       { label: 'Startups connected and supported', value: '275+' },
       { label: 'Investors I built relationships with', value: '50+' },
       { label: 'Creators I ran campaigns with', value: '1,500+' },
@@ -503,13 +531,13 @@ export const projects: Project[] = [
     title: 'OmniClaw',
     subtitle: 'Payments Infrastructure for AI Agents',
     status: 'OPEN SOURCE',
-    year: '2025',
+    year: '2026',
     oneLiner:
       'Open-source infrastructure that lets autonomous agents pay for things without ever holding unrestricted access to a wallet.',
 
     problem: `To let an AI agent buy something, you currently hand it wallet access. That is the entire security model, and it is indefensible — one prompt injection, one hallucinated recipient, one loop that retries a transfer forty times, and the money is gone. Agents need to be able to spend without being trusted.`,
 
-    whyIBuiltIt: `Agent commerce is going to happen whether or not the safety layer exists. I would rather the layer exist. Built it into a first-place finish at the Circle × Google DeepMind Agentic Commerce hackathon on Arc, and kept going after.`,
+    whyIBuiltIt: `Agent commerce is going to happen whether or not the safety layer exists. I would rather the layer exist. Built it into a first-place finish at the Agentic Commerce on Arc hackathon, and kept going after.`,
 
     whatIBuilt: `A payment execution layer that sits between the agent and the money. Policies are enforced outside the model: spending limits, recipient allowlists and validation, rate limits, agent identity, and transaction policies the agent cannot talk its way past. The agent expresses intent; the infrastructure decides whether that intent is permitted.`,
 
@@ -551,12 +579,7 @@ export const projects: Project[] = [
       { label: 'Test transactions', value: '100+' },
       { label: 'Developer feedback', value: '50+' },
       { label: 'Google Cloud credits won', value: '$20,000' },
-      {
-        label: 'GitHub stars',
-        value: '500+',
-        verified: false,
-        note: 'Publicly checkable — confirm against the repo before shipping.',
-      },
+      { label: 'GitHub stars on the team repo', value: '570' },
       {
         label: 'Usage',
         value: '3,000+',
@@ -576,6 +599,7 @@ export const projects: Project[] = [
     },
     links: {
       live: 'https://omniclaw.ai',
+      repo: 'https://github.com/omnuron/omniclaw',
       extra: [{ label: 'Hackathon build', href: 'https://ai-agent-dashboard-two.vercel.app' }],
     },
   },

@@ -1,0 +1,38 @@
+/* The height is fixed, so the browser can skip the cards until they are near without moving the page. */
+.wall { --space: 16px; content-visibility: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space); height: clamp(480px, calc(100svh - 250px), 860px); margin-top: 20px; overflow: hidden; border-block: 1px solid var(--line); }
+.roll { min-width: 0; height: 100%; overflow: hidden; }
+.track { animation: roll var(--time) linear infinite; will-change: transform; }
+.track[data-down] { animation-direction: reverse; }
+.track ul { display: grid; gap: var(--space); padding-bottom: var(--space); }
+@keyframes roll { to { transform: translateY(-50%); } }
+
+.photo, .entry { display: grid; transition: border-color 0.3s var(--house), background-color 0.3s var(--house); }
+.photo { border: 1px solid var(--line-2); background: var(--raise); }
+.photo:hover { border-color: var(--fg); }
+.photo img { display: block; width: 100%; height: auto; }
+.caption { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; font-size: 0.9375rem; line-height: 1.4; color: var(--dim); }
+.caption > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.caption b { display: block; color: var(--fg); font-weight: 500; }
+/* Pull requests and counts are printed on receipt paper, so they read as a third kind of thing. */
+.entry { background: var(--sheet); color: var(--sheet-ink); }
+.entry:hover { background: #fff; }
+.entry .amount { padding: 18px 16px 0; font: 500 clamp(1.75rem, 1rem + 1.7vw, 2.5rem) / 1 var(--pixel); letter-spacing: -0.05em; }
+.entry .caption { color: var(--sheet-dim); }
+.entry .caption b { color: var(--sheet-ink); }
+.wall a:focus-visible { outline-offset: -4px; }
+.entry:focus-visible { outline-color: var(--ok-ink) !important; }
+
+/* Two rolls on a phone: a third would leave about fifteen letters to a line. */
+@media (max-width: 760px) {
+  .wall { --space: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); height: min(74svh, 600px); margin-inline: calc(8px - var(--gut)); }
+  .roll:nth-child(3) { display: none; }
+  .caption { flex-direction: column; gap: 8px; padding: 12px; font-size: 0.8125rem; }
+  .entry .amount { padding: 14px 12px 0; }
+  .roll a { font-size: 0.8125rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wall { overflow-y: auto; }
+  .roll { height: auto; overflow: visible; }
+  .track { animation: none; }
+  .track ul + ul { display: none; }
+}

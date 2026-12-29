@@ -1,0 +1,17 @@
+.crowds { padding-block: var(--gap); }
+.intro { display: grid; gap: 14px; }
+.crowds ul { margin-top: clamp(28px, 4vw, 56px); }
+.crowds li { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: end; gap: 20px clamp(28px, 5vw, 80px); padding-block: 26px 0; }
+.crowds li + li { margin-top: 26px; }
+.who { align-self: center; padding-bottom: 26px; }
+.who h3 { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+.value { margin-top: 12px; font: 500 clamp(2rem, 1.4rem + 2vw, 3rem) / 0.9 var(--pixel); letter-spacing: -0.02em; white-space: nowrap; }
+.note { margin-top: 10px; color: var(--dim); font-size: 0.9375rem; text-wrap: pretty; }
+/* The line is the ground they stand on. */
+.crowd { display: block; width: 100%; aspect-ratio: var(--wide); image-rendering: pixelated; border-bottom: 1px solid var(--line-2); touch-action: pan-y; }
+@media (max-width: 1000px) { .crowds li { grid-template-columns: 230px minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .crowds li { grid-template-columns: minmax(0, 1fr); padding-top: 12px; }
+  .who { padding-bottom: 0; }
+  .crowd { aspect-ratio: var(--narrow); }
+}

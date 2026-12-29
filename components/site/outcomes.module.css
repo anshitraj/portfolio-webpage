@@ -1,0 +1,31 @@
+.outcomes { padding-block: clamp(64px, 7.4vw, 112px); color: var(--sheet-ink); background: var(--sheet); }
+/* The amounts are ten characters together, so both fit one row at any width. */
+.big { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 32px clamp(24px, 5vw, 80px); margin-top: clamp(36px, 5vw, 72px); }
+.big > div, .more > div { display: flex; flex-direction: column; }
+.big dd { margin-left: -0.05em; font: 500 clamp(5rem, 13.8vw, 12.75rem) / 0.8 var(--pixel); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.big dt { display: flex; align-items: center; gap: 12px; margin-top: clamp(20px, 2.6vw, 36px); font-size: 1.125rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
+.more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(20px, 2.6vw, 40px); margin-top: clamp(40px, 5vw, 72px); padding-top: 20px; border-top: 2px solid var(--sheet-ink); }
+.more dd { display: flex; align-items: center; gap: 10px; font: 500 1.75rem/1.2 var(--mono); letter-spacing: -0.05em; }
+.more dt { margin-top: 8px; line-height: 1.4; text-wrap: pretty; }
+@media (max-width: 900px) { .more { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .big { grid-template-columns: minmax(0, 1fr); }
+  .big dd { font-size: 24vw; }
+  .big dt { font-size: 1rem; }
+}
+
+/* ── Totals ────────────────────────────────────────────────────────── */
+/* The post that follows is on the same sheet, so the two share one gap. */
+.totals { padding-bottom: 0; }
+.sums { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 56px clamp(32px, 5vw, 80px); margin-top: clamp(36px, 5vw, 72px); }
+.sum { display: grid; gap: clamp(18px, 2.2vw, 30px); }
+.sum strong { margin-left: -0.05em; font: 500 clamp(5rem, 13.4vw, 12.4rem) / 0.8 var(--pixel); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sum > span { font-size: clamp(1.25rem, 1rem + 1.1vw, 2rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.025em; }
+.parts { margin-top: clamp(24px, 3vw, 40px); border-top: 2px solid var(--sheet-ink); }
+.parts > div { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 12px; border-bottom: 2px dashed var(--sheet-line); }
+.parts dt { line-height: 1.35; text-wrap: pretty; }
+.parts dd { display: flex; flex: none; align-items: center; gap: 10px; font: 500 1.5rem/1.25 var(--mono); letter-spacing: -0.04em; }
+@media (max-width: 800px) {
+  .sums { grid-template-columns: minmax(0, 1fr); }
+  .sum strong { font-size: 24vw; }
+}

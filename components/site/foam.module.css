@@ -1,0 +1,17 @@
+.stack { padding-block: var(--gap); }
+.intro { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 32px; }
+.intro > div { display: grid; gap: 14px; }
+/* The 96px of air is part of the canvas and lies behind the heading. */
+.tank { --air: 96px; position: relative; height: clamp(440px, 46vw, 600px); margin-top: 32px; }
+.tank canvas { position: absolute; inset: calc(var(--air) * -1) 0 auto; display: block; width: 100%; height: calc(100% + var(--air)); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.tank canvas:active { cursor: grabbing; }
+/* Etched into the glass. */
+.label { position: absolute; top: 24px; left: 28px; right: 28px; display: grid; gap: 6px; opacity: 0; pointer-events: none; transition: opacity 0.25s var(--house); }
+.label[data-on] { opacity: 1; }
+.label strong { font: 500 clamp(1.875rem, 1.3rem + 2vw, 3rem) / 0.9 var(--pixel); letter-spacing: -0.05em; }
+.label span { color: var(--dim); }
+@media (max-width: 760px) {
+  .tank { height: 440px; }
+  .label { top: 18px; left: 18px; right: 18px; }
+  .label span { font-size: 0.9375rem; }
+}

@@ -1,0 +1,191 @@
+.hero { position: relative; height: 230svh; overflow-x: clip; }
+.hero[data-still] { height: auto; }
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 620px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(32px, 6vw, 112px);
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding: calc(var(--nav) + 24px) var(--gut) 24px;
+}
+.hero[data-still] .stage { position: relative; }
+
+/* Full width behind everything, and faded where the next section starts. */
+.stage { isolation: isolate; }
+.rails { position: absolute; z-index: -1; top: 0; left: 50%; width: 100vw; height: 100%; transform: translateX(-50%); opacity: 0; transition: opacity 1.2s var(--house); -webkit-mask-image: linear-gradient(transparent 56px, #000 110px 86%, transparent); mask-image: linear-gradient(transparent 56px, #000 110px 86%, transparent); }
+.rails[data-on] { opacity: 1; }
+
+.copy { container-type: inline-size; max-width: 840px; }
+
+/* ── Board ─────────────────────────────────────────────────────────── */
+.board {
+  --cell: calc((100cqw - 13 * 3px) / 14);
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 6px 3px;
+  perspective: 500px;
+}
+.cell {
+  position: relative;
+  height: calc(var(--cell) * 1.4);
+  background: var(--raise);
+  font: 500 calc(var(--cell) * 1.26) / calc(var(--cell) * 1.4) var(--pixel);
+  text-align: center;
+  color: var(--fg);
+}
+.cell > span { display: block; height: 100%; overflow: hidden; }
+/* The hinge. */
+.cell::after { content: ''; position: absolute; inset: calc(50% - 1px) 0 auto; height: 2px; background: var(--bg); }
+.flap {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 50% 0);
+  background: #1e201d;
+  opacity: 0;
+  transform-origin: 50% 50%;
+}
+
+.intro { margin-top: clamp(24px, 3.2vw, 40px); max-width: 44ch; font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3125rem); line-height: 1.45; color: #c9c8bf; text-wrap: pretty; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+
+.socials { display: flex; flex-wrap: wrap; gap: 0 22px; width: 100%; margin-top: 10px; }
+.socials a, .domains { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--dim); font-size: 1rem; transition: color 0.3s var(--house); }
+.reach { display: none; }
+.socials b, .reach b { font: 500 1rem var(--mono); letter-spacing: -0.03em; color: var(--fg); }
+.socials a:hover { color: var(--fg); }
+.socials svg { font-size: 18px; }
+.reach svg { display: inline-block; margin-right: 5px; font-size: 14px; vertical-align: -2px; }
+@media (min-width: 768px) and (max-width: 1199px) {
+  .socials { gap: 0 14px; }
+  .socials a, .domains { gap: 7px; font-size: 0.9375rem; }
+  .socials b { font-size: 0.9375rem; }
+}
+
+/* ── Phone: a Google Pixel ─────────────────────────────────────────── */
+.phone { position: relative; height: min(100%, 780px); aspect-ratio: 9 / 19; perspective: 1500px; }
+.device { position: absolute; inset: 0; transform-style: preserve-3d; animation: arrive 1.5s 0.15s var(--house) backwards; transition: transform 0.9s var(--house); }
+.device[data-turned] { transform: rotateY(-180deg); }
+@keyframes arrive { from { transform: translateY(24px) rotateY(-196deg); } }
+.screen, .back, .edge { position: absolute; inset: 0; border-radius: 46px; }
+.screen {
+  container-type: size;
+  --stack: 244px;
+  overflow: hidden;
+  background: #101210;
+  border: 8px solid #040504;
+  outline: 1.5px solid #7d827a;
+  backface-visibility: hidden;
+}
+.punch { position: absolute; z-index: 3; top: 13px; left: 50%; width: 15px; height: 15px; margin-left: -7.5px; border-radius: 50%; background: #000; box-shadow: inset 0 0 0 4px #000, inset 0 0 0 7px #1c2a35; }
+.date { position: absolute; top: 44px; left: 24px; font-size: 0.9375rem; font-weight: 500; color: #d6d5cc; }
+/* One row, and it ends above the hair at every phone size. */
+.clock { position: absolute; inset: 70px 0 auto; text-align: center; font: 500 29cqw / 0.76 var(--pixel); letter-spacing: -0.075em; color: #b9dcc8; }
+.me { position: absolute !important; left: 50%; bottom: calc(var(--stack) + 26px - 21cqw); width: 112cqw; transform: translateX(-50%); -webkit-mask-image: linear-gradient(#000 86%, transparent 99%); mask-image: linear-gradient(#000 86%, transparent 99%); }
+.pill { position: absolute; z-index: 3; left: 50%; bottom: 8px; width: 34%; height: 4px; margin-left: -17%; border-radius: 4px; background: #d6d5cc; }
+
+.edge { background: #6d726a; transform: translateZ(calc(var(--z) * -2.4px)); }
+.power, .volume { position: absolute; left: calc(100% - 1px); width: 4px; background: #7d827a; border-radius: 0 2px 2px 0; transform: translateZ(-7px); }
+.power { top: 26%; height: 6.4%; }
+.power::after { content: ''; position: absolute; inset: -10px -26px -6px -8px; }
+.power:hover { background: var(--ok); }
+.volume { top: 36%; height: 13%; }
+
+.back { background: #a9b3ab; transform: translateZ(-17px) rotateY(180deg); backface-visibility: hidden; overflow: hidden; }
+.bar { position: absolute; inset: 9% 0 auto; height: 11.5%; display: flex; align-items: center; gap: 7%; padding-left: 9%; background: linear-gradient(#838b84, #747c75); border-block: 1px solid #c3cbc4; }
+.lenses { display: flex; align-items: center; justify-content: space-around; width: 45%; height: 62%; border-radius: 99px; background: #0b0c0b; }
+.lenses i { width: 26%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #5a7084 0 9%, #16212b 24% 52%, #050606 56%); box-shadow: 0 0 0 2px #2a2d2a; }
+.flash { width: 7%; aspect-ratio: 1; border-radius: 50%; background: #f4efdc; }
+.g { position: absolute; top: 45%; left: 50%; width: 15%; margin-left: -7.5%; color: #7f8881; }
+
+.notices { position: absolute; z-index: 2; inset: auto 8px 26px; height: var(--stack); overflow: hidden; }
+@container (max-height: 720px) {
+  .notices { height: 160px; }
+  .me { bottom: calc(160px + 26px - 21cqw); }
+}
+.notice {
+  position: absolute;
+  inset: auto 0 0;
+  height: 76px;
+  transform: translateY(calc(var(--d) * -84px));
+  transition: transform 0.55s var(--house), opacity 0.4s var(--house);
+}
+.notice[data-hidden] { opacity: 0; }
+.notice > a {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 0 12px;
+  color: var(--sheet-ink);
+  background: var(--sheet);
+  transition: background-color 0.3s var(--house);
+}
+.notice > a:hover { background: #fff; }
+.notice > a:focus-visible { outline-offset: -4px; outline-color: var(--ok-ink); }
+.icon { display: grid; place-items: center; width: 36px; height: 36px; overflow: hidden; background: #0c0d0c; color: #fff; font-size: 17px; }
+.icon img { width: 100%; height: 100%; object-fit: cover; }
+.icon[data-plain='true'] { background: #fff; border: 1px solid var(--sheet-line); }
+.icon[data-plain='true'] img { width: 22px; height: 22px; }
+.text { min-width: 0; line-height: 1.28; font-size: 0.8125rem; }
+.text > * { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.app { display: flex !important; justify-content: space-between; gap: 8px; font-size: 0.75rem; color: var(--sheet-dim); }
+.text strong { font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; }
+.body { color: #4d4a41; }
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .stage { gap: 28px; }
+}
+
+/*
+  On a phone there is no point drawing a phone. The visitor's own screen
+  becomes the lock screen. The figure stands behind the board, so the board
+  covers the shirt and never the face.
+*/
+@media (max-width: 767px) {
+  .hero { height: 200svh; }
+  .cell::after { height: 1px; }
+  .stage {
+    --stack: 76px;
+    min-height: 520px;
+    grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+    padding: var(--nav) 16px calc(var(--dock) + 10px);
+    overflow: hidden;
+  }
+  .hero[data-still] .stage { height: 100svh; }
+  .copy { position: relative; z-index: 1; grid-row: 2; max-width: none; margin-inline: -16px; padding: 4px 16px 0; background: var(--bg); }
+  .board { gap: 4px 2px; --cell: calc((100cqw - 13 * 2px) / 14); }
+  .intro { margin-top: 14px; font-size: 1rem; }
+  .actions { flex-wrap: nowrap; gap: 6px; margin: 14px 0; }
+  .actions > a { flex: 1; min-height: 46px; padding-inline: 10px; }
+  .jump, .count, .domains { display: none; }
+  .socials { flex-wrap: nowrap; gap: 6px; width: auto; margin: 0; }
+  .socials a { justify-content: center; width: 46px; height: 46px; color: var(--fg); background: var(--bg); border: 1px solid var(--line-2); }
+  .reach { display: flex; flex-wrap: wrap; gap: 0 9px; margin-bottom: 12px; color: var(--dim); font-size: 0.8125rem; }
+  .reach b { font-size: 0.8125rem; }
+
+  .phone, .device, .screen { display: contents; }
+  .screen { --stack: inherit; }
+  .back, .edge, .power, .volume, .punch, .date, .clock, .pill { display: none; }
+  /* 81% of the way down the picture is the chin. That lands on the top of the board. */
+  .me { position: relative !important; grid-area: 1 / 1; justify-self: center; align-self: start; left: auto; bottom: auto; width: auto; height: 121%; transform: none; -webkit-mask-image: none; mask-image: none; }
+  /* The shirt runs off both sides of the picture. A gradient on top hides that for less work than a mask. */
+  .me::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg), transparent 9% 91%, var(--bg)); pointer-events: none; }
+  .notices { position: relative; inset: auto; z-index: 1; grid-row: 3; }
+}
+@media (max-width: 767px) and (min-height: 780px) {
+  .stage { --stack: 160px; }
+}
+
+@media (max-width: 359px) {
+  .actions > a { padding-inline: 4px; }
+  .socials a { width: 42px; }
+  .intro { font-size: 0.9375rem; }
+}
