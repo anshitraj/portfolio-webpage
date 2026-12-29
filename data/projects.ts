@@ -23,7 +23,7 @@ export const algebra = {
     'Verify the response and return it with a signed receipt.',
   ],
   challenges: 'A provider can time out after a payment goes through. Retrying the entire purchase could pay twice. I gave each request an idempotency key so a retry can recover the original result, and kept settlement checks separate from delivery checks.',
-  tech: ['Go', 'Rust', 'Anchor', 'Solana', 'x402', 'PostgreSQL', 'Next.js', 'MCP'],
+  tech: ['Go', 'Rust', 'Anchor', 'Solana', 'x402', 'PostgreSQL', 'Next.js', 'MCP', 'Claude', 'OpenAI', 'Gemini'],
   tags: ['AI agents', 'Solana', 'x402', 'MCP'],
   metrics: [
     { value: '3', label: 'routing strategies' },
@@ -108,7 +108,7 @@ export const railor = {
     'Choose a provider to complete the transfer or set an alert for a better rate.',
   ],
   challenges: 'A public quote can be current and still be unavailable to a particular customer. I separated the source of a price from account eligibility and labelled estimates so people can see what they still need to confirm with the provider.',
-  tech: ['TypeScript', 'Next.js', 'PostgreSQL', 'Cloud Run', 'REST', 'MCP'],
+  tech: ['TypeScript', 'Next.js', 'PostgreSQL', 'Cloud Run', 'REST', 'MCP', 'Gemini', 'Drizzle', 'Zod', 'Vitest'],
   tags: ['Payments', 'FX', 'APIs', 'MCP'],
   metrics: [
     { value: '400+', label: 'providers tracked' },
@@ -166,7 +166,7 @@ export const railorPay = {
   oneLiner: 'Collect USDC and EURC through hosted checkout, payment links, invoices and QR codes.',
   problem: 'A merchant needs to know which order a wallet transfer belongs to and when that order is ready to fulfil.',
   whatIBuilt: 'I built the checkout flow and payment tracking for Railor Pay, the next version of ArcPay. Merchants can create invoices or links, follow payment status and receive signed webhook events in their own application.',
-  tech: ['TypeScript', 'React', 'PostgreSQL', 'JavaScript SDK', 'Python SDK'],
+  tech: ['TypeScript', 'React', 'PostgreSQL', 'JavaScript SDK', 'Python SDK', 'Drizzle', 'Zod'],
   tags: ['Checkout', 'Stablecoins', 'SDKs'],
   metrics: [{ value: '2', label: 'stablecoins' }, { value: '2', label: 'SDKs' }, { value: 'Signed', label: 'webhooks' }],
   image: '/projects/railor-pay/poster.jpg',
@@ -217,7 +217,7 @@ export const failSafe = {
   whatIBuilt: 'I built two versions of the same payment. A clean invoice produces the expected address. A compromised invoice changes it. The user checks the destination on the simulated device and can reject the transfer.',
   flow: ['Choose a clean or compromised invoice.', 'Let the agent prepare the transfer.', 'Read the destination in the Ledger Ethereum app running in Speculos.', 'Approve the expected recipient or reject the mismatch.'],
   myRole: ['Integrated Ledger Device Management Kit and the Ethereum signer.', 'Built the side-by-side payment scenarios and signing console.'],
-  tech: ['TypeScript', 'Next.js', 'Ledger DMK', 'Speculos', 'Ethereum Sepolia'],
+  tech: ['TypeScript', 'Next.js', 'Ledger DMK', 'Speculos', 'Ethereum Sepolia', 'Claude'],
   tags: ['Ledger', 'Speculos', 'Ethereum'],
   metrics: [{ value: '12K+', label: 'project views' }, { value: '$100', label: 'N3XT prize' }, { value: '2', label: 'test scenarios' }],
   image: '/projects/ledger-agent-firewall/cover.png',
@@ -256,7 +256,7 @@ export const projects: Project[] = [
     status: 'LIVE',
     oneLiner: 'Turn bank statements into checked Tally entries and marketplace reports into GST summaries.',
     whatIBuilt: 'I built an upload and review workflow for accountants. It reads statements, applies ledger rules and lets the accountant correct entries before exporting to Tally.',
-    tech: ['Next.js', 'PostgreSQL', 'OCR', 'Docker'],
+    tech: ['Next.js', 'PostgreSQL', 'OCR', 'Docker', 'Claude', 'Gemini'],
     tags: ['Accounting', 'Automation'],
     metrics: [],
     image: '/projects/tally-this/cover.jpg',
@@ -290,7 +290,7 @@ export const projects: Project[] = [
     problem: 'Grants, fellowships, accelerators and VC funds each live on their own website. Founders end up applying to the few they have already heard of.',
     whatIBuilt: 'You enter your startup’s domain and get a list of programs that fit. The index covers 1,306 programs and is free to search without an account. There is also a prompt you can copy into an AI agent, so it can run the search for you.',
     myRole: ['Built the product.', 'Wrote the launch post and sold the first lifetime plans.'],
-    tech: ['Next.js'],
+    tech: ['Next.js', 'Exa'],
     tags: ['Founder tools', 'Search'],
     metrics: [
       { value: '1,306', label: 'programs indexed' },
@@ -428,7 +428,7 @@ export const projects: Project[] = [
 
     learned: `The credential is only as valuable as what it unlocks. Building the verification was the easy half — the work that matters is making the pass actually gate something people want.`,
 
-    tech: ['React', 'Next.js', 'Node.js', 'PostgreSQL', 'Arc', 'Smart Contracts'],
+    tech: ['React', 'Next.js', 'Node.js', 'PostgreSQL', 'Arc', 'Smart Contracts', 'Drizzle'],
     tags: ['Identity', 'Credentials', 'Arc', 'Founder Tools'],
 
     metrics: [],
@@ -572,6 +572,7 @@ export const projects: Project[] = [
       'React',
       'Node.js',
       'AI Agents',
+      'FastAPI',
     ],
     tags: ['Agentic AI', 'Payments', 'Infrastructure', 'Open Source'],
 
